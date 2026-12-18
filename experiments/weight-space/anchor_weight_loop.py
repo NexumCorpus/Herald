@@ -23,6 +23,7 @@ p.add_argument('--cpu',action='store_true')
 p.add_argument('--overlay-replay')
 p.add_argument('--overlay-sha256')
 p.add_argument('--countercheck-export',action='store_true')
+p.add_argument('--cascade-export',action='store_true')
 a=p.parse_args()
 if bool(a.overlay_replay)!=bool(a.overlay_sha256):p.error('Provide both overlay replay arguments')
 torch.set_num_threads(a.threads)
@@ -30,8 +31,8 @@ torch.set_num_interop_threads(1)
 torch.use_deterministic_algorithms(True)
 loc=pathlib.Path(__file__).resolve().parent
 os.chdir(loc)
-label="countercheck" if a.countercheck_export else ("overlay-replay" if a.overlay_replay else "anchor-loop")
-if a.countercheck_export and not a.overlay_replay:p.error("Countercheck needs a verified overlay")
+label="cascade" if a.cascade_export else ("countercheck" if a.countercheck_export else ("overlay-replay" if a.overlay_replay else "anchor-loop"))
+if (a.countercheck_export or a.cascade_export) and not a.overlay_replay:p.error("Countercheck needs a verified overlay")
 root=pathlib.Path(f"{label}-{a.seed}{'-smoke' if a.smoke else ''}")
 root.mkdir(exist_ok=True)
 def sha(p):
@@ -243,6 +244,52 @@ def overlap(r):
  x=set(norm(r[0]).split());y=set(norm(r[1]).split());return len(x&y)/max(1,len(x|y))
 
 
+
+
+if a.cascade_export:
+ from weight_overlay import apply_overlay, verify_overlay
+ p=loc/'direct-loop-743'/'parent.safetensors'
+ o=pathlib.Path(a.overlay_replay)
+ parent=load_file(str(p))
+ for name, parameter in model.named_parameters():
+  if name in parent:parameter.copy_(parent[name].to(device))
+ target,_=verify_overlay(o,a.overlay_sha256,parent)
+ blocks=names(train+dev+gate+blind+calpool)|official_names
+ fresh=[]
+ for index in np.random.default_rng(111707).permutation(len(train0)):
+  row=train0[int(index)]; keys=rowkey(row)
+  if keys[0]==keys[1] or any(k in blocks for k in keys):continue
+  blocks.update(keys)
+  fresh.append(row)
+  if len(fresh)==12288:break
+ if len(fresh)!=12288:raise RuntimeError('Could not construct disjoint confirmation set')
+ def summarize(rows):
+  rev=[(v,u,y) for u,v,y in rows]
+  f=ps(predict(model,encode(rows)))
+  r=ps(predict(model,encode(rev)))
+  out=[]
+  for (left,right,label),x,y in zip(rows,f,r,strict=True):
+   # Match JavaScript's exact code-unit order; do not alter original inputs.
+   a,b=(t.encode('utf-16-be','surrogatepass') for t in (left,right))
+   apos=len(a)<len(b) or (len(a)==len(b) and a<=b)
+   bpos=len(a)>len(b) or (len(a)==len(b) and a<=b)
+   punct=lambda s:sum(c in '?!.;:' for c in s)
+   p1,p2=punct(left),punct(right)
+   out.append([label,float(x),float(y),a<=b,apos,bpos,
+               p1<p2 or (p1==p2 and a<=b),a==b])
+  return out
+ paws=[(r['sentence1'],r['sentence2'],int(r['label'])) for r in pq.read_table('paws-test.parquet').to_pylist()]
+ panels={'gate':gate,'freshQQP':fresh,'priorQQP':blind,'officialQQP':first,'officialPAWS':paws}
+ with apply_overlay(ff,parent['enc.encoder.layer.1.output.dense.weight'],target):
+  out={k:summarize(rows) for k,rows in panels.items()}
+ thermal(True)
+ out['receipt']={'dataset_splits':{k:digest(rows) for k,rows in panels.items()},
+   'fresh_exclusions':'Normalized sentences in initial train/dev, prior gate/holdout, all direct edit/replay calibration, and official QQP holdout',
+   'overlay_sha256':a.overlay_sha256,'parent_sha256':sha(p),'cutoff':.30,
+   'gpu_max_c':max(json.loads(line)['gpu_c'] for line in thermals.read_text().splitlines())}
+ (run/'cascade-scores.json').write_text(json.dumps(out),encoding='utf-8')
+ print(json.dumps(out['receipt']),flush=True)
+ raise SystemExit(0)
 
 if a.countercheck_export:
  from weight_overlay import TARGET, apply_overlay, verify_overlay

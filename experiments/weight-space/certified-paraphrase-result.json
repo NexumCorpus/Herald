@@ -1,0 +1,292 @@
+{
+  "goal": "Skip computation only when the unobserved reverse score cannot change the symmetric classification.",
+  "cutoff": 0.3,
+  "chosen": "short-first",
+  "selection": "Minimum model calls on old 4096-pair gate; tie order is the fixed policy list.",
+  "gateTrials": {
+    "lexical": {
+      "n": 4096,
+      "correct": 3008,
+      "teacherCorrect": 3008,
+      "accuracy": 0.734375,
+      "misses": 3622,
+      "falseSkip": 0,
+      "skipOk": 474,
+      "teacherDecisionMismatches": 0,
+      "calls": 7718,
+      "meanCalls": 1.88427734375,
+      "reductionVsTwo": 0.057861328125
+    },
+    "short-first": {
+      "n": 4096,
+      "correct": 3008,
+      "teacherCorrect": 3008,
+      "accuracy": 0.734375,
+      "misses": 3595,
+      "falseSkip": 0,
+      "skipOk": 501,
+      "teacherDecisionMismatches": 0,
+      "calls": 7691,
+      "meanCalls": 1.877685546875,
+      "reductionVsTwo": 0.0611572265625
+    },
+    "long-first": {
+      "n": 4096,
+      "correct": 3008,
+      "teacherCorrect": 3008,
+      "accuracy": 0.734375,
+      "misses": 3625,
+      "falseSkip": 0,
+      "skipOk": 471,
+      "teacherDecisionMismatches": 0,
+      "calls": 7721,
+      "meanCalls": 1.885009765625,
+      "reductionVsTwo": 0.0574951171875
+    },
+    "punctuation-first": {
+      "n": 4096,
+      "correct": 3008,
+      "teacherCorrect": 3008,
+      "accuracy": 0.734375,
+      "misses": 3618,
+      "falseSkip": 0,
+      "skipOk": 478,
+      "teacherDecisionMismatches": 0,
+      "calls": 7714,
+      "meanCalls": 1.88330078125,
+      "reductionVsTwo": 0.058349609375
+    }
+  },
+  "results": {
+    "freshQQP": {
+      "canonicalOnePass": {
+        "n": 12288,
+        "correct": 9055,
+        "teacherCorrect": 9151,
+        "accuracy": 0.7368977864583334,
+        "misses": 0,
+        "falseSkip": 474,
+        "skipOk": 11814,
+        "teacherDecisionMismatches": 474,
+        "calls": 12288,
+        "meanCalls": 1,
+        "reductionVsTwo": 0.5
+      },
+      "alwaysTwoPass": {
+        "n": 12288,
+        "correct": 9151,
+        "teacherCorrect": 9151,
+        "accuracy": 0.7447102864583334,
+        "misses": 12288,
+        "falseSkip": 0,
+        "skipOk": 0,
+        "teacherDecisionMismatches": 0,
+        "calls": 24576,
+        "meanCalls": 2,
+        "reductionVsTwo": 0
+      },
+      "fixedCertifiedPolicy": {
+        "n": 12288,
+        "correct": 9151,
+        "teacherCorrect": 9151,
+        "accuracy": 0.7447102864583334,
+        "misses": 10910,
+        "falseSkip": 0,
+        "skipOk": 1378,
+        "teacherDecisionMismatches": 0,
+        "calls": 23198,
+        "meanCalls": 1.8878580729166667,
+        "reductionVsTwo": 0.05607096354166663
+      },
+      "selectedCertifiedPolicy": {
+        "n": 12288,
+        "correct": 9151,
+        "teacherCorrect": 9151,
+        "accuracy": 0.7447102864583334,
+        "misses": 10895,
+        "falseSkip": 0,
+        "skipOk": 1393,
+        "teacherDecisionMismatches": 0,
+        "calls": 23183,
+        "meanCalls": 1.8866373697916667,
+        "reductionVsTwo": 0.05668131510416663
+      }
+    },
+    "priorQQP": {
+      "canonicalOnePass": {
+        "n": 8192,
+        "correct": 5976,
+        "teacherCorrect": 6055,
+        "accuracy": 0.7294921875,
+        "misses": 0,
+        "falseSkip": 347,
+        "skipOk": 7845,
+        "teacherDecisionMismatches": 347,
+        "calls": 8192,
+        "meanCalls": 1,
+        "reductionVsTwo": 0.5
+      },
+      "alwaysTwoPass": {
+        "n": 8192,
+        "correct": 6055,
+        "teacherCorrect": 6055,
+        "accuracy": 0.7391357421875,
+        "misses": 8192,
+        "falseSkip": 0,
+        "skipOk": 0,
+        "teacherDecisionMismatches": 0,
+        "calls": 16384,
+        "meanCalls": 2,
+        "reductionVsTwo": 0
+      },
+      "fixedCertifiedPolicy": {
+        "n": 8192,
+        "correct": 6055,
+        "teacherCorrect": 6055,
+        "accuracy": 0.7391357421875,
+        "misses": 7251,
+        "falseSkip": 0,
+        "skipOk": 941,
+        "teacherDecisionMismatches": 0,
+        "calls": 15443,
+        "meanCalls": 1.8851318359375,
+        "reductionVsTwo": 0.05743408203125
+      },
+      "selectedCertifiedPolicy": {
+        "n": 8192,
+        "correct": 6055,
+        "teacherCorrect": 6055,
+        "accuracy": 0.7391357421875,
+        "misses": 7236,
+        "falseSkip": 0,
+        "skipOk": 956,
+        "teacherDecisionMismatches": 0,
+        "calls": 15428,
+        "meanCalls": 1.88330078125,
+        "reductionVsTwo": 0.058349609375
+      }
+    },
+    "officialQQP": {
+      "canonicalOnePass": {
+        "n": 40430,
+        "correct": 29901,
+        "teacherCorrect": 30161,
+        "accuracy": 0.7395745733366312,
+        "misses": 0,
+        "falseSkip": 1602,
+        "skipOk": 38828,
+        "teacherDecisionMismatches": 1602,
+        "calls": 40430,
+        "meanCalls": 1,
+        "reductionVsTwo": 0.5
+      },
+      "alwaysTwoPass": {
+        "n": 40430,
+        "correct": 30161,
+        "teacherCorrect": 30161,
+        "accuracy": 0.7460054415038337,
+        "misses": 40430,
+        "falseSkip": 0,
+        "skipOk": 0,
+        "teacherDecisionMismatches": 0,
+        "calls": 80860,
+        "meanCalls": 2,
+        "reductionVsTwo": 0
+      },
+      "fixedCertifiedPolicy": {
+        "n": 40430,
+        "correct": 30161,
+        "teacherCorrect": 30161,
+        "accuracy": 0.7460054415038337,
+        "misses": 33776,
+        "falseSkip": 0,
+        "skipOk": 6654,
+        "teacherDecisionMismatches": 0,
+        "calls": 74206,
+        "meanCalls": 1.835419243136285,
+        "reductionVsTwo": 0.08229037843185749
+      },
+      "selectedCertifiedPolicy": {
+        "n": 40430,
+        "correct": 30161,
+        "teacherCorrect": 30161,
+        "accuracy": 0.7460054415038337,
+        "misses": 33629,
+        "falseSkip": 0,
+        "skipOk": 6801,
+        "teacherDecisionMismatches": 0,
+        "calls": 74059,
+        "meanCalls": 1.831783329210982,
+        "reductionVsTwo": 0.08410833539450902
+      }
+    },
+    "officialPAWS": {
+      "canonicalOnePass": {
+        "n": 8000,
+        "correct": 3631,
+        "teacherCorrect": 3623,
+        "accuracy": 0.453875,
+        "misses": 0,
+        "falseSkip": 140,
+        "skipOk": 7860,
+        "teacherDecisionMismatches": 140,
+        "calls": 8000,
+        "meanCalls": 1,
+        "reductionVsTwo": 0.5
+      },
+      "alwaysTwoPass": {
+        "n": 8000,
+        "correct": 3623,
+        "teacherCorrect": 3623,
+        "accuracy": 0.452875,
+        "misses": 7987,
+        "falseSkip": 0,
+        "skipOk": 13,
+        "teacherDecisionMismatches": 0,
+        "calls": 15987,
+        "meanCalls": 1.998375,
+        "reductionVsTwo": 0.0008124999999999938
+      },
+      "fixedCertifiedPolicy": {
+        "n": 8000,
+        "correct": 3623,
+        "teacherCorrect": 3623,
+        "accuracy": 0.452875,
+        "misses": 6503,
+        "falseSkip": 0,
+        "skipOk": 1497,
+        "teacherDecisionMismatches": 0,
+        "calls": 14503,
+        "meanCalls": 1.812875,
+        "reductionVsTwo": 0.09356249999999999
+      },
+      "selectedCertifiedPolicy": {
+        "n": 8000,
+        "correct": 3623,
+        "teacherCorrect": 3623,
+        "accuracy": 0.452875,
+        "misses": 6491,
+        "falseSkip": 0,
+        "skipOk": 1509,
+        "teacherDecisionMismatches": 0,
+        "calls": 14491,
+        "meanCalls": 1.811375,
+        "reductionVsTwo": 0.09431250000000002
+      }
+    }
+  },
+  "receipt": {
+    "dataset_splits": {
+      "gate": "1c95810961531fbcb5c0459e808b0e949558090997ed3f344fd10f3d9075ab85",
+      "freshQQP": "c6053ecb6a1208650c3f331e0e473003a15477640c1634eb10236eb655b2bd04",
+      "priorQQP": "6a43326460004b9a60c03ba0b806abdf3739cafda7b110c036fa1aff3b87876b",
+      "officialQQP": "f1f5320f82111aced7a8e3b6a5855e9890b93d9e80b8578adf42bf863bc137f7",
+      "officialPAWS": "e9454ac5eaa07c3c4d6936aa8da8320c4e06e7acd5ede53b61e01dfaa008f2d0"
+    },
+    "fresh_exclusions": "Normalized sentences in initial train/dev, prior gate/holdout, all direct edit/replay calibration, and official QQP holdout",
+    "overlay_sha256": "69e94884603d164c7fad4cfadd48d1c28e3bad8412d3f5bdcfd003ded3d6b50b",
+    "parent_sha256": "8d558c06862f2495577c4fb921a95281ea422026c7676694a5ba280cf92b548f",
+    "cutoff": 0.3,
+    "gpu_max_c": 46
+  }
+}

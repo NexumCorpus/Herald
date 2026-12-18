@@ -1,0 +1,11 @@
+{
+  "scopedWrong": 0,
+  "globalRefills": 9693,
+  "staleSourceOnlyWrong": 8394,
+  "queries": 10000,
+  "writes": 2500,
+  "hits": 6548,
+  "verifies": 3452,
+  "verificationReductionVsGlobal": 0.6438667079335603,
+  "scope": "Synthetic explicit-topic churn using the real deterministic Herald source verifier. No wall-clock claim."
+}

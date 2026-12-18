@@ -1,0 +1,5 @@
+{"utc_unix": 1797636861.62, "gpu_c": 35, "gpu_util_pct": 2, "vram_mib": 2414}
+{"utc_unix": 1797636865.62, "gpu_c": 36, "gpu_util_pct": 1, "vram_mib": 2831}
+{"utc_unix": 1797636869.62, "gpu_c": 42, "gpu_util_pct": 48, "vram_mib": 2806}
+{"utc_unix": 1797636873.67, "gpu_c": 39, "gpu_util_pct": 1, "vram_mib": 2820}
+{"utc_unix": 1797636874.55, "gpu_c": 46, "gpu_util_pct": 65, "vram_mib": 2820}

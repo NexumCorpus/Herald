@@ -162,3 +162,40 @@ The Python command is run from the experiment directory; the Node commands
 above assume the repository root. The demo shows an unstable assistant guess
 receiving review while only a separately verified user correction is quotable.
 The repository contains aggregate scores and split digests, not per-row predictions.
+
+
+## Certified early exit
+
+Software can sometimes prove a model call unnecessary instead of predicting
+whether it will help. For the symmetric paraphrase decision, the score of the
+unseen order is in [0,1]. After measuring p, the possible two-pass mean is
+[p/2, (p+1)/2]. If the interval is entirely on one side of the cutoff, skip
+the second pass. Otherwise obtain the reverse score. Equality counts as positive.
+When a pass is skipped the API returns an interval, not an invented ranking score.
+
+The search loop compared four deterministic orders on the existing 4,096-pair
+gate. It chose short-first by fewest calls; labels did not enter that selection.
+A new 12,288-pair QQP confirmation split excluded normalized sentences from
+the initial train/dev, prior gate/holdout, direct-edit/replay calibration, and
+official QQP validation. The selected algorithm replayed:
+
+| Panel | Second passes skipped | Model forwards saved | Decisions different from full mean |
+|---|---:|---:|---:|
+| 12,288 fresh QQP | 1,393 | 5.67% | 0 |
+| 8,192 prior QQP | 956 | 5.83% | 0 |
+| 40,430 labeled QQP | 6,801 | 8.41% | 0 |
+| 8,000 PAWS | 1,509 | 9.43% | 0 |
+
+These are replay-derived forward counts, not wall-clock speedups. The
+mathematical guarantee assumes finite scores in [0,1] from the same fixed
+deterministic scorer; a failed required pass is not a vote. It is a guarantee
+relative to the two-pass decision, not to human labels or calibrated ranking,
+and not permission to apply symmetry to a directional relation. The GPU
+scoring export sampled up to 46 C. Reproduce from the experiment directory:
+
+    python anchor_weight_loop.py --cascade-export --overlay-replay internal-only.safetensors --overlay-sha256 <trusted-local-sha256>
+
+Then from the repository root:
+
+    node experiments/weight-space/certified-paraphrase-bench.mjs experiments/weight-space/cascade-743/cascade-scores.json
+    node --test

@@ -135,3 +135,26 @@ Herald is not a universal recall benchmark, a prompt-injection guarantee, or a p
 ## Optional stability audit
 
 [countercheck](countercheck.mjs) compares reversible model states without granting them source authority. Its paraphrase-only symmetry rule removes input-order flips. See the [GPU evaluation and limits](experiments/weight-space/README.md#countercheck-the-model-is-a-witness-not-the-judge).
+
+
+## Skip work only when it cannot change the answer
+
+Two optional paths share one rule: before skipping a check, identify what
+could still change the result.
+
+- [Certified paraphrase](certified-paraphrase.mjs) bounds the unseen reverse
+  score. When that score cannot change the decision, Herald does not ask for
+  it. A new 12,288-pair QQP panel replayed with 1,393 fewer model forwards and
+  zero differences versus full two-pass decisions.
+- [Scoped recall](scoped-recall.mjs) caches exact receipts against the topic
+  revision that made them valid. A new correction invalidates that topic,
+  even when the old quote still exists. On 10,000 synthetic queries against
+  the actual source verifier, scoped invalidation used **3,452 verifications
+  versus 9,693** for whole-cache invalidation, with **zero stale answers**.
+  Caching only the source quote served 8,394 stale answers in that churn test.
+
+The scoped cache must receive complete topic snapshots for one already
+authorized owner. It is not a natural-language router, a change-stream
+reader, or a stand-in for source authorization. Invalidate on a source gap
+before serving recall. Counts are not wall-clock timings. Run the memory
+stress test with node scoped-recall-bench.mjs. Both paths are opt-in.
