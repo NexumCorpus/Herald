@@ -77,6 +77,7 @@ const receipt = index.lookup({ topic: 'Harbor cabinet handle', intent: 'current'
 - Each history row has `{ id, role, content }`; IDs are unique, positive, increasing message ordinals. Each correction has `{ corrected: true, originalSource, source }`; both source objects carry `{ messageId, quote }`.
 - `verified` means that the selected records, speaker labels, exact text, and supplied links agree. It does not certify that the user's statement is factually true or that an omitted link never existed. `current` means the latest end of that **linked chain**, not the newest message in the archive.
 - Missing or altered records, wrong speakers, forks, merges, and duplicate edges invalidate a chain. Ambiguous and unmatched topics produce an abstention, not a nearest-topic answer.
+- Timeline lookups abstain instead of silently clipping a chain beyond 64 records (configurable with maxTimelineRecords). This is a record limit, not a token count.
 - The index snapshots inputs. Rebuild it when the archive or links change. Lookups use shared topic words, not embeddings or model generation; a renamed topic or unfamiliar phrasing can fail to match. Structured lookup avoids intent-parsing misses but does not do semantic search.
 - The offline benchmark is a deterministic synthetic retrieval test, not an evaluation of model output, live integration, or context-window size.
 

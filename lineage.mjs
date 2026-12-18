@@ -19,7 +19,9 @@ const timelines=/\b(?:timeline|history|over time|sequence of corrections)\b/i;
 const original=/\b(?:original(?:ly)?|initial(?:ly)?|first|at the start|started with)\b/i;
 const current=/\b(?:current(?:ly)?|now|latest|final|as of today|settle(?:d)? on|land(?:ed)? on|end(?:ed)? up)\b/i;
 
-export function createLineageIndex(history,ownerMemories) {
+export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64}={}) {
+ if(!Number.isSafeInteger(maxTimelineRecords)||maxTimelineRecords<2)
+  throw new RangeError('maxTimelineRecords must be an integer of at least two');
  const byId=new Map();
  for(const row of history){
   if(!ordinal(row?.id))continue;
@@ -118,6 +120,8 @@ export function createLineageIndex(history,ownerMemories) {
   return {component:best};
  }
  function project(best,intent){
+  if(intent==='timeline'&&best.sorted.length>maxTimelineRecords)
+   return miss('timeline-too-long');
   const ids=intent==='original'?best.sorted.slice(0,1):intent==='current'?best.sorted.slice(-1):
    intent==='both'?[best.sorted[0],best.sorted.at(-1)]:best.sorted;
   return {status:'verified',intent,records:ids.map(read)};
@@ -142,12 +146,14 @@ export function createLineageIndex(history,ownerMemories) {
  // The caller supplies the cursor only from the immediately preceding successful
  // memory answer in the same conversation. It is not a persistent identifier.
  const cursors=new WeakMap();
+ const noCursor=reply=>({reply,cursor:null});
  const conversation=(component,intent)=>{
+  const reply=project(component,intent);
+  if(reply.status!=='verified')return noCursor(reply);
   const cursor=Object.freeze(Object.create(null));
   cursors.set(cursor,component);
-  return {reply:project(component,intent),cursor};
+  return {reply,cursor};
  };
- const noCursor=reply=>({reply,cursor:null});
  function beginRecall(question){
   const intent=intentFor(question);
   if(!intent)return noCursor(miss('unsupported-question'));

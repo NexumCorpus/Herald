@@ -137,3 +137,53 @@ test('dialogue session clears on an intervening topic and cannot cross owner ses
  one.clear();
  assert.equal(one.ask('And now?',index).status,'abstain');
 });
+
+test('seeded correction graphs preserve all true suffixes and refuse damaged ones',()=>{
+ let state=0x4837;
+ function random(){
+  state=(Math.imul(1664525,state)+1013904223)>>>0;
+  return state/2**32;
+ }
+ function shuffled(items){
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--){
+   const j=Math.floor(random()*(i+1));
+   [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+ }
+ for(let trial=0;trial<96;trial++){
+  const length=2+Math.floor(random()*10);
+  const topic='Coastal design drawer '+(1000+trial);
+  const revisions=Array.from({length},(_,i)=>user(i*3+1,topic+': version '+i));
+  const distractors=revisions.map(r=>assistant(r.id+1,r.content)); // identical words, different speaker
+  const h=shuffled([...revisions,...distractors]);
+  const l=shuffled(revisions.slice(1).map((b,i)=>link(revisions[i],b)));
+  const q='What is current for '+topic+'?';
+  const good=recallLineage(q,h,l);
+  assert.deepEqual(ids(good),[revisions.at(-1).id]);
+  assert.equal(good.records[0].quote,revisions.at(-1).content);
+  assert.deepEqual(ids(recallLineage('Show me the history of '+topic+'.',h,l)),revisions.map(r=>r.id));
+
+  const tail=revisions.at(-1);
+  const damaged=h.map(r=>r.id===tail.id?{...r,role:'assistant'}:r);
+  const broken=recallLineage(q,damaged,l);
+  assert.equal(broken.status,'abstain');
+  const duplicate=recallLineage(q,[...h,{...tail}],l);
+  assert.equal(duplicate.status,'abstain');
+  const wrongLink=l.map(edge=>edge.source.messageId===tail.id?
+   {...edge,source:{messageId:tail.id+1,quote:edge.source.quote}}:edge);
+  assert.equal(recallLineage(q,h,wrongLink).status,'abstain');
+ }
+});
+
+test('an overlong timeline abstains without clipping or hiding the true endpoints',()=>{
+ const index=createLineageIndex(rows,edges,{maxTimelineRecords:2});
+ assert.equal(index.recall('Show me the history of '+handle+'.').reason,'timeline-too-long');
+ assert.deepEqual(ids(index.lookup({topic:handle,intent:'both'})),[1,7]);
+ const opened=index.beginRecall('What is current for '+handle+'?');
+ const failed=index.continueRecall(opened.cursor,'Show me the full history.');
+ assert.equal(failed.reply.reason,'timeline-too-long');
+ assert.equal(failed.cursor,null);
+ assert.throws(()=>createLineageIndex(rows,edges,{maxTimelineRecords:1}),RangeError);
+});
