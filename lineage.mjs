@@ -217,8 +217,17 @@ export function createLineageIndex(history,ownerMemories,{
  function requestFor(question){
   return (facets&&parseRecallFrame(question))||{topic:question,intent:intentFor(question)};
  }
+ function findRequest({topic,excluded}){
+  const main=resolve(topic);
+  if(!main.component||!excluded)return main;
+  const contrast=resolve(excluded);
+  return contrast.component&&contrast.component!==main.component?main:miss('unresolved-exclusion');
+ }
  function recall(question){
-  return lookup(requestFor(question));
+  const request=requestFor(question);
+  if(!request.intent)return miss('unsupported-question');
+  const found=findRequest(request);
+  return found.component?project(found.component,request.intent):found;
  }
 
  // Optional same-topic dialogue, only for explicitly listed short follow-ups.
@@ -234,10 +243,10 @@ export function createLineageIndex(history,ownerMemories,{
   return {reply,cursor};
  };
  function beginRecall(question){
-  const {topic,intent}=requestFor(question);
-  if(!intent)return noCursor(miss('unsupported-question'));
-  const found=resolve(topic);
-  return found.component?conversation(found.component,intent):noCursor(found);
+  const request=requestFor(question);
+  if(!request.intent)return noCursor(miss('unsupported-question'));
+  const found=findRequest(request);
+  return found.component?conversation(found.component,request.intent):noCursor(found);
  }
  function continueRecall(cursor,question){
   const component=cursors.get(cursor);
@@ -254,7 +263,56 @@ export function createLineageIndex(history,ownerMemories,{
   const intent=Object.keys(followups).find(key=>followups[key].test(wording));
   return intent?conversation(component,intent):noCursor(miss('unsupported-followup'));
  }
- return Object.freeze({recall,lookup,beginRecall,continueRecall});
+ // An uncertain route can offer choices, but it cannot emit evidence until
+ // the owner selects one. Tickets are snapshot-bound and strictly single-use.
+ const tickets=new WeakMap();
+ function suggestRecall(question){
+  const request=requestFor(question);
+  const {topic,intent,excluded}=request;
+  if(!intent)return miss('unsupported-question');
+  const found=findRequest(request);
+  if(found.component)return project(found.component,intent);
+  if(excluded||!['no-linked-topic','ambiguous-topic'].includes(found.reason))return found;
+  const q=terms(topic);
+  if(q.size<2)return found;
+  const pool=new Set();
+  for(const key of q)for(const entry of search.get(key)??[])pool.add(entry);
+  const matches=[];
+  const numeric=[...q].filter(key=>/^\p{N}+$/u.test(key));
+  for(const component of pool){
+   let hits=0;
+   for(const sig of component.signatures){
+    if(!numeric.every(key=>sig.has(key)))continue;
+    hits=Math.max(hits,[...q].filter(key=>sig.has(key)).length);
+   }
+   if(hits>=2)matches.push({component,hits});
+  }
+  matches.sort((a,b)=>b.hits-a.hits||a.component.sorted[0]-b.component.sorted[0]);
+  if(!matches.length||!matches[0].component.valid)return found;
+  // If the nearest candidates include invalid chains or too many ties, do
+  // not hide them by steering the owner toward another intact chain.
+  const nearest=matches.filter(entry=>entry.hits===matches[0].hits);
+  if(nearest.length>3||nearest.some(entry=>!entry.component.valid))return found;
+  const choices=nearest.map(({component},i)=>({
+   id:'choice-'+(i+1),
+   label:[...component.signatures[0]].slice(0,10).join(' '),
+  }));
+  if(new Set(choices.map(choice=>choice.label)).size!==choices.length)return found;
+  const ticket=Object.freeze(Object.create(null));
+  tickets.set(ticket,{nearest,intent});
+  return {status:'clarification',choices,ticket};
+ }
+ function confirmRecall(ticket,choiceId){
+  const pending=tickets.get(ticket);
+  if(!pending)return miss('stale-clarification');
+  tickets.delete(ticket);
+  const i=typeof choiceId==='string'?/^choice-([1-3])$/.exec(choiceId):null;
+  const selected=i?pending.nearest[Number(i[1])-1]:null;
+  return selected?project(selected.component,pending.intent):miss('unrecognized-choice');
+ }
+
+ function cancelClarification(ticket){return tickets.delete(ticket);}
+ return Object.freeze({recall,lookup,beginRecall,continueRecall,suggestRecall,confirmRecall,cancelClarification});
 }
 export function recallLineage(question,history,ownerMemories){
  return createLineageIndex(history,ownerMemories).recall(question);

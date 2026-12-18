@@ -71,7 +71,17 @@ export function semanticIntent(question){
 export function parseRecallFrame(question){
  if(typeof question!=='string'||question.length>600)return null;
  const q=question.normalize('NFKC').replace(/[’‘]/g,"'").trim().replace(/[?.!]+$/,'');
+ const contrast=q.match(/^what (?:is|was) (?:(?:my|our|the) )?(current|original|initial|latest) (.+?),\s*not (?:(?:my|our|the) )?(.+)$/i);
+ if(contrast&&!/[?;:,]/.test(contrast[2]+contrast[3])&&
+    !/\b(?:not|except|excluding|rather than)\b/i.test(contrast[2]+' '+contrast[3])){
+  return {intent:/original|initial/i.test(contrast[1])?'original':'current',topic:contrast[2],excluded:contrast[3]};
+ }
  const grammar=[
+  ['original',/^before (?:the |any )?(?:revisions?|corrections?|changes|updates),?\s+what (?:did|had) (?:i|we) (?:write down|written down|record|recorded|choose|chosen) for (.+)$/i],
+  ['current',/^what did (?:i|we) (?:finally |ultimately )?(?:land on|settle on|go with|end up choosing) for (.+)$/i],
+  ['current',/^(?:what|which) (.+?) (?:option )?did (?:i|we) (?:end up sticking with|stick with|finally settle on)$/i],
+  ['both',/^for (.+?),\s*what was (?:my|our|the) (?:starting|initial|first) (?:choice|plan|decision) (?:versus|compared with|and) (?:the one (?:i|we) kept|(?:my|our|the) (?:current|final) (?:choice|plan|decision))$/i],
+  ['timeline',/^(?:list|show) (?:(?:my|our|the) )?(?:changes|revisions|corrections) to (.+?) from (?:earliest to (?:most recent|latest)|first to last)(?:,\s*including the starting point)?$/i],
   ['both',/^what (.+?) did (?:i|we) start with and (?:which one|what) (?:stuck|did (?:i|we) end up (?:with|using))$/i],
   ['original',/^before (?:i|we) changed (?:my|our) mind,?\s+(?:what|which) (.+?) (?:had (?:i|we) picked|did (?:i|we) (?:pick|choose|want))$/i],
   ['original',/^what did (?:i|we) (?:pencil in|note down|write down|put down) for (.+?) (?:to begin with|at first|initially)$/i],

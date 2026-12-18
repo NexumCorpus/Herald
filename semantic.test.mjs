@@ -48,3 +48,36 @@ test('caller-defined equivalences route locally and cannot silently overwrite ex
  assert.equal(createLineageIndex([a,b],[edge(a,b)],{conceptGroups:[['anchor','footing']]}).recall(q).records?.[0]?.messageId,2);
  assert.throws(()=>createLineageIndex([a,b],[edge(a,b)],{conceptGroups:[['booking','footing']]}),/Overlapping/);
 });
+test('ambiguous routes offer labels, not quotes, until a one-time choice is confirmed',()=>{
+ const i=createLineageIndex(rows,links);
+ const q='What is current for North cargo pickup station?';
+ const suggestion=i.suggestRecall(q);
+ assert.equal(suggestion.status,'clarification');
+ assert.equal(suggestion.records,undefined);
+ assert.deepEqual(suggestion.choices.map(choice=>choice.label),[
+  'north cargo pickup station 4','north cargo pickup station 5',
+ ]);
+ const foreign=createLineageIndex(rows,links);
+ assert.equal(foreign.confirmRecall(suggestion.ticket,'choice-2').reason,'stale-clarification');
+ assert.equal(i.confirmRecall({},'choice-2').reason,'stale-clarification');
+ assert.deepEqual(i.confirmRecall(suggestion.ticket,'choice-2').records,[{messageId:7,role:'user',quote:d.content}]);
+ assert.equal(i.confirmRecall(suggestion.ticket,'choice-1').reason,'stale-clarification');
+ const later=i.suggestRecall(q);
+ assert.equal(i.cancelClarification(later.ticket),true);
+ assert.equal(i.confirmRecall(later.ticket,'choice-1').reason,'stale-clarification');
+});
+test('clarification does not steer around a numeric mismatch or a broken nearest chain',()=>{
+ const i=createLineageIndex(rows,links);
+ assert.equal(i.suggestRecall('What is current for North cargo pickup station 9?').status,'abstain');
+ const broken=createLineageIndex([a,{...b,role:'assistant'},c,d,s],links);
+ assert.equal(broken.suggestRecall('What is current for North cargo pickup station?').status,'abstain');
+});
+
+
+test('a contrast resolves both subjects before returning only the named positive subject',()=>{
+ const i=createLineageIndex(rows,links);
+ assert.equal(i.recall('What is my current North cargo pickup station 4, not my North cargo pickup station 5?').records?.[0]?.messageId,3);
+ assert.equal(i.recall('What is my current North cargo pickup station 4, not my North cargo pickup station 9?').reason,'unresolved-exclusion');
+ assert.equal(i.recall('What is my current North cargo pickup station 4, not my North cargo pickup station 4?').reason,'unresolved-exclusion');
+ assert.equal(i.recall('What is not my current North cargo pickup station 4?').status,'abstain');
+});

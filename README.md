@@ -6,6 +6,33 @@ Herald is an experimental memory layer for local language models. It retrieves e
 
 This repository is a **standalone reference implementation**, not the full local agent. It does not run a model, manage a GPU, or include a bot.
 
+## What changed in this revision
+
+Herald now resolves the topic separately from the version being requested, walks explicit owner correction chains, and can return the original, current linked version, both endpoints, or the full timeline. Short same-topic follow-ups such as “And now?” reuse a verified chain instead of guessing what the pronoun refers to. The model-free path returns exact stored wording and source IDs.
+
+Topic resolution tries exact shared wording and caller-approved aliases first. A fallback recognizes bounded English question frames and a small set of routing equivalences, such as `pickup` and `collection`. It still requires all remaining qualifiers, a shared literal anchor, and one valid chain. `{ semantic: false }` disables the fallback; `conceptGroups` adds explicitly chosen, archive-local equivalences. No embeddings, API keys, model weights, or network access are needed.
+
+### Ask rather than guess
+
+`index.suggestRecall(question)` can return up to three candidate labels when automatic recall is uncertain. It does not return quotes in that state. Show the labels and a “none of these” option to the owner. Only after an explicit owner choice, call `index.confirmRecall(ticket, choiceId)`. Cancel the ticket when the conversation moves on. Tickets are single-use, scoped to the creating index, not durable, and not authentication. Callers must isolate and authorize the archive and owner session. A suggestion can be wrong; never call confirmation on behalf of the owner.
+
+### Reproduce the comparison
+
+```sh
+node --test
+node evaluate.mjs
+node herald-weight-experiment.mjs
+```
+
+| Evaluation | Lexical only | Revised automatic recall | Limits |
+| --- | ---: | ---: | --- |
+| First diagnostic, tuned after the initial run | 3/9 exact | 9/9 exact | Development set |
+| Second diagnostic, initially a tie before added frames | 4/10 exact | 10/10 exact | Used for development after the first blind run |
+| Third agent-authored set, not used for tuning | 2/10 exact | 3/10 exact | Both abstained on all 10 negatives; no wrong verified answers |
+| Optional clarification on the third set | — | 2 of 7 unresolved positives included the right choice | Also offered options for 6 negatives. This is not automatic recall. |
+
+The weight experiment fitted a small CPU ranking model, not Gemma. On its synthetic held-out topics, learned and equal weights tied: both got 36/36 answerable items and abstained on all 16 negatives, while raw lexical features got 12/36. A shuffled-label control answered none. The templates and equivalences were shared across those splits, so this supports the feature design more than the learned weights. Nothing from that experiment runs in the default harness.
+
 ## Why it exists
 
 In a controlled local replay, a 31B model retrieved a correction, ran out of output space, and then retried **without the correction**. Its fallback sounded fluent but confidently said the information had never been provided. The information was not missing from storage. It was missing from the second request.
@@ -24,7 +51,7 @@ Requires Node.js 24. No packages, network, model, or GPU needed.
 
 ```sh
 node demo.mjs
-node --test herald.test.mjs
+node --test
 ```
 
 The demo supplies synthetic history and a mock completion. The first completion is deliberately capped; the second receives the same exact records. Try changing the correction’s speaker from `user` to `assistant`: the selector should stop treating it as an owner correction.
@@ -55,7 +82,7 @@ These are observations from the **larger isolated harness**, not claims that the
 - **Runtime:** [llama.cpp](https://github.com/ggml-org/llama.cpp), RTX 5060 Ti with 16 GB VRAM, 16,384 active tokens. The local setup ran the projector on the CPU.
 - **Exact source:** [Gemma 4 31B ARA Heretic GGUF at the pinned Hugging Face revision](https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF/tree/fc33534ae3f26650903a64105512b7bd42841328). Model access and terms are separate. No weights or third-party runtime code are included here.
 
-## Experimental: correction lineages
+## Integration: correction lineages
 
 A single correction is not the whole history. The lineage prototype answers **original**, **latest linked**, **both**, or **timeline** queries from exact user records. It follows explicit correction links; it does not infer a correction from a newer message or an assistant’s guess.
 
