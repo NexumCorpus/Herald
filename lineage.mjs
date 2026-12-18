@@ -1,3 +1,5 @@
+import {compileConcepts,semanticIntent} from './semantic.mjs';
+
 /** Conservative, model-free lookup over explicit owner correction links.
  * Input must already be scoped to one authorized archive. IDs are increasing
  * message ordinals; links do not imply that unlinked statements are obsolete.
@@ -13,13 +15,16 @@ const scaffold=new Set((
  'one give deciding decide put scheduled schedule set picked'
 ).split(' '));
 const terms=s=>new Set((s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[])
- .filter(w=>w.length>2&&!scaffold.has(w)));
+ .filter(w=>(w.length>2||/^\p{N}+$/u.test(w))&&!scaffold.has(w)));
 const ordinal=n=>Number.isSafeInteger(n)&&n>0;
 const timelines=/\b(?:timeline|history|over time|sequence of corrections)\b/i;
 const original=/\b(?:original(?:ly)?|initial(?:ly)?|first|at the start|started with)\b/i;
 const current=/\b(?:current(?:ly)?|now|latest|final|as of today|settle(?:d)? on|land(?:ed)? on|end(?:ed)? up)\b/i;
 
-export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64,approvedAliases=[]}={}) {
+export function createLineageIndex(history,ownerMemories,{
+ maxTimelineRecords=64,approvedAliases=[],semantic=true,conceptGroups=[],
+}={}) {
+ const facets=semantic?compileConcepts(conceptGroups):null;
  if(!Number.isSafeInteger(maxTimelineRecords)||maxTimelineRecords<2)
   throw new RangeError('maxTimelineRecords must be an integer of at least two');
  const byId=new Map();
@@ -86,10 +91,32 @@ export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64,
     }
    }
   }
-  components.push({signatures,valid,sorted});
+  const semanticSignatures=[];
+  if(facets){
+   const semanticKeys=records.map(r=>facets(r.quote,scaffold));
+   const first=semanticKeys[0];
+   if(first)semanticSignatures.push({
+    facets:new Set([...first.facets].filter(k=>semanticKeys.every(s=>s.facets.has(k)))),
+    literal:new Set([...first.literal].filter(k=>semanticKeys.every(s=>s.literal.has(k)))),
+   });
+   if(!valid)for(const id of sorted){
+    for(const next of outgoing.get(id)??[]){
+     const a=facets(read(id).quote,scaffold), b=facets(read(next).quote,scaffold);
+     semanticSignatures.push({
+      facets:new Set([...a.facets].filter(k=>b.facets.has(k))),
+      literal:new Set([...a.literal].filter(k=>b.literal.has(k))),
+     });
+    }
+   }
+  }
+  components.push({signatures,semanticSignatures,valid,sorted});
  }
- const search=new Map();
+ const search=new Map(), semanticSearch=new Map();
  for(const component of components){
+  for(const sig of component.semanticSignatures)for(const key of sig.facets){
+   if(!semanticSearch.has(key))semanticSearch.set(key,new Set());
+   semanticSearch.get(key).add(component);
+  }
   const keys=new Set();
   for(const signature of component.signatures)for(const key of signature)keys.add(key);
   for(const key of keys){
@@ -144,6 +171,29 @@ export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64,
   // A routing alias cannot override existing ambiguous or broken evidence.
   return direct.reason==='no-linked-topic'?target:direct;
  }
+ function findSemantic(topic){
+  if(!facets||typeof topic!=='string'||topic.length>600)return miss('no-linked-topic');
+  const query=facets(topic,scaffold,{query:true});
+  if(query.facets.size<2||!query.literal.size)return miss('no-linked-topic');
+  const postings=[...query.facets].map(key=>semanticSearch.get(key));
+  if(postings.some(p=>!p))return miss('no-linked-topic');
+  postings.sort((a,b)=>a.size-b.size);
+  let best=null;
+  for(const component of postings[0]){
+   if(!postings.every(p=>p.has(component)))continue;
+   if(!component.semanticSignatures.some(sig=>
+    [...query.facets].every(key=>sig.facets.has(key))&&
+    [...query.literal].some(key=>sig.literal.has(key))))continue;
+   if(best)return miss('ambiguous-topic');
+   best=component;
+  }
+  if(!best)return miss('no-linked-topic');
+  return best.valid?{component:best}:miss('invalid-lineage');
+ }
+ function resolve(topic){
+  const exact=find(topic);
+  return exact.reason==='no-linked-topic'?findSemantic(topic):exact;
+ }
  function project(best,intent){
   if(intent==='timeline'&&best.sorted.length>maxTimelineRecords)
    return miss('timeline-too-long');
@@ -153,10 +203,11 @@ export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64,
  }
  function lookup({topic,intent}={}){
   if(!allowed.has(intent))return miss('unsupported-question');
-  const found=find(topic);
+  const found=resolve(topic);
   return found.component?project(found.component,intent):found;
  }
  function intentFor(question){
+  if(facets)return semanticIntent(question);
   if(typeof question!=='string'||/^\s*(?:why|who|when)\b/i.test(question))return null;
   const wantsOriginal=original.test(question), wantsCurrent=current.test(question);
   const intent=timelines.test(question)?'timeline':wantsOriginal&&wantsCurrent?'both':
@@ -182,7 +233,7 @@ export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64,
  function beginRecall(question){
   const intent=intentFor(question);
   if(!intent)return noCursor(miss('unsupported-question'));
-  const found=find(question);
+  const found=resolve(question);
   return found.component?conversation(found.component,intent):noCursor(found);
  }
  function continueRecall(cursor,question){
