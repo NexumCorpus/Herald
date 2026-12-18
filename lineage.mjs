@@ -19,7 +19,7 @@ const timelines=/\b(?:timeline|history|over time|sequence of corrections)\b/i;
 const original=/\b(?:original(?:ly)?|initial(?:ly)?|first|at the start|started with)\b/i;
 const current=/\b(?:current(?:ly)?|now|latest|final|as of today|settle(?:d)? on|land(?:ed)? on|end(?:ed)? up)\b/i;
 
-export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64}={}) {
+export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64,approvedAliases=[]}={}) {
  if(!Number.isSafeInteger(maxTimelineRecords)||maxTimelineRecords<2)
   throw new RangeError('maxTimelineRecords must be an integer of at least two');
  const byId=new Map();
@@ -99,7 +99,7 @@ export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64}
  }
  const miss=reason=>({status:'abstain',reason});
  const allowed=new Set(['original','current','both','timeline']);
- function find(topic){
+ function findDirect(topic){
   if(typeof topic!=='string')return miss('unsupported-question');
   const q=terms(topic);
   if(q.size<2)return miss('no-linked-topic');
@@ -118,6 +118,31 @@ export function createLineageIndex(history,ownerMemories,{maxTimelineRecords=64}
   if(!best)return miss('no-linked-topic');
   if(!best.valid)return miss('invalid-lineage');
   return {component:best};
+ }
+ // Alias rules are navigation metadata from the caller, not evidence.
+ // Exact normalized phrase only; never recursively resolve an alias target.
+ const phrase=text=>[...terms(text)].join(' ');
+ const aliases=new Map();
+ for(const rule of approvedAliases){
+  if(typeof rule?.phrase!=='string'||typeof rule.topic!=='string')
+   throw new TypeError('Each approved alias needs a phrase and topic');
+  const key=phrase(rule.phrase);
+  if(!key)throw new TypeError('Approved alias needs a nonempty phrase');
+  if(!aliases.has(key))aliases.set(key,new Map());
+  aliases.get(key).set(phrase(rule.topic),rule.topic);
+ }
+ function find(topic){
+  const direct=findDirect(topic);
+  if(typeof topic!=='string')return direct;
+  const alias=aliases.get(phrase(topic));
+  if(!alias)return direct;
+  if(alias.size!==1)return miss('ambiguous-alias');
+  const target=findDirect(alias.values().next().value);
+  if(direct.component){
+   return target.component===direct.component?direct:miss('ambiguous-alias');
+  }
+  // A routing alias cannot override existing ambiguous or broken evidence.
+  return direct.reason==='no-linked-topic'?target:direct;
  }
  function project(best,intent){
   if(intent==='timeline'&&best.sorted.length>maxTimelineRecords)

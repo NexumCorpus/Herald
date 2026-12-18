@@ -187,3 +187,27 @@ test('an overlong timeline abstains without clipping or hiding the true endpoint
  assert.equal(failed.cursor,null);
  assert.throws(()=>createLineageIndex(rows,edges,{maxTimelineRecords:1}),RangeError);
 });
+
+test('approved exact aliases locate records without fabricating source text or changing unrelated matches',()=>{
+ const alias={phrase:'Cabinet drawer pull',topic:'Severn cabinet handle'};
+ const q='What is current for the cabinet drawer pull?';
+ assert.equal(createLineageIndex(rows,edges).recall(q).status,'abstain');
+ const approved=createLineageIndex(rows,edges,{approvedAliases:[alias]});
+ const reply=approved.recall(q);
+ assert.deepEqual(ids(reply),[7]);
+ assert.equal(reply.records[0].quote,c.content);
+ assert.equal(approved.recall('What is current for the cabinet drawer pull screws?').status,'abstain');
+ assert.equal(approved.recall('What is current for the cabinet pull drawer?').status,'abstain');
+ const other={phrase:'Cabinet drawer pull',topic:'Severn cabinet hinges'};
+ const conflict=createLineageIndex(rows,edges,{approvedAliases:[alias,other]});
+ assert.equal(conflict.recall(q).reason,'ambiguous-alias');
+ const direct=createLineageIndex(rows,edges,{approvedAliases:[
+  {phrase:'Severn cabinet handle',topic:'Severn cabinet hinges'},
+ ]});
+ assert.equal(direct.recall('What is current for '+handle+'?').reason,'ambiguous-alias');
+ const cycle=createLineageIndex(rows,edges,{approvedAliases:[
+  {phrase:'Cabinet drawer pull',topic:'Brass pull'},
+  {phrase:'Brass pull',topic:'Cabinet drawer pull'},
+ ]});
+ assert.equal(cycle.recall(q).reason,'no-linked-topic');
+});

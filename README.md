@@ -91,7 +91,7 @@ const receipt = index.lookup({ topic: 'Harbor cabinet handle', intent: 'current'
 - `node lineage-dialogue-bench.mjs` is a development set: 10/13 answerable queries returned the correct exact records. The other three abstained, as did seven unsupported or ambiguous queries.
 - `node lineage-heldout.mjs` uses different topics and phrasing: 6/8 answerable queries returned the expected records; two abstained. All four expected declines and all seven multi-turn checks matched expectations.
 
-The dialogue tests score the returned source records, not the readability or factual accuracy of a generated answer. The reference will miss some valid paraphrases and does not infer aliases.
+The dialogue tests score the returned source records, not the readability or factual accuracy of a generated answer. The reference will miss some valid paraphrases and does not infer aliases. A caller can supply an owner-approved mapping such as approvedAliases: [{ phrase: "dock reopening", topic: "North Wharf launch date" }]. Aliases match ordered topic words after normalization and can locate a chain, but never supply a quote or replace conflicting direct evidence.
 
 ## Next experiments
 
