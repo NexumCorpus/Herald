@@ -113,3 +113,52 @@ previously measured edit, not independent improvement on a new dataset.
 Peak sampled GPU temperature in the replay was 44 C.
 
     python anchor_weight_loop.py --overlay-replay internal-only.safetensors --overlay-sha256 <trusted-local-sha256>
+
+
+## Countercheck: the model is a witness, not the judge
+
+A second model state provides evidence about the **stability of a prediction**,
+not evidence that the prediction is true. Herald now has an opt-in
+[countercheck module](../../countercheck.mjs) with two distinct operations:
+
+- **Escalate an unstable reading.** Compare identical inputs under the parent
+  and a verified reversible weight overlay. Also compare the two input orders.
+  An instability is a reason to inspect a candidate, never permission to quote it.
+- **Enforce what must not change.** For the explicitly symmetric question
+  "are these paraphrases?", average the two orders at the existing cutoff.
+  The returned score is symmetric by construction. Do not use this rule for
+  entailment, speaker attribution, corrections, or anything else with a direction.
+
+### Benchmarks
+
+The 10% review budget was fixed; all four policies had identical underlying
+predictions. On the 4,096-pair selection panel, raw confidence referred more
+errors than swap, weight, or joint disagreement (193 vs. 181, 179, and 167).
+On 8,192 locked QQP pairs the joint policy referred 361 vs. confidence's 407;
+on 40,430 labeled QQP pairs, 1,826 vs. 1,944. Disagreement did **not** earn
+the default routing slot. Referring an error does not demonstrate repairing it.
+
+The exploratory symmetry pass used the same previous benchmark panels and
+unchanged 0.30 cutoff. It is not a new blind evaluation of accuracy.
+
+| Panel | One direction | Both orders | Classification flips on swap |
+|---|---:|---:|---:|
+| 8,192 frozen QQP | 73.62% | 73.91% | 643 to 0 |
+| 40,430 labeled QQP | 74.26% | 74.60% | 3,201 to 0 |
+| 8,000 PAWS | 45.19% | 45.29% | 293 to 0 |
+
+Stability is the strong result. The accuracy change is small, and PAWS remains
+weak. Two score passes are required for symmetry; the full diagnostic uses
+four. The candidate path stays offline and does not change source verification.
+
+Reproduce with the same local overlay and pinned inputs:
+
+    python anchor_weight_loop.py --countercheck-export --overlay-replay internal-only.safetensors --overlay-sha256 <trusted-local-sha256>
+    node experiments/weight-space/countercheck-bench.mjs experiments/weight-space/countercheck-743/countercheck-scores.json
+    node countercheck-demo.mjs
+    node --test
+
+The Python command is run from the experiment directory; the Node commands
+above assume the repository root. The demo shows an unstable assistant guess
+receiving review while only a separately verified user correction is quotable.
+The repository contains aggregate scores and split digests, not per-row predictions.

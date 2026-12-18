@@ -22,6 +22,7 @@ p.add_argument('--cal',type=int,default=6400)
 p.add_argument('--cpu',action='store_true')
 p.add_argument('--overlay-replay')
 p.add_argument('--overlay-sha256')
+p.add_argument('--countercheck-export',action='store_true')
 a=p.parse_args()
 if bool(a.overlay_replay)!=bool(a.overlay_sha256):p.error('Provide both overlay replay arguments')
 torch.set_num_threads(a.threads)
@@ -29,7 +30,8 @@ torch.set_num_interop_threads(1)
 torch.use_deterministic_algorithms(True)
 loc=pathlib.Path(__file__).resolve().parent
 os.chdir(loc)
-label="overlay-replay" if a.overlay_replay else "anchor-loop"
+label="countercheck" if a.countercheck_export else ("overlay-replay" if a.overlay_replay else "anchor-loop")
+if a.countercheck_export and not a.overlay_replay:p.error("Countercheck needs a verified overlay")
 root=pathlib.Path(f"{label}-{a.seed}{'-smoke' if a.smoke else ''}")
 root.mkdir(exist_ok=True)
 def sha(p):
@@ -240,6 +242,33 @@ def capture(pack):
 def overlap(r):
  x=set(norm(r[0]).split());y=set(norm(r[1]).split());return len(x&y)/max(1,len(x|y))
 
+
+
+if a.countercheck_export:
+ from weight_overlay import TARGET, apply_overlay, verify_overlay
+ p=loc/'direct-loop-743'/'parent.safetensors'
+ o=pathlib.Path(a.overlay_replay)
+ parent=load_file(str(p))
+ for name, parameter in model.named_parameters():
+  if name in parent:parameter.copy_(parent[name].to(device))
+ target,_=verify_overlay(o,a.overlay_sha256,parent)
+ def serialized_scores(rows):
+  revision=[(v,u,y) for u,v,y in rows]
+  p0,p1=encode(rows),encode(revision)
+  base=np.column_stack((ps(predict(model,p0)),ps(predict(model,p1))))
+  with apply_overlay(ff,parent[TARGET],target):
+   changed=np.column_stack((ps(predict(model,p0)),ps(predict(model,p1))))
+  return np.column_stack((np.array([r[2] for r in rows]),base,changed)).tolist()
+ paws=[(r['sentence1'],r['sentence2'],int(r['label'])) for r in pq.read_table('paws-test.parquet').to_pylist()]
+ panels={'gate':gate,'lockedQQP':blind,'officialQQP':first,'officialPAWS':paws}
+ out={k:serialized_scores(rows) for k,rows in panels.items()}
+ thermal(True)
+ out['receipt']={'dataset_splits':{k:digest(rows) for k,rows in panels.items()},
+   'overlay_sha256':a.overlay_sha256,'parent_sha256':sha(p),'cutoff':0.30,
+   'gpu_max_c':max(json.loads(line)['gpu_c'] for line in thermals.read_text().splitlines())}
+ (run/'countercheck-scores.json').write_text(json.dumps(out),encoding='utf-8')
+ print(json.dumps(out['receipt']),flush=True)
+ raise SystemExit(0)
 
 if a.overlay_replay:
  from weight_overlay import TARGET, apply_overlay, verify_overlay

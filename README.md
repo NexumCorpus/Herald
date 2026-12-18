@@ -131,3 +131,7 @@ The dialogue tests score the returned source records, not the readability or fac
 3. **Equal-budget comparison:** Compare against a plain runner and another memory harness with the same quantization, hardware, input/output allowances, and held-out prompts. Report wrong answers and timeouts alongside successes.
 
 Herald is not a universal recall benchmark, a prompt-injection guarantee, or a pretrained-model modification.
+
+## Optional stability audit
+
+[countercheck](countercheck.mjs) compares reversible model states without granting them source authority. Its paraphrase-only symmetry rule removes input-order flips. See the [GPU evaluation and limits](experiments/weight-space/README.md#countercheck-the-model-is-a-witness-not-the-judge).

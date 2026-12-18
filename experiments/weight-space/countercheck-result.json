@@ -1,0 +1,475 @@
+{
+  "method": "Rank candidates for review, not auto-correction. All policies use the same overlay forward predictions and review budgets.",
+  "policyTieBreak": "Prefer confidence, then swap, then weight, then joint; gate only at 10%.",
+  "primaryReviewFraction": 0.1,
+  "gate": {
+    "confidence": {
+      "n": 4096,
+      "review_n": 409,
+      "n_errors": 1090,
+      "errors_referred": 193,
+      "review_yield": 0.4718826405867971,
+      "error_capture": 0.17706422018348625,
+      "error_rate_without_review": 0.24328722538649308,
+      "flip_count": 0
+    },
+    "swap": {
+      "n": 4096,
+      "review_n": 409,
+      "n_errors": 1090,
+      "errors_referred": 181,
+      "review_yield": 0.44254278728606355,
+      "error_capture": 0.16605504587155964,
+      "error_rate_without_review": 0.24654190398698128,
+      "flip_count": 289
+    },
+    "weight": {
+      "n": 4096,
+      "review_n": 409,
+      "n_errors": 1090,
+      "errors_referred": 179,
+      "review_yield": 0.43765281173594134,
+      "error_capture": 0.16422018348623854,
+      "error_rate_without_review": 0.24708435042039598,
+      "flip_count": 186
+    },
+    "joint": {
+      "n": 4096,
+      "review_n": 409,
+      "n_errors": 1090,
+      "errors_referred": 167,
+      "review_yield": 0.4083129584352078,
+      "error_capture": 0.15321100917431194,
+      "error_rate_without_review": 0.2503390290208842,
+      "flip_count": 497
+    }
+  },
+  "selected": "confidence",
+  "source": {
+    "dataset_splits": {
+      "gate": "1c95810961531fbcb5c0459e808b0e949558090997ed3f344fd10f3d9075ab85",
+      "lockedQQP": "6a43326460004b9a60c03ba0b806abdf3739cafda7b110c036fa1aff3b87876b",
+      "officialQQP": "f1f5320f82111aced7a8e3b6a5855e9890b93d9e80b8578adf42bf863bc137f7",
+      "officialPAWS": "e9454ac5eaa07c3c4d6936aa8da8320c4e06e7acd5ede53b61e01dfaa008f2d0"
+    },
+    "overlay_sha256": "69e94884603d164c7fad4cfadd48d1c28e3bad8412d3f5bdcfd003ded3d6b50b",
+    "parent_sha256": "8d558c06862f2495577c4fb921a95281ea422026c7676694a5ba280cf92b548f",
+    "cutoff": 0.3,
+    "gpu_max_c": 46
+  },
+  "panels": {
+    "lockedQQP": {
+      "0.05": {
+        "confidence": {
+          "n": 8192,
+          "review_n": 409,
+          "n_errors": 2161,
+          "errors_referred": 205,
+          "review_yield": 0.5012224938875306,
+          "error_capture": 0.0948634891254049,
+          "error_rate_without_review": 0.25131697288963123,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 8192,
+          "review_n": 409,
+          "n_errors": 2161,
+          "errors_referred": 217,
+          "review_yield": 0.530562347188264,
+          "error_capture": 0.1004164738546969,
+          "error_rate_without_review": 0.24977515097006295,
+          "flip_count": 643
+        },
+        "weight": {
+          "n": 8192,
+          "review_n": 409,
+          "n_errors": 2161,
+          "errors_referred": 126,
+          "review_yield": 0.3080684596577017,
+          "error_capture": 0.058306339657565945,
+          "error_rate_without_review": 0.2614673005267892,
+          "flip_count": 414
+        },
+        "joint": {
+          "n": 8192,
+          "review_n": 409,
+          "n_errors": 2161,
+          "errors_referred": 187,
+          "review_yield": 0.4572127139364303,
+          "error_capture": 0.08653401203146692,
+          "error_rate_without_review": 0.2536297057689837,
+          "flip_count": 1048
+        }
+      },
+      "0.1": {
+        "confidence": {
+          "n": 8192,
+          "review_n": 819,
+          "n_errors": 2161,
+          "errors_referred": 407,
+          "review_yield": 0.49694749694749696,
+          "error_capture": 0.1883387320684868,
+          "error_rate_without_review": 0.23789502237895022,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 8192,
+          "review_n": 819,
+          "n_errors": 2161,
+          "errors_referred": 412,
+          "review_yield": 0.503052503052503,
+          "error_capture": 0.1906524757056918,
+          "error_rate_without_review": 0.23721687237216874,
+          "flip_count": 643
+        },
+        "weight": {
+          "n": 8192,
+          "review_n": 819,
+          "n_errors": 2161,
+          "errors_referred": 360,
+          "review_yield": 0.43956043956043955,
+          "error_capture": 0.16658954187875982,
+          "error_rate_without_review": 0.2442696324426963,
+          "flip_count": 414
+        },
+        "joint": {
+          "n": 8192,
+          "review_n": 819,
+          "n_errors": 2161,
+          "errors_referred": 361,
+          "review_yield": 0.44078144078144077,
+          "error_capture": 0.16705229060620083,
+          "error_rate_without_review": 0.24413400244134004,
+          "flip_count": 1048
+        }
+      },
+      "0.2": {
+        "confidence": {
+          "n": 8192,
+          "review_n": 1638,
+          "n_errors": 2161,
+          "errors_referred": 762,
+          "review_yield": 0.4652014652014652,
+          "error_capture": 0.35261453031004164,
+          "error_rate_without_review": 0.21345743057674701,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 8192,
+          "review_n": 1638,
+          "n_errors": 2161,
+          "errors_referred": 760,
+          "review_yield": 0.463980463980464,
+          "error_capture": 0.3516890328551596,
+          "error_rate_without_review": 0.21376258773268234,
+          "flip_count": 643
+        },
+        "weight": {
+          "n": 8192,
+          "review_n": 1638,
+          "n_errors": 2161,
+          "errors_referred": 756,
+          "review_yield": 0.46153846153846156,
+          "error_capture": 0.34983803794539564,
+          "error_rate_without_review": 0.21437290204455295,
+          "flip_count": 414
+        },
+        "joint": {
+          "n": 8192,
+          "review_n": 1638,
+          "n_errors": 2161,
+          "errors_referred": 722,
+          "review_yield": 0.44078144078144077,
+          "error_capture": 0.33410458121240166,
+          "error_rate_without_review": 0.21956057369545315,
+          "flip_count": 1048
+        }
+      }
+    },
+    "officialQQP": {
+      "0.05": {
+        "confidence": {
+          "n": 40430,
+          "review_n": 2021,
+          "n_errors": 10408,
+          "errors_referred": 980,
+          "review_yield": 0.48490846115784264,
+          "error_capture": 0.09415833973866257,
+          "error_rate_without_review": 0.24546330287172277,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 40430,
+          "review_n": 2021,
+          "n_errors": 10408,
+          "errors_referred": 1075,
+          "review_yield": 0.5319148936170213,
+          "error_capture": 0.1032859338970023,
+          "error_rate_without_review": 0.24298992423650706,
+          "flip_count": 3201
+        },
+        "weight": {
+          "n": 40430,
+          "review_n": 2021,
+          "n_errors": 10408,
+          "errors_referred": 796,
+          "review_yield": 0.3938644235526967,
+          "error_capture": 0.07647963105303612,
+          "error_rate_without_review": 0.2502538467546669,
+          "flip_count": 2127
+        },
+        "joint": {
+          "n": 40430,
+          "review_n": 2021,
+          "n_errors": 10408,
+          "errors_referred": 974,
+          "review_yield": 0.48193963384463134,
+          "error_capture": 0.09358186010760954,
+          "error_rate_without_review": 0.24561951625921008,
+          "flip_count": 5196
+        }
+      },
+      "0.1": {
+        "confidence": {
+          "n": 40430,
+          "review_n": 4043,
+          "n_errors": 10408,
+          "errors_referred": 1944,
+          "review_yield": 0.48083106604006925,
+          "error_capture": 0.18677940046118371,
+          "error_rate_without_review": 0.23261054772308792,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 40430,
+          "review_n": 4043,
+          "n_errors": 10408,
+          "errors_referred": 1956,
+          "review_yield": 0.4837991590403166,
+          "error_capture": 0.18793235972328978,
+          "error_rate_without_review": 0.23228075961194933,
+          "flip_count": 3201
+        },
+        "weight": {
+          "n": 40430,
+          "review_n": 4043,
+          "n_errors": 10408,
+          "errors_referred": 1811,
+          "review_yield": 0.44793470195399454,
+          "error_capture": 0.17400076863950806,
+          "error_rate_without_review": 0.23626569928820731,
+          "flip_count": 2127
+        },
+        "joint": {
+          "n": 40430,
+          "review_n": 4043,
+          "n_errors": 10408,
+          "errors_referred": 1826,
+          "review_yield": 0.45164481820430374,
+          "error_capture": 0.17544196771714066,
+          "error_rate_without_review": 0.2358534641492841,
+          "flip_count": 5196
+        }
+      },
+      "0.2": {
+        "confidence": {
+          "n": 40430,
+          "review_n": 8086,
+          "n_errors": 10408,
+          "errors_referred": 3637,
+          "review_yield": 0.44978976007914917,
+          "error_capture": 0.34944273635664874,
+          "error_rate_without_review": 0.20934330942369528,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 40430,
+          "review_n": 8086,
+          "n_errors": 10408,
+          "errors_referred": 3672,
+          "review_yield": 0.4541182290378432,
+          "error_capture": 0.3528055342044581,
+          "error_rate_without_review": 0.20826119218402175,
+          "flip_count": 3201
+        },
+        "weight": {
+          "n": 40430,
+          "review_n": 8086,
+          "n_errors": 10408,
+          "errors_referred": 3618,
+          "review_yield": 0.44744001978728665,
+          "error_capture": 0.34761721752498076,
+          "error_rate_without_review": 0.20993074449666088,
+          "flip_count": 2127
+        },
+        "joint": {
+          "n": 40430,
+          "review_n": 8086,
+          "n_errors": 10408,
+          "errors_referred": 3562,
+          "review_yield": 0.4405144694533762,
+          "error_capture": 0.3422367409684858,
+          "error_rate_without_review": 0.2116621320801385,
+          "flip_count": 5196
+        }
+      }
+    },
+    "officialPAWS": {
+      "0.05": {
+        "confidence": {
+          "n": 8000,
+          "review_n": 400,
+          "n_errors": 4385,
+          "errors_referred": 203,
+          "review_yield": 0.5075,
+          "error_capture": 0.04629418472063854,
+          "error_rate_without_review": 0.5502631578947368,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 8000,
+          "review_n": 400,
+          "n_errors": 4385,
+          "errors_referred": 212,
+          "review_yield": 0.53,
+          "error_capture": 0.0483466362599772,
+          "error_rate_without_review": 0.549078947368421,
+          "flip_count": 293
+        },
+        "weight": {
+          "n": 8000,
+          "review_n": 400,
+          "n_errors": 4385,
+          "errors_referred": 215,
+          "review_yield": 0.5375,
+          "error_capture": 0.04903078677309008,
+          "error_rate_without_review": 0.5486842105263158,
+          "flip_count": 601
+        },
+        "joint": {
+          "n": 8000,
+          "review_n": 400,
+          "n_errors": 4385,
+          "errors_referred": 200,
+          "review_yield": 0.5,
+          "error_capture": 0.04561003420752566,
+          "error_rate_without_review": 0.5506578947368421,
+          "flip_count": 902
+        }
+      },
+      "0.1": {
+        "confidence": {
+          "n": 8000,
+          "review_n": 800,
+          "n_errors": 4385,
+          "errors_referred": 414,
+          "review_yield": 0.5175,
+          "error_capture": 0.0944127708095781,
+          "error_rate_without_review": 0.5515277777777777,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 8000,
+          "review_n": 800,
+          "n_errors": 4385,
+          "errors_referred": 420,
+          "review_yield": 0.525,
+          "error_capture": 0.09578107183580388,
+          "error_rate_without_review": 0.5506944444444445,
+          "flip_count": 293
+        },
+        "weight": {
+          "n": 8000,
+          "review_n": 800,
+          "n_errors": 4385,
+          "errors_referred": 435,
+          "review_yield": 0.54375,
+          "error_capture": 0.09920182440136831,
+          "error_rate_without_review": 0.5486111111111112,
+          "flip_count": 601
+        },
+        "joint": {
+          "n": 8000,
+          "review_n": 800,
+          "n_errors": 4385,
+          "errors_referred": 435,
+          "review_yield": 0.54375,
+          "error_capture": 0.09920182440136831,
+          "error_rate_without_review": 0.5486111111111112,
+          "flip_count": 902
+        }
+      },
+      "0.2": {
+        "confidence": {
+          "n": 8000,
+          "review_n": 1600,
+          "n_errors": 4385,
+          "errors_referred": 840,
+          "review_yield": 0.525,
+          "error_capture": 0.19156214367160776,
+          "error_rate_without_review": 0.55390625,
+          "flip_count": 0
+        },
+        "swap": {
+          "n": 8000,
+          "review_n": 1600,
+          "n_errors": 4385,
+          "errors_referred": 839,
+          "review_yield": 0.524375,
+          "error_capture": 0.19133409350057012,
+          "error_rate_without_review": 0.5540625,
+          "flip_count": 293
+        },
+        "weight": {
+          "n": 8000,
+          "review_n": 1600,
+          "n_errors": 4385,
+          "errors_referred": 852,
+          "review_yield": 0.5325,
+          "error_capture": 0.19429874572405928,
+          "error_rate_without_review": 0.55203125,
+          "flip_count": 601
+        },
+        "joint": {
+          "n": 8000,
+          "review_n": 1600,
+          "n_errors": 4385,
+          "errors_referred": 847,
+          "review_yield": 0.529375,
+          "error_capture": 0.19315849486887116,
+          "error_rate_without_review": 0.5528125,
+          "flip_count": 902
+        }
+      }
+    }
+  },
+  "exploratorySymmetry": {
+    "lockedQQP": {
+      "n": 8192,
+      "forwardAccuracy": 0.7362060546875,
+      "symmetricAccuracy": 0.7391357421875,
+      "forwardSwapFlips": 643,
+      "symmetricSwapFlips": 0,
+      "corrected": 174,
+      "newlyWrong": 150
+    },
+    "officialQQP": {
+      "n": 40430,
+      "forwardAccuracy": 0.742567400445214,
+      "symmetricAccuracy": 0.7460054415038337,
+      "forwardSwapFlips": 3201,
+      "symmetricSwapFlips": 0,
+      "corrected": 853,
+      "newlyWrong": 714
+    },
+    "officialPAWS": {
+      "n": 8000,
+      "forwardAccuracy": 0.451875,
+      "symmetricAccuracy": 0.452875,
+      "forwardSwapFlips": 293,
+      "symmetricSwapFlips": 0,
+      "corrected": 75,
+      "newlyWrong": 67
+    }
+  }
+}
