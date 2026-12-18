@@ -55,6 +55,43 @@ These are observations from the **larger isolated harness**, not claims that the
 - **Runtime:** [llama.cpp](https://github.com/ggml-org/llama.cpp), RTX 5060 Ti with 16 GB VRAM, 16,384 active tokens. The local setup ran the projector on the CPU.
 - **Exact source:** [Gemma 4 31B ARA Heretic GGUF at the pinned Hugging Face revision](https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF/tree/fc33534ae3f26650903a64105512b7bd42841328). Model access and terms are separate. No weights or third-party runtime code are included here.
 
+## Experimental: correction lineages
+
+A single correction is not the whole history. The lineage prototype answers **original**, **latest linked**, **both**, or **timeline** queries from exact user records. It follows explicit correction links; it does not infer a correction from a newer message or an assistant’s guess.
+
+```sh
+node lineage-demo.mjs
+node --test
+node lineage-bench.mjs
+```
+
+```js
+import { createLineageIndex } from './lineage.mjs';
+
+// Supply one authorized archive and its explicit correction links.
+const index = createLineageIndex(history, ownerMemories);
+const receipt = index.lookup({ topic: 'Harbor cabinet handle', intent: 'current' });
+// Or: index.recall('What should we use now for the Harbor cabinet handle?')
+```
+
+- Each history row has `{ id, role, content }`; IDs are unique, positive, increasing message ordinals. Each correction has `{ corrected: true, originalSource, source }`; both source objects carry `{ messageId, quote }`.
+- `verified` means that the selected records, speaker labels, exact text, and supplied links agree. It does not certify that the user's statement is factually true or that an omitted link never existed. `current` means the latest end of that **linked chain**, not the newest message in the archive.
+- Missing or altered records, wrong speakers, forks, merges, and duplicate edges invalidate a chain. Ambiguous and unmatched topics produce an abstention, not a nearest-topic answer.
+- The index snapshots inputs. Rebuild it when the archive or links change. Lookups use shared topic words, not embeddings or model generation; a renamed topic or unfamiliar phrasing can fail to match. Structured lookup avoids intent-parsing misses but does not do semantic search.
+- The offline benchmark is a deterministic synthetic retrieval test, not an evaluation of model output, live integration, or context-window size.
+
+### Same-topic follow-ups
+
+`createRecallSession()` keeps a short-lived reference to the last verified correction chain. After “What did I originally say about the Harbor cabinet handle?”, “And now?” returns the latest linked quote without a model call. Pass every user turn to `session.ask(question, index)`; an unrelated or ambiguous turn clears the reference. Keep a distinct session per conversation. Rebuilding the index invalidates old references.
+
+### Evaluation
+
+- `node lineage-bench.mjs` checks 24 cases across 18,000 synthetic messages and 2,400 explicit links.
+- `node lineage-dialogue-bench.mjs` is a development set: 10/13 answerable queries returned the correct exact records. The other three abstained, as did seven unsupported or ambiguous queries.
+- `node lineage-heldout.mjs` uses different topics and phrasing: 6/8 answerable queries returned the expected records; two abstained. All four expected declines and all seven multi-turn checks matched expectations.
+
+The dialogue tests score the returned source records, not the readability or factual accuracy of a generated answer. The reference will miss some valid paraphrases and does not infer aliases.
+
 ## Next experiments
 
 1. **Counterfactual recall:** Ask for both the current answer and what it would have been without the correction. Score each against a distinct source.
