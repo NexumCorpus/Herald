@@ -33,6 +33,10 @@ node herald-weight-experiment.mjs
 
 The weight experiment fitted a small CPU ranking model, not Gemma. On its synthetic held-out topics, learned and equal weights tied: both got 36/36 answerable items and abstained on all 16 negatives, while raw lexical features got 12/36. A shuffled-label control answered none. The templates and equivalences were shared across those splits, so this supports the feature design more than the learned weights. Nothing from that experiment runs in the default harness.
 
+## Weight-space research
+
+The [optional weight-space experiments](experiments/weight-space/) report real held-out benchmarks and direct checkpoint edits. They are not used by the default harness.
+
 ## Why it exists
 
 In a controlled local replay, a 31B model retrieved a correction, ran out of output space, and then retried **without the correction**. Its fallback sounded fluent but confidently said the information had never been provided. The information was not missing from storage. It was missing from the second request.

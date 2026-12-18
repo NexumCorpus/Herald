@@ -1,0 +1,22 @@
+{
+  "gate": {
+    "n": 4096,
+    "sha256": "1c95810961531fbcb5c0459e808b0e949558090997ed3f344fd10f3d9075ab85"
+  },
+  "blind": {
+    "n": 8192,
+    "sha256": "6a43326460004b9a60c03ba0b806abdf3739cafda7b110c036fa1aff3b87876b"
+  },
+  "edit_batches": [
+    "8a5694b52aba691ac57338f4c0214f033fdbf625c4b96cc30bd4ae52e5bcafed",
+    "02e001238f406b2c90acb08a46f02dd45d00cf8355228b7d666fe39282f2eb6e",
+    "659f8cb9cfc047dec99c737bb10aa2470c5ed65f3873de6c05221d19b8a47ff2",
+    "0ee67e50c1c009a1be8b29a97646998834cab899213d778d8da4d5d07f41c761",
+    "cacd529a39ffaaf30f1b9857b936abca44ffc35a81b2ad2029b018765a72d7d2"
+  ],
+  "initial_training": 12288,
+  "included_benchmarks": {
+    "QQP_official": 40430,
+    "PAWS_official": 8000
+  }
+}

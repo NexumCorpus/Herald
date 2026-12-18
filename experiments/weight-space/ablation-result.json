@@ -1,0 +1,39 @@
+{
+  "n": 8192,
+  "fixed_parent_threshold": 0.3,
+  "arms": {
+    "parent": {
+      "matrices": [],
+      "gate_auc": 0.8338497451996607,
+      "blind_auc": 0.8372623903025165,
+      "blind_acc_fixed": 0.7169189453125
+    },
+    "internal_only": {
+      "matrices": [
+        "enc.encoder.layer.1.output.dense.weight"
+      ],
+      "gate_auc": 0.8431615675638858,
+      "blind_auc": 0.8457967804928225,
+      "blind_acc_fixed": 0.7362060546875
+    },
+    "head_only": {
+      "matrices": [
+        "head.3.bias",
+        "head.3.weight"
+      ],
+      "gate_auc": 0.8375745360652388,
+      "blind_auc": 0.8402191378179104,
+      "blind_acc_fixed": 0.7242431640625
+    },
+    "joint": {
+      "matrices": [
+        "enc.encoder.layer.1.output.dense.weight",
+        "head.3.bias",
+        "head.3.weight"
+      ],
+      "gate_auc": 0.8451925398918879,
+      "blind_auc": 0.8473325842241343,
+      "blind_acc_fixed": 0.743408203125
+    }
+  }
+}

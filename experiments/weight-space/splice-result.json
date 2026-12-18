@@ -1,0 +1,117 @@
+{
+  "method": "preexisting learned task vectors spliced by matrix addition; no optimization",
+  "accepted": false,
+  "parent_gate_auc": {
+    "QQP": 0.8451925398918879,
+    "PAWS": 0.516816206057978
+  },
+  "trials": [
+    {
+      "scope": "first",
+      "coefficient": -0.5,
+      "qqp_dev_auc": 0.8379596777689026,
+      "paws_dev_auc": 0.5134416964228424,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "first",
+      "coefficient": -0.25,
+      "qqp_dev_auc": 0.8436556882705156,
+      "paws_dev_auc": 0.5158862919152577,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "first",
+      "coefficient": 0.25,
+      "qqp_dev_auc": 0.8425835454089499,
+      "paws_dev_auc": 0.5170202284987996,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "first",
+      "coefficient": 0.5,
+      "qqp_dev_auc": 0.836331184713218,
+      "paws_dev_auc": 0.5168255172342588,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "first",
+      "coefficient": 1.0,
+      "qqp_dev_auc": 0.8127226793973956,
+      "paws_dev_auc": 0.5132249423736367,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "last",
+      "coefficient": -0.5,
+      "qqp_dev_auc": 0.8370135418795163,
+      "paws_dev_auc": 0.5181475775834761,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "last",
+      "coefficient": -0.25,
+      "qqp_dev_auc": 0.8429504207456393,
+      "paws_dev_auc": 0.5183245532741485,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "last",
+      "coefficient": 0.25,
+      "qqp_dev_auc": 0.8450083282249425,
+      "paws_dev_auc": 0.5158823014111372,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "last",
+      "coefficient": 0.5,
+      "qqp_dev_auc": 0.8430751893200578,
+      "paws_dev_auc": 0.5146044533139205,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "last",
+      "coefficient": 1.0,
+      "qqp_dev_auc": 0.8354810246503074,
+      "paws_dev_auc": 0.510664812285736,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "both",
+      "coefficient": -0.5,
+      "qqp_dev_auc": 0.828843831850352,
+      "paws_dev_auc": 0.5132338101605709,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "both",
+      "coefficient": -0.25,
+      "qqp_dev_auc": 0.840879819689286,
+      "paws_dev_auc": 0.5155685717776727,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "both",
+      "coefficient": 0.25,
+      "qqp_dev_auc": 0.841560628858383,
+      "paws_dev_auc": 0.5152070194360987,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "both",
+      "coefficient": 0.5,
+      "qqp_dev_auc": 0.830220620561118,
+      "paws_dev_auc": 0.5102618347109124,
+      "accepted_candidate": false
+    },
+    {
+      "scope": "both",
+      "coefficient": 1.0,
+      "qqp_dev_auc": 0.7761072823980334,
+      "paws_dev_auc": 0.4911421893261109,
+      "accepted_candidate": false
+    }
+  ],
+  "winner": null,
+  "heldout_evaluation": {}
+}

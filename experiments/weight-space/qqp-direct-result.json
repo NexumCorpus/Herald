@@ -1,0 +1,344 @@
+{
+  "method": "direct subspace solve; weight edits only; no gradients or optimizer",
+  "accepted": 2,
+  "rounds": [
+    {
+      "phase": "round",
+      "number": 1,
+      "accepted": true,
+      "kind": "joint",
+      "gate_auc": 0.8417386485365235,
+      "hard_gate_auc": 0.7333810888252149,
+      "delta_norm_from_parent": 0.42442973788648347,
+      "candidates": [
+        {
+          "kind": "internal",
+          "ffn_scale": 0.6,
+          "head_scale": 0.0,
+          "auc": 0.8378999250769354,
+          "delta": 0.00405017987727474,
+          "hard_auc": 0.729083094555874,
+          "feasible": true
+        },
+        {
+          "kind": "internal",
+          "ffn_scale": 1.0,
+          "head_scale": 0.0,
+          "auc": 0.8397999368417142,
+          "delta": 0.0059501916420534595,
+          "hard_auc": 0.7325533269659344,
+          "feasible": true
+        },
+        {
+          "kind": "head",
+          "ffn_scale": 0.0,
+          "head_scale": 0.65,
+          "auc": 0.8361429482535495,
+          "delta": 0.0022932030538888037,
+          "hard_auc": 0.7242995861190703,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 0.6,
+          "head_scale": 0.55,
+          "auc": 0.8395522572895188,
+          "delta": 0.005702512089858058,
+          "hard_auc": 0.7298710601719197,
+          "feasible": true
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 1.0,
+          "head_scale": 0.8,
+          "auc": 0.8417386485365235,
+          "delta": 0.007888903336862763,
+          "hard_auc": 0.7333810888252149,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "phase": "round",
+      "number": 2,
+      "accepted": true,
+      "kind": "joint",
+      "gate_auc": 0.8451925398918879,
+      "hard_gate_auc": 0.7436405603311047,
+      "delta_norm_from_parent": 0.6610839552237979,
+      "candidates": [
+        {
+          "kind": "internal",
+          "ffn_scale": 0.6,
+          "head_scale": 0.0,
+          "auc": 0.8438739558758878,
+          "delta": 0.0021353073393642896,
+          "hard_auc": 0.7407831900668577,
+          "feasible": false
+        },
+        {
+          "kind": "internal",
+          "ffn_scale": 1.0,
+          "head_scale": 0.0,
+          "auc": 0.8447686982581936,
+          "delta": 0.0030300497216700917,
+          "hard_auc": 0.7447787328876154,
+          "feasible": true
+        },
+        {
+          "kind": "head",
+          "ffn_scale": 0.0,
+          "head_scale": 0.65,
+          "auc": 0.8425587774537303,
+          "delta": 0.0008201289172068416,
+          "hard_auc": 0.7335004775549188,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 0.6,
+          "head_scale": 0.55,
+          "auc": 0.8444191604901579,
+          "delta": 0.00268051195363439,
+          "hard_auc": 0.7402658389048073,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 1.0,
+          "head_scale": 0.8,
+          "auc": 0.8451925398918879,
+          "delta": 0.003453891355364447,
+          "hard_auc": 0.7436405603311047,
+          "feasible": true
+        }
+      ]
+    },
+    {
+      "phase": "round",
+      "number": 3,
+      "accepted": false,
+      "gate_auc": 0.8451925398918879,
+      "candidates": [
+        {
+          "kind": "internal",
+          "ffn_scale": 0.6,
+          "head_scale": 0.0,
+          "auc": 0.846428770456783,
+          "delta": 0.00123623056489508,
+          "hard_auc": 0.7438872970391595,
+          "feasible": false
+        },
+        {
+          "kind": "internal",
+          "ffn_scale": 1.0,
+          "head_scale": 0.0,
+          "auc": 0.8463380578207914,
+          "delta": 0.0011455179289034945,
+          "hard_auc": 0.7421999363260108,
+          "feasible": false
+        },
+        {
+          "kind": "head",
+          "ffn_scale": 0.0,
+          "head_scale": 0.65,
+          "auc": 0.8453978043207698,
+          "delta": 0.00020526442888191276,
+          "hard_auc": 0.7424546322827125,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 0.6,
+          "head_scale": 0.55,
+          "auc": 0.8463389866191122,
+          "delta": 0.001146446727224304,
+          "hard_auc": 0.7423272843043617,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 1.0,
+          "head_scale": 0.8,
+          "auc": 0.8457693236490629,
+          "delta": 0.000576783757174959,
+          "hard_auc": 0.7393982808022923,
+          "feasible": false
+        }
+      ]
+    },
+    {
+      "phase": "round",
+      "number": 4,
+      "accepted": false,
+      "gate_auc": 0.8451925398918879,
+      "candidates": [
+        {
+          "kind": "internal",
+          "ffn_scale": 0.6,
+          "head_scale": 0.0,
+          "auc": 0.8467940977962712,
+          "delta": 0.0016015579043833217,
+          "hard_auc": 0.7435132123527539,
+          "feasible": false
+        },
+        {
+          "kind": "internal",
+          "ffn_scale": 1.0,
+          "head_scale": 0.0,
+          "auc": 0.8466659236280101,
+          "delta": 0.001473383736122158,
+          "hard_auc": 0.7410697230181471,
+          "feasible": false
+        },
+        {
+          "kind": "head",
+          "ffn_scale": 0.0,
+          "head_scale": 0.65,
+          "auc": 0.845895021021802,
+          "delta": 0.000702481129914112,
+          "hard_auc": 0.7443409742120344,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 0.6,
+          "head_scale": 0.55,
+          "auc": 0.8470519941299947,
+          "delta": 0.0018594542381067392,
+          "hard_auc": 0.7431072906717606,
+          "feasible": false
+        },
+        {
+          "kind": "joint",
+          "ffn_scale": 1.0,
+          "head_scale": 0.8,
+          "auc": 0.8466820227989028,
+          "delta": 0.001489482907014894,
+          "hard_auc": 0.7397405284941102,
+          "feasible": false
+        }
+      ]
+    }
+  ],
+  "parent_gate_auc": 0.8338497451996607,
+  "winner_gate_auc": 0.8451925398918879,
+  "benchmarks": {
+    "fresh_QQP": {
+      "before": {
+        "accuracy": 0.7169189453125,
+        "balanced_accuracy": 0.7675710783587963,
+        "auc": 0.8372623903025165,
+        "precision": 0.4731293391617382,
+        "positive_recall": 0.8720379146919431,
+        "false_positive_rate": 0.33689575797435056,
+        "true_positive": 1840,
+        "false_positive": 2049,
+        "n": 8192,
+        "threshold": 0.3
+      },
+      "after": {
+        "accuracy": 0.7523193359375,
+        "balanced_accuracy": 0.7703649647549836,
+        "auc": 0.8473325842241343,
+        "precision": 0.5121731289449954,
+        "positive_recall": 0.8075829383886256,
+        "false_positive_rate": 0.2668530088786583,
+        "true_positive": 1704,
+        "false_positive": 1623,
+        "n": 8192,
+        "threshold": 0.32
+      },
+      "auc_delta": 0.010070193921617787,
+      "paired_accuracy_ci95": [
+        0.0294189453125,
+        0.0413818359375
+      ]
+    },
+    "official_QQP": {
+      "before": {
+        "accuracy": 0.7305218896858768,
+        "balanced_accuracy": 0.7618817208436863,
+        "auc": 0.8397929188040654,
+        "precision": 0.589735516372796,
+        "positive_recall": 0.8808196170641586,
+        "false_positive_rate": 0.3570561753767861,
+        "true_positive": 13111,
+        "false_positive": 9121,
+        "n": 40430,
+        "threshold": 0.3
+      },
+      "after": {
+        "accuracy": 0.7519168933959931,
+        "balanced_accuracy": 0.7646128375219345,
+        "auc": 0.8406198983753107,
+        "precision": 0.6255105733933095,
+        "positive_recall": 0.8127645280483708,
+        "false_positive_rate": 0.2835388530045019,
+        "true_positive": 12098,
+        "false_positive": 7243,
+        "n": 40430,
+        "threshold": 0.32
+      },
+      "auc_delta": 0.0008269795712453343,
+      "paired_accuracy_ci95": [
+        0.018674251793222855,
+        0.024115755627009645
+      ]
+    },
+    "PAWS_transfer": {
+      "before": {
+        "accuracy": 0.46125,
+        "balanced_accuracy": 0.4973777145266709,
+        "auc": 0.4888613368993172,
+        "precision": 0.44040652910378814,
+        "positive_recall": 0.8088235294117647,
+        "false_positive_rate": 0.8140681003584229,
+        "true_positive": 2860,
+        "false_positive": 3634,
+        "n": 8000,
+        "threshold": 0.3
+      },
+      "after": {
+        "accuracy": 0.454375,
+        "balanced_accuracy": 0.4934807773398855,
+        "auc": 0.4938889573095574,
+        "precision": 0.43816201700731017,
+        "positive_recall": 0.8305995475113123,
+        "false_positive_rate": 0.8436379928315412,
+        "true_positive": 2937,
+        "false_positive": 3766,
+        "n": 8000,
+        "threshold": 0.32
+      },
+      "auc_delta": 0.005027620410240186,
+      "paired_accuracy_ci95": [
+        -0.012375,
+        -0.0013718750000000454
+      ]
+    }
+  },
+  "device": "cuda",
+  "manifest": {
+    "gate": {
+      "n": 4096,
+      "sha256": "1c95810961531fbcb5c0459e808b0e949558090997ed3f344fd10f3d9075ab85"
+    },
+    "blind": {
+      "n": 8192,
+      "sha256": "6a43326460004b9a60c03ba0b806abdf3739cafda7b110c036fa1aff3b87876b"
+    },
+    "edit_batches": [
+      "8a5694b52aba691ac57338f4c0214f033fdbf625c4b96cc30bd4ae52e5bcafed",
+      "02e001238f406b2c90acb08a46f02dd45d00cf8355228b7d666fe39282f2eb6e",
+      "659f8cb9cfc047dec99c737bb10aa2470c5ed65f3873de6c05221d19b8a47ff2",
+      "0ee67e50c1c009a1be8b29a97646998834cab899213d778d8da4d5d07f41c761",
+      "cacd529a39ffaaf30f1b9857b936abca44ffc35a81b2ad2029b018765a72d7d2"
+    ],
+    "initial_training": 12288,
+    "included_benchmarks": {
+      "QQP_official": 40430,
+      "PAWS_official": 8000
+    }
+  }
+}

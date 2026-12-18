@@ -1,0 +1,8 @@
+{
+  "rows": 128,
+  "edited_attention_matrices": 4,
+  "max_logit_delta_adapter_vs_direct_edit": 9.5367431640625e-07,
+  "max_logit_delta_vs_unedited_same_head": 1.1493556499481201,
+  "base_sha256": "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414",
+  "overlay_sha256": "848ecb28a3afa2a202c05d064de2034331154bc592212b6a528403ecddb49b09"
+}

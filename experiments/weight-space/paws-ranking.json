@@ -1,0 +1,22 @@
+{
+  "groups": 1543,
+  "unique_candidate_rows": 3714,
+  "scores": {
+    "trained-lexical": {
+      "macro_top1": 0.8639014906027219,
+      "macro_pair_win": 0.8906351263771873
+    },
+    "frozen-head": {
+      "macro_top1": 0.46143875567077125,
+      "macro_pair_win": 0.49983797796500323
+    },
+    "attention-lora": {
+      "macro_top1": 0.6558651976668827,
+      "macro_pair_win": 0.6841650464463166
+    },
+    "attention-lora-zeroed": {
+      "macro_top1": 0.45430978613091383,
+      "macro_pair_win": 0.4955173903650897
+    }
+  }
+}
