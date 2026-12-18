@@ -47,3 +47,69 @@ Two mixed-domain direct-solve rounds tried to raise PAWS AUC while preserving QQ
 The offline scorer emits an uncalibrated candidate score only. It does not retrieve a message, select an authoritative source, run a tool, or enable itself.
 
 Reproduce the follow-ups after the direct loop: run mixed_weight_loop.py --rounds 4, splice_weight_loop.py --rounds 1 (requires the PAWS attention checkpoint), and ablate_weight_loop.py --rounds 1. These preserve the GPU temperature stop and write isolated result folders.
+
+
+## Checkpoint: a reversible weight channel
+
+The harness can pass a weight change to an **isolated BERT-Tiny scorer**, without
+changing its input text or scoring head. The optional scorer path verifies an
+operator-pinned artifact checksum and the parent, rejects changes to any other
+tensor, installs one internal projection for one inference, and restores it
+even if inference throws. It is not registered with Ava or Herald's default
+evidence path. A score is not a source receipt.
+
+The GPU smoke test on the same input went **0.65329957 -> 0.60074925 ->
+0.65329957** (base, overlay, restored). This is evidence that the weight
+channel works, not that lowering that single score is an improvement. The
+overlay uses the earlier internal-only QQP ablation, which raised fixed-cutoff
+accuracy from 71.69% to 73.62% on 8,192 held-out pairs. No new weights are
+published here.
+
+The new proposal used 3,200 PAWS same-anchor contrast pairs and a Quora
+replay penalty, with the head frozen. On the 1,504-anchor selection split
+the parent won 49.20%. The highest PAWS arm reached 52.06%, but dropped
+Quora AUC from 0.84519 to 0.74262. The best arm inside the Quora budget
+reached 50.20%, short of the predeclared +1.2-point bar. Across 16 edit
+candidates and 16 matched sign-shuffled controls, no edit passed both gates.
+The final 1,528-anchor PAWS panel was not scored for promotion. The last
+good checkpoint is unchanged. This GPU run peaked at 48 C.
+
+### Where to take the channel next
+
+- **Route a specialist by task.** A trusted local runtime can select a vetted,
+  reversible overlay for an ambiguous comparison, then return to base for
+  general turns. Compare routed, always-on, and base-only runs on interleaved
+  workloads before adding it to the harness.
+- **Use correction evidence for proposing, not authorizing, edits.** A future
+  experiment could compile verified before/after examples into a temporary
+  ranker direction. Exact quotes and source identities stay outside the
+  weights; training can change what the ranker notices, not what was said.
+- **Persist only after an independent gate.** Explicitly keep benchmark
+  selection, final evaluation, and the weight authorization separate. Chat
+  text and model output do not choose tensors or upload checkpoints.
+
+Re-run the contrast test with the same pinned inputs and direct-loop winner:
+
+    python anchor_weight_loop.py
+    python -m unittest -v test_weight_overlay
+
+To reproduce the smoke, compile the tested internal-only overlay locally:
+
+    python compile_weight_overlay.py direct-loop-743/parent.safetensors direct-loop-743/winner.safetensors internal-only.safetensors
+
+Then pass the base and generated overlay to score_pair.py using
+--expect-sha256, --overlay and --overlay-sha256, plus --cuda for GPU inference.
+The scorer accepts one JSON array with two strings on standard input. This
+software is for an exclusively owned offline scorer process, not in-place
+edits to a shared inference server or a quantized Gemma file.
+
+
+
+The batched replay also ran the actual verified overlay path on all 8,192
+frozen QQP inputs: fixed-cutoff accuracy was 71.69% at base and 73.62% under
+the overlay, with 414 changed classifications. All 8,192 original logits
+returned bit-for-bit after rollback. This replay verifies delivery of the
+previously measured edit, not independent improvement on a new dataset.
+Peak sampled GPU temperature in the replay was 44 C.
+
+    python anchor_weight_loop.py --overlay-replay internal-only.safetensors --overlay-sha256 <trusted-local-sha256>

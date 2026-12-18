@@ -1,0 +1,36 @@
+{
+  "method": "verified request-scoped weight overlay, same held-out input and head",
+  "panel": "Existing frozen QQP holdout, repeated to verify delivery, not a new efficacy holdout",
+  "split_sha256": "6a43326460004b9a60c03ba0b806abdf3739cafda7b110c036fa1aff3b87876b",
+  "overlay_sha256": "69e94884603d164c7fad4cfadd48d1c28e3bad8412d3f5bdcfd003ded3d6b50b",
+  "parent_sha256": "8d558c06862f2495577c4fb921a95281ea422026c7676694a5ba280cf92b548f",
+  "relative_norm": 0.025206194142128782,
+  "model_tensor": "enc.encoder.layer.1.output.dense.weight",
+  "parent": {
+    "accuracy": 0.7169189453125,
+    "balanced_accuracy": 0.7675710783587963,
+    "auc": 0.8372623903025165,
+    "precision": 0.4731293391617382,
+    "positive_recall": 0.8720379146919431,
+    "false_positive_rate": 0.33689575797435056,
+    "true_positive": 1840,
+    "false_positive": 2049,
+    "n": 8192,
+    "threshold": 0.3
+  },
+  "overlay": {
+    "accuracy": 0.7362060546875,
+    "balanced_accuracy": 0.772667618378215,
+    "auc": 0.8457967804928225,
+    "precision": 0.4929732708735189,
+    "positive_recall": 0.8478672985781991,
+    "false_positive_rate": 0.30253206182176917,
+    "true_positive": 1789,
+    "false_positive": 1840,
+    "n": 8192,
+    "threshold": 0.3
+  },
+  "restored_logits_exact": true,
+  "n_examples_changed": 414,
+  "gpu_max_c": 44
+}

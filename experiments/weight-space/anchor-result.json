@@ -1,0 +1,279 @@
+{
+  "hypothesis": "Same-anchor margins teach order-sensitive ranking; replay protects Quora logits.",
+  "method": "No optimizer or autograd. Fixed output head. Last FFN matrix only. Margin solve with replay penalty.",
+  "status": "gate_rejected",
+  "selection": null,
+  "candidates": [
+    {
+      "sham": false,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.5019946808510638,
+      "qqp_gate_auc": 0.844513278719992,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.49867021276595747,
+      "qqp_gate_auc": 0.8397674289004885,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.5146276595744681,
+      "qqp_gate_auc": 0.8173502622307259,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.5206117021276596,
+      "qqp_gate_auc": 0.7426163629496157,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.4933510638297872,
+      "qqp_gate_auc": 0.8450365017740048,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.4820478723404255,
+      "qqp_gate_auc": 0.8445278298936836,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.4953457446808511,
+      "qqp_gate_auc": 0.8413383364602877,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.5172872340425532,
+      "qqp_gate_auc": 0.8282896488523149,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.4973404255319149,
+      "qqp_gate_auc": 0.8450312385835207,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.4886968085106383,
+      "qqp_gate_auc": 0.8445826289946068,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.49867021276595747,
+      "qqp_gate_auc": 0.8422309116465118,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.5166223404255319,
+      "qqp_gate_auc": 0.8331562424535136,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.4966755319148936,
+      "qqp_gate_auc": 0.8450383593706463,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.48936170212765956,
+      "qqp_gate_auc": 0.8446008953615812,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.5,
+      "qqp_gate_auc": 0.8423686833974204,
+      "eligible": false
+    },
+    {
+      "sham": false,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.5152925531914894,
+      "qqp_gate_auc": 0.8339395290373315,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.4867021276595745,
+      "qqp_gate_auc": 0.845693471786203,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.48404255319148937,
+      "qqp_gate_auc": 0.845503377729893,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.4833776595744681,
+      "qqp_gate_auc": 0.8384733032402677,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.0,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.46476063829787234,
+      "qqp_gate_auc": 0.8089172378776339,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.48736702127659576,
+      "qqp_gate_auc": 0.8452631285642636,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.48470744680851063,
+      "qqp_gate_auc": 0.8453962563235685,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.4920212765957447,
+      "qqp_gate_auc": 0.8445628146304311,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 0.25,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.47938829787234044,
+      "qqp_gate_auc": 0.8380123096737441,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.4886968085106383,
+      "qqp_gate_auc": 0.8452519829844147,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.4820478723404255,
+      "qqp_gate_auc": 0.8454077115028577,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.48736702127659576,
+      "qqp_gate_auc": 0.8451157592307074,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 2.0,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.48603723404255317,
+      "qqp_gate_auc": 0.8408776524932043,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.015,
+      "paws_gate_pair_win": 0.4886968085106383,
+      "qqp_gate_auc": 0.845266224558666,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.05,
+      "paws_gate_pair_win": 0.48138297872340424,
+      "qqp_gate_auc": 0.8453990427185307,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.12,
+      "paws_gate_pair_win": 0.4853723404255319,
+      "qqp_gate_auc": 0.845215450250466,
+      "eligible": false
+    },
+    {
+      "sham": true,
+      "replay_penalty": 8.0,
+      "relative_norm": 0.25,
+      "paws_gate_pair_win": 0.48936170212765956,
+      "qqp_gate_auc": 0.8413680580065511,
+      "eligible": false
+    }
+  ],
+  "parent_sha256": "443df81c810ecbf8cc9e4699f70b8f1a70743a6facfb53018bd6b503d3de0de6",
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "split": {
+    "fit_digest": "90ecc25ee1a7b717b726e1aac73529fc4355b30d01a152e9e564c7aa58e9e33f",
+    "gate_digest": "684136fe145e1c53dfa73054f9d2e3aac38d6281f3b3b12371f39ee6d7d1a93a",
+    "test_digest": "6ae33cc69c35b8a8b1c7330b7aed3b8502026930f02611518bc74d3f8eaf87b8",
+    "qqp_gate_digest": "1c95810961531fbcb5c0459e808b0e949558090997ed3f344fd10f3d9075ab85",
+    "qqp_replay_digest": "336e248bf49cfe874dfbc9378b603dc82eec46df088490035945faf04a72400d",
+    "qqp_holdout_digest": "6a43326460004b9a60c03ba0b806abdf3739cafda7b110c036fa1aff3b87876b"
+  },
+  "baseline_gate": {
+    "paws_pair_win": 0.4920212765957447,
+    "qqp_auc": 0.8451925398918879
+  },
+  "gpu_max_c": 48
+}
