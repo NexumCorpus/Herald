@@ -1,4 +1,4 @@
-import {compileConcepts,semanticIntent} from './semantic.mjs';
+import {compileConcepts,semanticIntent,parseRecallFrame} from './semantic.mjs';
 
 /** Conservative, model-free lookup over explicit owner correction links.
  * Input must already be scoped to one authorized archive. IDs are increasing
@@ -214,8 +214,11 @@ export function createLineageIndex(history,ownerMemories,{
    wantsOriginal?'original':wantsCurrent?'current':null;
   return intent;
  }
+ function requestFor(question){
+  return (facets&&parseRecallFrame(question))||{topic:question,intent:intentFor(question)};
+ }
  function recall(question){
-  return lookup({topic:question,intent:intentFor(question)});
+  return lookup(requestFor(question));
  }
 
  // Optional same-topic dialogue, only for explicitly listed short follow-ups.
@@ -231,9 +234,9 @@ export function createLineageIndex(history,ownerMemories,{
   return {reply,cursor};
  };
  function beginRecall(question){
-  const intent=intentFor(question);
+  const {topic,intent}=requestFor(question);
   if(!intent)return noCursor(miss('unsupported-question'));
-  const found=resolve(question);
+  const found=resolve(topic);
   return found.component?conversation(found.component,intent):noCursor(found);
  }
  function continueRecall(cursor,question){

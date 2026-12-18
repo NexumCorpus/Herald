@@ -66,4 +66,25 @@ export function semanticIntent(question){
  const hasCurrent=/\b(?:current(?:ly)?|now|latest|final|as of today|settle(?:d)? on|land(?:ed)? on|end(?:ed)? up|last (?:agreed|confirmed))\b/i.test(q);
  const hasHistory=/\b(?:timeline|history|over time|sequence of corrections)\b/i.test(q);
  return hasHistory?'timeline':hasOriginal&&hasCurrent?'both':hasOriginal?'original':hasCurrent?'current':null;
+}/** Strip whole conversational frames, never arbitrary unknown qualifiers.
+ * Captured text is still resolved against a unique correction chain. */
+export function parseRecallFrame(question){
+ if(typeof question!=='string'||question.length>600)return null;
+ const q=question.normalize('NFKC').replace(/[’‘]/g,"'").trim().replace(/[?.!]+$/,'');
+ const grammar=[
+  ['both',/^what (.+?) did (?:i|we) start with and (?:which one|what) (?:stuck|did (?:i|we) end up (?:with|using))$/i],
+  ['original',/^before (?:i|we) changed (?:my|our) mind,?\s+(?:what|which) (.+?) (?:had (?:i|we) picked|did (?:i|we) (?:pick|choose|want))$/i],
+  ['original',/^what did (?:i|we) (?:pencil in|note down|write down|put down) for (.+?) (?:to begin with|at first|initially)$/i],
+  ['current',/^(?:what|which) (.+?) did (?:i|we) (?:ultimately go with|end up choosing|land on|finally choose)$/i],
+  ['current',/^(?:what|which) (.+?) stands after (?:my|our|the) (?:latest )?(?:revision|correction|update)$/i],
+  ['timeline',/^(?:walk me through|show me|list) (?:every|all) (?:revision|change|correction)s? to (.+?)(?:,\s*in order)?$/i],
+ ];
+ for(const [intent,re] of grammar){
+  const match=q.match(re);
+  if(!match)continue;
+  // An embedded second question or a negative constraint is not a topic.
+  if(/[?;:]/.test(match[1])||/\b(?:not|except|excluding|rather than|versus)\b/i.test(match[1]))return null;
+  return {intent,topic:match[1]};
+ }
+ return null;
 }
