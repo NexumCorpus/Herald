@@ -1,0 +1,122 @@
+[
+  {
+    "family": 0,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "amber intake",
+    "expected": "amber intake",
+    "prompt": "A clinic sign uses the exact phrase \"amber intake\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "amber intake",
+    "repeat": " amber intake",
+    "margins": {
+      "base": 22.30449867248535,
+      "plus": 22.23512077331543,
+      "minus": 22.320186614990234
+    }
+  },
+  {
+    "family": 0,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "amber intake",
+    "expected": "amber intake amber intake amber intake",
+    "prompt": "A clinic sign uses the exact phrase \"amber intake\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "amber intake",
+    "repeat": " amber intake",
+    "margins": {
+      "base": -15.23180103302002,
+      "plus": -14.974063873291016,
+      "minus": -14.897078514099121
+    }
+  },
+  {
+    "family": 1,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "violet departure",
+    "expected": "violet departure",
+    "prompt": "A station sign uses the exact phrase \"violet departure\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "violet departure",
+    "repeat": " violet departure",
+    "margins": {
+      "base": 17.97930335998535,
+      "plus": 18.330785751342773,
+      "minus": 18.33989715576172
+    }
+  },
+  {
+    "family": 1,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "violet departure",
+    "expected": "violet departure violet departure violet departure",
+    "prompt": "A station sign uses the exact phrase \"violet departure\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "violet departure",
+    "repeat": " violet departure",
+    "margins": {
+      "base": -10.560595512390137,
+      "plus": -11.118324279785156,
+      "minus": -10.636899948120117
+    }
+  },
+  {
+    "family": 2,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "linen opening",
+    "expected": "linen opening",
+    "prompt": "A gallery sign uses the exact phrase \"linen opening\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "linen opening",
+    "repeat": " linen opening",
+    "margins": {
+      "base": 16.23336410522461,
+      "plus": 15.77690315246582,
+      "minus": 16.125408172607422
+    }
+  },
+  {
+    "family": 2,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "linen opening",
+    "expected": "linen opening linen opening linen opening",
+    "prompt": "A gallery sign uses the exact phrase \"linen opening\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "linen opening",
+    "repeat": " linen opening",
+    "margins": {
+      "base": -13.980401992797852,
+      "plus": -14.146093368530273,
+      "minus": -14.028022766113281
+    }
+  },
+  {
+    "family": 3,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "cedar harvest",
+    "expected": "cedar harvest",
+    "prompt": "A orchard sign uses the exact phrase \"cedar harvest\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "cedar harvest",
+    "repeat": " cedar harvest",
+    "margins": {
+      "base": 19.731090545654297,
+      "plus": 19.60102081298828,
+      "minus": 20.034563064575195
+    }
+  },
+  {
+    "family": 3,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "cedar harvest",
+    "expected": "cedar harvest cedar harvest cedar harvest",
+    "prompt": "A orchard sign uses the exact phrase \"cedar harvest\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "cedar harvest",
+    "repeat": " cedar harvest",
+    "margins": {
+      "base": -9.347790718078613,
+      "plus": -9.630850791931152,
+      "minus": -9.220090866088867
+    }
+  }
+]

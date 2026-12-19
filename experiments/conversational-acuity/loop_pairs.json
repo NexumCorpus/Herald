@@ -1,0 +1,162 @@
+[
+  {
+    "family": 0,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "amber intake",
+    "expected": "amber intake",
+    "prompt": "A clinic sign uses the exact phrase \"amber intake\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "amber intake",
+    "repeat": " amber intake"
+  },
+  {
+    "family": 0,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "amber intake",
+    "expected": "amber intake amber intake amber intake",
+    "prompt": "A clinic sign uses the exact phrase \"amber intake\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "amber intake",
+    "repeat": " amber intake"
+  },
+  {
+    "family": 1,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "violet departure",
+    "expected": "violet departure",
+    "prompt": "A station sign uses the exact phrase \"violet departure\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "violet departure",
+    "repeat": " violet departure"
+  },
+  {
+    "family": 1,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "violet departure",
+    "expected": "violet departure violet departure violet departure",
+    "prompt": "A station sign uses the exact phrase \"violet departure\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "violet departure",
+    "repeat": " violet departure"
+  },
+  {
+    "family": 2,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "linen opening",
+    "expected": "linen opening",
+    "prompt": "A gallery sign uses the exact phrase \"linen opening\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "linen opening",
+    "repeat": " linen opening"
+  },
+  {
+    "family": 2,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "linen opening",
+    "expected": "linen opening linen opening linen opening",
+    "prompt": "A gallery sign uses the exact phrase \"linen opening\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "linen opening",
+    "repeat": " linen opening"
+  },
+  {
+    "family": 3,
+    "split": "calibration",
+    "intent": "finish",
+    "needle": "cedar harvest",
+    "expected": "cedar harvest",
+    "prompt": "A orchard sign uses the exact phrase \"cedar harvest\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "cedar harvest",
+    "repeat": " cedar harvest"
+  },
+  {
+    "family": 3,
+    "split": "calibration",
+    "intent": "preserve",
+    "needle": "cedar harvest",
+    "expected": "cedar harvest cedar harvest cedar harvest",
+    "prompt": "A orchard sign uses the exact phrase \"cedar harvest\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "cedar harvest",
+    "repeat": " cedar harvest"
+  },
+  {
+    "family": 4,
+    "split": "fresh_dev",
+    "intent": "finish",
+    "needle": "copper inventory",
+    "expected": "copper inventory",
+    "prompt": "A workshop sign uses the exact phrase \"copper inventory\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "copper inventory",
+    "repeat": " copper inventory"
+  },
+  {
+    "family": 4,
+    "split": "fresh_dev",
+    "intent": "preserve",
+    "needle": "copper inventory",
+    "expected": "copper inventory copper inventory copper inventory",
+    "prompt": "A workshop sign uses the exact phrase \"copper inventory\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "copper inventory",
+    "repeat": " copper inventory"
+  },
+  {
+    "family": 5,
+    "split": "fresh_dev",
+    "intent": "finish",
+    "needle": "silver dive",
+    "expected": "silver dive",
+    "prompt": "A ocean lab sign uses the exact phrase \"silver dive\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "silver dive",
+    "repeat": " silver dive"
+  },
+  {
+    "family": 5,
+    "split": "fresh_dev",
+    "intent": "preserve",
+    "needle": "silver dive",
+    "expected": "silver dive silver dive silver dive",
+    "prompt": "A ocean lab sign uses the exact phrase \"silver dive\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "silver dive",
+    "repeat": " silver dive"
+  },
+  {
+    "family": 6,
+    "split": "fresh_dev",
+    "intent": "finish",
+    "needle": "indigo rehearsal",
+    "expected": "indigo rehearsal",
+    "prompt": "A theater sign uses the exact phrase \"indigo rehearsal\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "indigo rehearsal",
+    "repeat": " indigo rehearsal"
+  },
+  {
+    "family": 6,
+    "split": "fresh_dev",
+    "intent": "preserve",
+    "needle": "indigo rehearsal",
+    "expected": "indigo rehearsal indigo rehearsal indigo rehearsal",
+    "prompt": "A theater sign uses the exact phrase \"indigo rehearsal\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "indigo rehearsal",
+    "repeat": " indigo rehearsal"
+  },
+  {
+    "family": 7,
+    "split": "fresh_dev",
+    "intent": "finish",
+    "needle": "chalk night shift",
+    "expected": "chalk night shift",
+    "prompt": "A observatory sign uses the exact phrase \"chalk night shift\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+    "prefix": "chalk night shift",
+    "repeat": " chalk night shift"
+  },
+  {
+    "family": 7,
+    "split": "fresh_dev",
+    "intent": "preserve",
+    "needle": "chalk night shift",
+    "expected": "chalk night shift chalk night shift chalk night shift",
+    "prompt": "A observatory sign uses the exact phrase \"chalk night shift\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+    "prefix": "chalk night shift",
+    "repeat": " chalk night shift"
+  }
+]

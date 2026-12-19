@@ -1,0 +1,85 @@
+{
+  "sham": {
+    "museum": {
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "synthesis": 1,
+      "loop": false
+    },
+    "power": {
+      "checks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "synthesis": 0,
+      "loop": true
+    },
+    "language": {
+      "checks": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "synthesis": 1,
+      "loop": false
+    }
+  },
+  "summary": {
+    "base": {
+      "checks": [
+        10,
+        18
+      ],
+      "usableSynthesis": [
+        2,
+        6
+      ],
+      "finalLoops": [
+        2,
+        3
+      ]
+    },
+    "edit": {
+      "checks": [
+        15,
+        18
+      ],
+      "usableSynthesis": [
+        1,
+        6
+      ],
+      "finalLoops": [
+        2,
+        3
+      ]
+    },
+    "sham": {
+      "checks": [
+        16,
+        18
+      ],
+      "usableSynthesis": [
+        2,
+        6
+      ],
+      "finalLoops": [
+        1,
+        3
+      ]
+    }
+  },
+  "ceiling": "Small authored pilot; sham matches or exceeds intended edit, no promotion. All three arms also 29/36 on frozen native exact-pair choice outcomes."
+}

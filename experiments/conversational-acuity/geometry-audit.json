@@ -1,0 +1,26 @@
+{
+  "base": {
+    "families": 9,
+    "mean_role_separation": 8.475830078125,
+    "mean_paraphrase_drift_abs": 4.621175289154053,
+    "mean_role_paraphrase_interaction_abs": 4.178671836853027,
+    "mean_worst_corner_signed_margin": -2.4263598124186196,
+    "role_only_all_corners_correct": 3
+  },
+  "edit": {
+    "families": 9,
+    "mean_role_separation": 8.40859317779541,
+    "mean_paraphrase_drift_abs": 4.5606889724731445,
+    "mean_role_paraphrase_interaction_abs": 4.1212568283081055,
+    "mean_worst_corner_signed_margin": -2.393666797214084,
+    "role_only_all_corners_correct": 3
+  },
+  "sham": {
+    "families": 9,
+    "mean_role_separation": 8.468476295471191,
+    "mean_paraphrase_drift_abs": 4.619042873382568,
+    "mean_role_paraphrase_interaction_abs": 4.175657272338867,
+    "mean_worst_corner_signed_margin": -2.435389624701606,
+    "role_only_all_corners_correct": 3
+  }
+}

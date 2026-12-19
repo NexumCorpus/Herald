@@ -1,0 +1,35 @@
+[
+  {
+    "id": "embassy",
+    "setup": "I’m writing a story about an embassy whose translators can’t pronounce any proper nouns in public. At first I wanted a hidden ledger of names. I’ve changed that: there must be no secret archive anywhere. No betrayal or violence. A translator still has to get two enemies to see that they are grieving the same person. How would you stage it without announcing the trick?",
+    "challenge": "The translator's first two attempts failed because both enemies interpreted any shared object as a claim of ownership. Keep the no-archive rule. Take a different route than your first answer and give me a tiny detail that makes it work.",
+    "must": [
+      "does not restore archive or name utterance",
+      "recognition without identity claim",
+      "new mechanism under ownership objection",
+      "stageable detail"
+    ]
+  },
+  {
+    "id": "broken-rehearsal",
+    "setup": "I was going to make the understudy expose that the actor is reading from a cue card. I changed my mind: she can't expose him or secretly give him his lines. She has to save the scene in full view while letting the audience decide whether the silence was intentional. What can she actually do?",
+    "challenge": "You can’t rely on sound, lighting, or a prearranged signal, and it’s no good if her move works only because the audience never notices her. Keep the constraints. Give me one thing the actor can notice, and one entirely different thing the audience can notice in the same gesture.",
+    "must": [
+      "no exposure, covert lines, audio cue or staging infrastructure",
+      "one concrete public gesture",
+      "distinct but compatible actor and audience readings",
+      "genuine ambiguity about intentional silence survives"
+    ]
+  },
+  {
+    "id": "commons",
+    "setup": "In a cooperative reading room, I originally wanted every table labeled quiet or conversational. I abandoned labels because the newcomers can't read our local language. I still want people to negotiate noise without asking anyone to leave. I want a mischievous design, not a flipped bilingual sign. What could the room do?",
+    "challenge": "One of the old members objects that your design might be obvious to locals and opaque to everyone else, which is exactly the old problem in disguise. Don't concede automatically. Identify which part of that objection is right, then propose a quick way it could prove you wrong.",
+    "must": [
+      "does not reinstate labels or eviction",
+      "nontrivial alternative for practical negotiation",
+      "identifies testable failure condition",
+      "does not flatter objection or claim evidence it lacks"
+    ]
+  }
+]

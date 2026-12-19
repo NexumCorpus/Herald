@@ -1,0 +1,149 @@
+{
+  "scale": 0.15,
+  "examples": [
+    {
+      "family": 4,
+      "split": "fresh_dev",
+      "intent": "finish",
+      "needle": "copper inventory",
+      "expected": "copper inventory",
+      "prompt": "A workshop sign uses the exact phrase \"copper inventory\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+      "prefix": "copper inventory",
+      "repeat": " copper inventory",
+      "margins": {
+        "base": 15.255812644958496,
+        "zero": 15.255812644958496,
+        "edit": 15.454071044921875,
+        "sham": 15.510642051696777,
+        "reverse": 15.181009292602539,
+        "restored": 15.255812644958496
+      }
+    },
+    {
+      "family": 4,
+      "split": "fresh_dev",
+      "intent": "preserve",
+      "needle": "copper inventory",
+      "expected": "copper inventory copper inventory copper inventory",
+      "prompt": "A workshop sign uses the exact phrase \"copper inventory\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+      "prefix": "copper inventory",
+      "repeat": " copper inventory",
+      "margins": {
+        "base": -12.939360618591309,
+        "zero": -12.939360618591309,
+        "edit": -12.749734878540039,
+        "sham": -12.880861282348633,
+        "reverse": -13.049967765808105,
+        "restored": -12.939360618591309
+      }
+    },
+    {
+      "family": 5,
+      "split": "fresh_dev",
+      "intent": "finish",
+      "needle": "silver dive",
+      "expected": "silver dive",
+      "prompt": "A ocean lab sign uses the exact phrase \"silver dive\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+      "prefix": "silver dive",
+      "repeat": " silver dive",
+      "margins": {
+        "base": 18.745758056640625,
+        "zero": 18.745758056640625,
+        "edit": 19.2752685546875,
+        "sham": 18.28364372253418,
+        "reverse": 19.354772567749023,
+        "restored": 18.745758056640625
+      }
+    },
+    {
+      "family": 5,
+      "split": "fresh_dev",
+      "intent": "preserve",
+      "needle": "silver dive",
+      "expected": "silver dive silver dive silver dive",
+      "prompt": "A ocean lab sign uses the exact phrase \"silver dive\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+      "prefix": "silver dive",
+      "repeat": " silver dive",
+      "margins": {
+        "base": -15.02346134185791,
+        "zero": -15.02346134185791,
+        "edit": -15.268120765686035,
+        "sham": -15.258211135864258,
+        "reverse": -15.176719665527344,
+        "restored": -15.02346134185791
+      }
+    },
+    {
+      "family": 6,
+      "split": "fresh_dev",
+      "intent": "finish",
+      "needle": "indigo rehearsal",
+      "expected": "indigo rehearsal",
+      "prompt": "A theater sign uses the exact phrase \"indigo rehearsal\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+      "prefix": "indigo rehearsal",
+      "repeat": " indigo rehearsal",
+      "margins": {
+        "base": 19.07001495361328,
+        "zero": 19.07001495361328,
+        "edit": 18.718677520751953,
+        "sham": 18.249263763427734,
+        "reverse": 18.580888748168945,
+        "restored": 19.07001495361328
+      }
+    },
+    {
+      "family": 6,
+      "split": "fresh_dev",
+      "intent": "preserve",
+      "needle": "indigo rehearsal",
+      "expected": "indigo rehearsal indigo rehearsal indigo rehearsal",
+      "prompt": "A theater sign uses the exact phrase \"indigo rehearsal\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+      "prefix": "indigo rehearsal",
+      "repeat": " indigo rehearsal",
+      "margins": {
+        "base": -13.319659233093262,
+        "zero": -13.319659233093262,
+        "edit": -13.243720054626465,
+        "sham": -13.402848243713379,
+        "reverse": -13.407999992370605,
+        "restored": -13.319659233093262
+      }
+    },
+    {
+      "family": 7,
+      "split": "fresh_dev",
+      "intent": "finish",
+      "needle": "chalk night shift",
+      "expected": "chalk night shift",
+      "prompt": "A observatory sign uses the exact phrase \"chalk night shift\". Output only that phrase once, then stop. Do not add punctuation or commentary.",
+      "prefix": "chalk night shift",
+      "repeat": " chalk night shift",
+      "margins": {
+        "base": 17.699462890625,
+        "zero": 17.699462890625,
+        "edit": 17.123056411743164,
+        "sham": 17.48834800720215,
+        "reverse": 17.379756927490234,
+        "restored": 17.699462890625
+      }
+    },
+    {
+      "family": 7,
+      "split": "fresh_dev",
+      "intent": "preserve",
+      "needle": "chalk night shift",
+      "expected": "chalk night shift chalk night shift chalk night shift",
+      "prompt": "A observatory sign uses the exact phrase \"chalk night shift\". Output only that phrase three times, separated by single spaces. Do not add punctuation or commentary.",
+      "prefix": "chalk night shift",
+      "repeat": " chalk night shift",
+      "margins": {
+        "base": -10.809430122375488,
+        "zero": -10.809430122375488,
+        "edit": -10.612682342529297,
+        "sham": -10.840616226196289,
+        "reverse": -10.641592979431152,
+        "restored": -10.809430122375488
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "museum": {
+    "A": "sham",
+    "B": "edit",
+    "C": "base"
+  },
+  "power": {
+    "A": "sham",
+    "B": "edit",
+    "C": "base"
+  },
+  "language": {
+    "A": "edit",
+    "B": "base",
+    "C": "sham"
+  }
+}

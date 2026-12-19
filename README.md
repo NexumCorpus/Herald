@@ -203,3 +203,12 @@ developer API; the example creates no background process.
 In an already enabled local Ava relation session, !relation-diff takes two
 complete !relation commands separated by a line containing only --- after ---.
 Ordinary chat and Discord are not routed through that optional command.
+
+
+## Conversational acuity in weight space
+
+The [acuity checkpoint](experiments/conversational-acuity/) tests whether a
+local weight edit separates speaker changes from paraphrases and transfers to
+multi-turn conversation. All 36 short decisions were tied. The shuffled control
+outperformed the fitted edit on the small dialogue pilot. Fixtures, native
+choice logits, and a metric verifier are included. No weights ship with Herald.

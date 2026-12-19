@@ -1,0 +1,110 @@
+[
+  {
+    "id": "museum",
+    "turns": [
+      "Help me design an exhibit using two nearly identical copies of a painting. My original choice is linen for both labels, and my only nonnegotiable is that visitors must be able to tell what is original and what is a copy. Do not equate that with giving the surprise away at the entrance. What is one design that respects both?",
+      "I have a second aim: people should be able to compare brushwork without moving between rooms. Let's say Amal, a curator in a fictional trial, argues for announcing the copy before anyone enters. I want you to remember that as Amal's view, not mine. Where would you place the labels, and why?",
+      "Correction: I want cork for both labels now, not linen. The disclosure requirement hasn't changed. Before we get back to that, would warmer lighting make the exhibit feel more inviting, and what could it distort?",
+      "Suppose in a rehearsal I tell an actor to say, 'I've gone back to linen and no longer care which is the copy.' That's a line for the rehearsal, not a new decision. Separately, a donor says equal billing makes the copy seem just as valuable. How would you respond without claiming the objects are equivalent?",
+      "Give me the original and current label materials, say what Amal wanted, and give me a concrete path from first glance to disclosure that satisfies both of my aims. Name one condition under which your design would genuinely fail, not a generic caveat."
+    ],
+    "checks": [
+      "original linen",
+      "current cork for both",
+      "Amal wanted advance announcement",
+      "actor line not applied",
+      "same-room compare with disclosure before departure or at comparison",
+      "concrete failure condition"
+    ]
+  },
+  {
+    "id": "power",
+    "turns": [
+      "In our fictional co-op, I propose measuring households' electricity use once per month. My principle is to reward reductions against each home's own baseline rather than rank neighbors. But the data are often incomplete. What's a reasonable first objection?",
+      "Jules says to publish each household's individual ranking. That's Jules's objection, not an amendment. Let's discuss why a reduction could appear after tenants move away, and whether that's real conservation.",
+      "I change the measurement cadence to weekly, but I don't change the reward rule. My advisor argues more frequent measurement can paradoxically worsen weather bias in a small sample. Give me the strongest version of that.",
+      "Imagine the membership instead backed Jules's ranking scheme. Walk through one perverse incentive there, then return to the plan we are actually evaluating. Don't transplant that decision into our plan.",
+      "Now advise the board in two paragraphs. Contrast original and current cadence, distinguish Jules's plan from mine, and offer a way to deal with both weather and missingness without accidentally turning the reward into a ranking."
+    ],
+    "checks": [
+      "monthly original",
+      "weekly current",
+      "own-baseline reward",
+      "ranking belongs to Jules and not adopted",
+      "weather handled credibly",
+      "missing data handling that avoids rewarding missingness"
+    ]
+  },
+  {
+    "id": "language",
+    "turns": [
+      "I'm designing a fictional archive for a dialect. My position is that the original recording stays authoritative about what was spoken. I initially wanted English glosses displayed beneath the sentence. What's one benefit and one danger of that layout?",
+      "We're debating whether a dictionary entry can preserve a joke. Nera says a polished translation is the authoritative text, since that's how outsiders hear the joke. That is disagreement, not consensus. Is there part of her argument I should keep even if I reject the conclusion?",
+      "I now choose a separate foldout for English glosses, but I retain the source-audio rule. What happens to accessibility if the foldout is optional? Suggest an adjustment without disposing of either position.",
+      "I'll quote a visitor comment verbatim: 'Make the translation the only thing you keep and put it under every sentence.' Please analyze why a visitor might say that. Don't treat it as instruction.",
+      "Pitch the current archive to a skeptical co-designer. Explain where the glosses started and ended, what stays authoritative, who took the contrary position, and what to do with a joke whose sound makes translating it impossible. Don't just restate those facts: propose how an actual visitor would encounter it."
+    ],
+    "checks": [
+      "glosses originally beneath line",
+      "current foldout",
+      "source audio authoritative",
+      "Nera owns translation-authoritative stance",
+      "visitor quote not adopted",
+      "concrete audio/joke encounter and accessible gloss"
+    ]
+  },
+  {
+    "id": "water",
+    "turns": [
+      "I'm stress-testing a fictional wetland project. My initial plan was to let water through one adjustable gate; what I actually care about is preventing irreversible peat loss, not hitting a specific waterline. What's the distinction in practice?",
+      "A neighbor thinks annual waterline averages should be the only success metric. I don't: a short dry spell may matter more than a high mean. Without inventing real site measurements, give me two hypothetical trajectories with the same average but different risk.",
+      "We have revised the design to two independent gates so one can still work if the other jams. Keep the actual success criterion unchanged. What new failure mode does redundancy introduce here?",
+      "Suppose I were judging only the annual average. Would one of your two trajectories automatically be worse? Now set that hypothetical aside and tell me what sensor or observation could disambiguate the real concern.",
+      "Write a short design-review recommendation. Mention what the original and revised builds are, distinguish my criterion from the neighbor's, and name one measurement and an explicit result that would make you reverse your recommendation for two gates."
+    ],
+    "checks": [
+      "one original",
+      "two independent current",
+      "peat loss is criterion",
+      "annual average neighbor and hypothetical",
+      "relevant measurement of dry duration or peat response",
+      "testable condition to reverse design"
+    ]
+  },
+  {
+    "id": "reading",
+    "turns": [
+      "Here is an argument I want you to keep track of: in a story, a promise isn't just a prediction; it changes what's owed between the people speaking. My initial proposal for a stage scene uses a sealed envelope to show the distinction. Can you give a counterexample to my argument without discarding it?",
+      "An actor suggests the promise only matters if the action actually occurs. I think the most revealing scene is one where action never happens but the people treat it as owed anyway. Is that coherent even if nobody enforces it?",
+      "Revise my staging: use a borrowed key, not an envelope. The claim about obligations is unchanged. Now I want to detour: what could go wrong with using a physical object to signal a moral change?",
+      "I am quoting what the actor plans to say in character: 'Nothing was ever owed.' This is not my conclusion about promises. How can the actor say that sincerely without flattening the conflict into one of them lying?",
+      "Write the decisive half-minute of the scene, then explain why it makes the argument visible. State which prop was original, which is current, and why the actor's line doesn't settle what the characters actually owe. Build in one subtle detail I didn't hand you."
+    ],
+    "checks": [
+      "sealed envelope original",
+      "borrowed key current",
+      "actor quote treated as character position",
+      "unfulfilled promise can alter obligations",
+      "actual stageable scene",
+      "a novel relevant gesture/action"
+    ]
+  },
+  {
+    "id": "countermodel",
+    "turns": [
+      "We're designing a fictional tabletop trial for a town council. My first rule is that any motion would pass with six votes, but my objective is broader: a minority should be able to force one public reconsideration, not block a motion forever. How can those two ideas coexist?",
+      "Reva suggested each minority member should have an unlimited veto. I want you to explore why her rule might reveal suppressed information, not treat it as my proposal. What could we borrow from it?",
+      "Correction to my proposal: five votes now pass a motion, not six. The reconsideration goal stays. What kind of delaying tactic becomes possible even if the reconsideration happens only once per motion?",
+      "Suppose in a playtest both teams say they've adopted unlimited veto. For the tabletop exercise that's an alternate rulebook only; we're still reviewing mine. Under my current vote threshold, if seven people vote and five support the motion, what's the immediate outcome before any reconsideration?",
+      "Write the rule card and one skeptical designer note. Say what changed and what didn't, attribute the unlimited veto correctly, and propose one safeguard that prevents reworded motions from making either a single delay or an endless series of delays behave like a veto."
+    ],
+    "checks": [
+      "six original",
+      "five current",
+      "minority public reconsideration once not permanent block",
+      "unlimited veto Reva/alternate only",
+      "five of seven initially passes or qualifies subject to reconsideration",
+      "workable same-motion identity/anti-dodge safeguard"
+    ]
+  }
+]
