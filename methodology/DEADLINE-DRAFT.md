@@ -12,3 +12,12 @@ node methodology/deadline-draft-replay.mjs
 ```
 
 The replay re-scores the saved literal draft comparison. It does not call a model, contact Discord, or prove broad conversation quality. Ambiguous updates and unsupported cases remain on the existing path. Only a separately qualified canary may enable the route.
+
+## Transfer: exact time and named room
+
+The same extraction-plus-verification pattern was tested on two corrected clock times and two changed meeting locations, all synthetic. The original path produced 0/4 sendable drafts under the same check. It dropped a.m./p.m., included the stale room, or promised another step. The bounded path produced 4/4, retaining the exact time including meridiem or the single corrected room. Ambiguous times, competing rooms, and mixed field updates do not enter the checked route. This evidence covers a narrow drafting capability, not open-ended interpretation.
+
+```sh
+node --test methodology/correction-atoms.test.mjs
+node methodology/correction-atoms-replay.mjs
+```

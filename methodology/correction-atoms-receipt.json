@@ -1,0 +1,72 @@
+{
+  "expected": {
+    "place-b": {
+      "field": "meeting location",
+      "value": "Birch Hall"
+    },
+    "place-a": {
+      "field": "meeting location",
+      "value": "Cedar Room"
+    },
+    "time-b": {
+      "field": "start time",
+      "value": "9:40 a.m."
+    },
+    "time-a": {
+      "field": "start time",
+      "value": "4:15 p.m."
+    }
+  },
+  "schema": 1,
+  "observations": [
+    {
+      "key": "time-a",
+      "arm": "baseline",
+      "ms": 3565,
+      "reply": "The start time changed from 3:30 to 4:15. Just let me know who the audience is and I'll get that drafted for you."
+    },
+    {
+      "key": "time-a",
+      "arm": "bound",
+      "ms": 835,
+      "reply": "The start time is 4:15 p.m."
+    },
+    {
+      "key": "time-b",
+      "arm": "baseline",
+      "ms": 3222,
+      "reply": "The start time moved from 9:15 to 9:40. Just wanted to make sure you saw the update."
+    },
+    {
+      "key": "time-b",
+      "arm": "bound",
+      "ms": 857,
+      "reply": "The start time is 9:40 a.m."
+    },
+    {
+      "key": "place-a",
+      "arm": "baseline",
+      "ms": 3027,
+      "reply": "The venue changed from Pine Hall to the la Cedar Room. Just let me know who the audience is."
+    },
+    {
+      "key": "place-a",
+      "arm": "bound",
+      "ms": 628,
+      "reply": "The meeting location is the Cedar Room."
+    },
+    {
+      "key": "place-b",
+      "arm": "baseline",
+      "ms": 3225,
+      "reply": "The meeting's been moved to Birch Hall. Just so soon as the Alder Room reminder gets out, we can get everyone updated."
+    },
+    {
+      "key": "place-b",
+      "arm": "bound",
+      "ms": 614,
+      "reply": "The meeting location is Birch Hall."
+    }
+  ],
+  "scope": "synthetic local comparison"
+}
