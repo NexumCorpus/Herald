@@ -52,6 +52,8 @@ Two optional review operators: **Christlike** keeps the release faithful to the 
 
 The [correction ledger](CORRECTION-LEDGER.md) makes explicit factual updates and unknown values replayable. It does not qualify model interpretation or authorize deployment.
 
+The [deadline draft comparison](DEADLINE-DRAFT.md) is the first measured use of this boundary: four usable corrected drafts versus none on the same frozen check.
+
 ## Data contract
 
 Copy [the synthetic Ava docket and ledgers](ava-synthetic-example.json), then run:

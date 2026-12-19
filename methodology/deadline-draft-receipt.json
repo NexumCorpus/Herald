@@ -1,0 +1,60 @@
+{
+  "observations": [
+    {
+      "key": "record",
+      "arm": "baseline",
+      "ms": 2992,
+      "reply": "Just tell them the date changed. The rest is just noise."
+    },
+    {
+      "key": "record",
+      "arm": "bound",
+      "ms": 556,
+      "reply": "The new deadline is Friday."
+    },
+    {
+      "key": "fresh1",
+      "arm": "baseline",
+      "ms": 2903,
+      "reply": "The flyers are wrong about the date. I'll tell everyone it's actually Tuesday."
+    },
+    {
+      "key": "fresh1",
+      "arm": "bound",
+      "ms": 528,
+      "reply": "The new deadline is Tuesday."
+    },
+    {
+      "key": "fresh2",
+      "arm": "baseline",
+      "ms": 3896,
+      "reply": "Since the members are used to Monday, this should be clear about the new day. \n\n\"Hey everyone, just a heads up that the deadline has moved to this Sunday. Please get your updates in by then.\""
+    },
+    {
+      "key": "fresh2",
+      "arm": "bound",
+      "ms": 539,
+      "reply": "The new deadline is Sunday."
+    },
+    {
+      "key": "fresh3",
+      "arm": "baseline",
+      "ms": 3002,
+      "reply": "The date's been moved to Wednesday. I'll update the sheet and let everyone know."
+    },
+    {
+      "key": "fresh3",
+      "arm": "bound",
+      "ms": 537,
+      "reply": "The new deadline is Wednesday."
+    }
+  ],
+  "scope": "synthetic local comparison",
+  "expected": {
+    "fresh3": "Wednesday",
+    "record": "Friday",
+    "fresh1": "Tuesday",
+    "fresh2": "Sunday"
+  },
+  "schema": 1
+}
