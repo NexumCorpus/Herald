@@ -552,3 +552,11 @@ the earlier tool-loop revision had removed. This was not a replay of the
 whole tool transcript, and neither intervention beat its matched baseline.
 Keep the auditable state and authorization boundary; do not infer a model
 judgment improvement from these small trials.
+
+A subsequent full cold tool-loop rerun reproduced the original regression:
+the baseline read revision 1 and committed a revision that removed the
+invitation to participate. Restoring the original creation brief led the
+model to propose wording that retained the invitation, but it did not open
+the reviewed record in that arm. Its edits were therefore denied, and the
+stored invitation survived unchanged. This is an example of a working
+precondition, not proof of a more capable model or a successful revision.
