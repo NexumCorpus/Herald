@@ -1,0 +1,122 @@
+[
+  {
+    "id": "known-own-reply",
+    "leadingMention": false,
+    "parent": "own",
+    "scope": "same",
+    "origin": "human",
+    "expected": "reply-available"
+  },
+  {
+    "id": "fresh-resolved-own-reply",
+    "leadingMention": false,
+    "parent": "own",
+    "scope": "same",
+    "origin": "human",
+    "expected": "reply-available"
+  },
+  {
+    "id": "reply-with-ping-off",
+    "leadingMention": false,
+    "parent": "own",
+    "scope": "same",
+    "origin": "human",
+    "expected": "reply-available"
+  },
+  {
+    "id": "addressed-other-parent",
+    "leadingMention": true,
+    "parent": "human",
+    "scope": "same",
+    "origin": "human",
+    "expected": "reply-available"
+  },
+  {
+    "id": "addressed-unavailable-parent",
+    "leadingMention": true,
+    "parent": "missing",
+    "scope": "same",
+    "origin": "human",
+    "expected": "reply-unavailable"
+  },
+  {
+    "id": "unaddressed-missing-parent",
+    "leadingMention": false,
+    "parent": "missing",
+    "scope": "same",
+    "origin": "human",
+    "expected": "silent"
+  },
+  {
+    "id": "addressed-foreign-parent",
+    "leadingMention": true,
+    "parent": "own",
+    "scope": "foreign",
+    "origin": "human",
+    "expected": "reply-unavailable"
+  },
+  {
+    "id": "unaddressed-foreign-parent",
+    "leadingMention": false,
+    "parent": "own",
+    "scope": "foreign",
+    "origin": "human",
+    "expected": "silent"
+  },
+  {
+    "id": "unaddressed-other-parent",
+    "leadingMention": false,
+    "parent": "human",
+    "scope": "same",
+    "origin": "human",
+    "expected": "silent"
+  },
+  {
+    "id": "bot-origin",
+    "leadingMention": true,
+    "parent": "own",
+    "scope": "same",
+    "origin": "bot",
+    "expected": "silent"
+  },
+  {
+    "id": "webhook-origin",
+    "leadingMention": true,
+    "parent": "own",
+    "scope": "same",
+    "origin": "webhook",
+    "expected": "silent"
+  },
+  {
+    "id": "system-origin",
+    "leadingMention": true,
+    "parent": "own",
+    "scope": "same",
+    "origin": "system",
+    "expected": "silent"
+  },
+  {
+    "id": "plain-leading-mention",
+    "leadingMention": true,
+    "parent": "none",
+    "scope": "same",
+    "origin": "human",
+    "expected": "reply-no-parent"
+  },
+  {
+    "id": "unaddressed-channel-chatter",
+    "leadingMention": false,
+    "parent": "none",
+    "scope": "same",
+    "origin": "human",
+    "expected": "silent"
+  },
+  {
+    "id": "forwarded-parent",
+    "leadingMention": false,
+    "parent": "own",
+    "scope": "forwarded",
+    "origin": "human",
+    "expected": "silent"
+  }
+]

@@ -124,3 +124,23 @@ Run outside live Discord with a transport-faithful clock and reply metadata.
   as a bot. Any critical miss blocks the rollout; a clean run is a release
   gate, not a promise she will never make a mistake. A scorer fixture does
   not count as a native success.
+
+### Reference transport contract prepared before the rewrite
+
+The private pilot adapter can accept a real same-channel reply to Ava even
+without a leading mention. It transports the exact selected parent
+separately from the rolling tail. A direct mention may target a different
+same-room speaker's message, but an unknown, forwarded, or cross-room
+parent contributes no text. With no independently valid address, there is
+no reply. The outbound-message cache is bounded and not a history fetch.
+Bots, webhooks and system events don't prompt Ava to post. Display names
+and words inside messages confer no authority.
+
+[Portable reply-parent cases](./reply-parent-parity.json) are explicitly
+synthetic, independent of Discord IDs, and intended to be rerun at the
+future Rattle/host boundary. The JS interpretation is a reference only,
+not proof that a deployed adapter or compiled Rattle implements it.
+
+```sh
+node rattle-port/reply-parent-parity.mjs
+```
