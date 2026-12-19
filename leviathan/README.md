@@ -72,3 +72,21 @@ Even a passing candidate is only eligible for independent blind replication.
 Leviathan does not train weights, authenticate experimental scores, deploy an
 adapter, or claim recursive self-improvement. The leverage is cumulative:
 every confirmed mismatch becomes a reusable experiment for the next builder.
+
+## Ordered observation adapter
+
+`node leviathan/ordered-ingress-demo.mjs` runs the local handoff at the consuming
+boundary. An accepted correction arriving between preparation and release keeps
+the old answer out of the in-memory sink; a new preparation delivers the corrected
+quote. The stream identity and epoch come from the caller, not source text. Same-
+epoch malformed, missing, reordered, or conflicting observations block old work.
+Only a separate recovery handle can accept a complete authoritative reset.
+An old ticket cannot revive after recovery.
+
+This is an opt-in append-only adapter for a caller-authorized source. It keeps
+generic kernel dispatch private and has no external output callback. It does not
+authenticate the source, detect unreported gaps, provide crash persistence, or
+make a later network send atomic. Creative requests remain outside the recall
+gate. An application can continue the conversation while withholding just the
+unverified quote. Run the acceptance tests with
+`node --test leviathan/ordered-ingress.test.mjs`.

@@ -46,6 +46,10 @@
       "node",
       "leviathan/cli.mjs",
       "weights"
+    ],
+    "orderedIngressDemo": [
+      "node",
+      "leviathan/ordered-ingress-demo.mjs"
     ]
   },
   "protocol": {
