@@ -162,3 +162,17 @@ from routing or explicit correction cancellation. A same-author, explicitly
 addressed correction can supersede one pending turn; validate the address
 and room again and keep the shared rolling cap. This blocks a stale reply
 that has not begun sending; it cannot retract one already delivered.
+
+### Current Ava offline qualification checkpoint
+
+In one pinned current-model run, 24/24 warm direct answers were correct on
+manual review; a strict literal scorer counted 21/24 because three answers
+used equivalent wording. Local complete generation plus output-filter time
+was p50 1.364 s and p95 1.903 s, max 1.912 s. All four additional controls
+passed: exact spatial relation in a replied-to parent, unavailable parent
+requiring clarification before the model, voluntary PASS on an acknowledgment,
+and answering the direct question after it. The 3-second and 4-per-minute
+credit boundaries passed with a mock relay. No GPU cutoff, no Discord send,
+and no gateway-visible latency measurement. This is not complete
+qualification: score the remaining critical cases against the delivery
+path and existing private canary before opening the monitored room.
