@@ -1,0 +1,70 @@
+# Existing-Ava release gate for the Rattle migration
+
+**Do not promote on a compiler build or an isolated crate pass.** Ava stays
+offline on the current live installation until this gate is satisfied.
+The public server invite and relay activation are separate decisions and
+are not part of this migration.
+
+## Freeze baseline and candidate
+
+- Pin the prior Herald main commit, actual Rattle compiler revision,
+  exact candidate artifact, test seeds, sampler, and model file identities.
+  Record the routes the candidate uses; a JS fallback is not Rattle parity.
+- Use an isolated private runtime and synthetic replay; use a local, access-
+  controlled snapshot or minimal fixture for migration checks, never a public
+  attachment containing memory, chats, IDs, credentials, or workshop contents.
+- Compare the existing Ava against the candidate on the same cases and
+  fixture state. Keep model/vision files, persona/voice, owner identity,
+  long-term state, pending decisions, workshop data, and exact quotes intact.
+  Prove rollback by reopening a separate snapshot with the old runtime.
+- Bound GPU tests with the established 75 C cutoff; simple reversible local
+  tools only; no live observers, unsolicited replies, or Discord network.
+
+## Toolchain and rewrite defects
+
+1. Run a normal verified Rattle build for each ported slice. A standalone
+   AnTT theorem or incremental run is not a verified Rattle executable.
+2. Run compiled candidate parity, not the JavaScript oracle twice. Include
+   byte/Unicode round trips, empty/missing states, revision limits and
+   stale updates, malformed or interrupted persistence, unavailable
+   workspace, duplicate identifiers, build/restart/stop races, and a
+   fresh-process restore. Assert state before and after each failed mutation.
+3. Check adapter routing end to end: immutable snapshot handles, owner vs
+   public scope, cross-room withholding and withdrawal, no backstage quote
+   in public output, no bot-trigger loop, clean stop, and no accidental
+   permissions, imports, background jobs, or network changes.
+4. Report both semantic and operational failures. Log p95 reply latency,
+   model residency and peak hardware temperature; keep absolute numbers,
+   build/tool identities, and baseline/candidate denominators.
+
+## Conversation suites (same seed set in both arms)
+
+| Suite | Required checks |
+| --- | --- |
+| Short and ordinary | direct answer, plain tone when asked, uncertainty, interruption, no invented actions, recover after topic change |
+| Small details | near-collision names, correction vs original, relative time and speaker, quoted role vs actual author, old guess vs witnessed fact |
+| Long history | 100K-plus synthetic archive with bounded active prompt, factual needle and distractors, old and current values, retry carrying the same sources |
+| Cold lifecycle | real process restart, recover an original project and why, respond to critique, test an actual persisted revision, verify behavior when the evidence is missing |
+| Mixed room and boundary | independent bot and human voices in simulated shared room, private owner continuity without hidden record disclosure, same voice across scopes, explicit stop |
+| Taste and initiative | matched blinded prompts for non-cheesy dry wit, natural opening, independent curiosity, purposeful revision or reasoned refusal; judge wit separately from facts |
+| Multimodal carry-over | same attached synthetic image, later text-only reference, distinguish observed locations or orientation from inferred gaze |
+
+Require zero critical privacy/identity/scope/retractable-action regressions,
+exact equivalence on state migration/rollback and deterministic parity,
+and no material regression from the pinned conversational baseline. Predeclare
+per-suite acceptable variance before running stochastic comparisons. Any
+known baseline defect that still blocks readiness remains a blocker even
+when the new build matches it. No failing case gets removed after seeing
+outputs. Inconclusive is not passed.
+
+## Promote the *same* Ava
+
+Only after the above: land the exact reviewed artifact in Herald main and
+verify remote state. Back up and verify the live runtime and its stores;
+then upgrade that installation in place, preserving the current identity,
+model, voice, workspace and configuration. Use a reversible private/local
+canary of the qualifying build before any wider activation. Stop and restore
+the prior binary/config/state if health, recall, privacy, or shutdown checks
+fail. Don't turn on a public relay, join a server, import live chats into a
+test, or publish test-state data as a side effect. Record the outcome and
+the exact artifact that passed.
