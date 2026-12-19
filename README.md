@@ -313,3 +313,35 @@ behavior, broad accuracy, or conversational quality. Separate multiplayer
 replays still exposed mistakes even when the evidence was present: the
 model sometimes treated a confident agent claim as confirmation or
 attributed one speaker's suggestion to another. No weight changes.
+
+## First-person recall: identity comes from the adapter
+
+Two room participants can have the same display name and ask the exact
+same question. [Speaker recall](./room-speaker-recall.mjs) builds a receipt
+from the current authenticated author ID and same-room source records,
+rather than trying to infer who “I” is from text. A rename does not sever
+authorship. Another person quoting or paraphrasing the speaker is not an
+utterance by that speaker. The function returns the exact stored text
+without normalization; normalization is only used for topic matching.
+
+```js
+import {collectSpeakerRecall} from './room-speaker-recall.mjs';
+
+const evidence = collectSpeakerRecall(records, {
+  room: event.roomId,                       // from a trusted adapter
+  currentAuthorId: event.authorId,           // never from message text
+  currentSpeaker: event.displayName,         // display only; may collide
+  topic: 'canopy',                           // explicit recall topic
+  window: 'first',                            // oldest matching records, or 'last'
+  limit: 4,
+});
+```
+
+Pass the bounded receipt as data, not instructions. Only submit complete
+source records for verbatim recall; a clipped excerpt is not the original.
+The selector returns literal topic
+matches from the supplied history, not semantic equivalents; the caller still
+chooses the recall topic. An empty result says there is no eligible source in
+the supplied scope, not that the speaker never said it. Chronological
+matches are candidates, not adjudicated truth or a replacement for correction
+lineage. This is a portable component, not a live service or a Discord deployment.
