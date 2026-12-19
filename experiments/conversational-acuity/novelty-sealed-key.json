@@ -1,0 +1,17 @@
+{
+  "embassy": {
+    "A": "edit",
+    "B": "sham",
+    "C": "base"
+  },
+  "broken-rehearsal": {
+    "A": "sham",
+    "B": "base",
+    "C": "edit"
+  },
+  "commons": {
+    "A": "base",
+    "B": "sham",
+    "C": "edit"
+  }
+}

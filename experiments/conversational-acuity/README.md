@@ -43,7 +43,7 @@ progressed to development scoring. This is a conditional next-token test,
 not a general loop detector.
 
 The [novelty challenge](acuity-novelty-challenge.json) asks for an unexpected,
-useful move and then removes an easy route. It is staged as a future gate, not
+useful move and then removes an easy route. It tests open-ended adaptation, not
 a demonstrated weight improvement. It rewards following changes in the
 conversation without flattening the response to a checklist.
 
@@ -84,3 +84,14 @@ targeted tolerance. That was not portable: in four disjoint phrase families,
 all six conditions, including zero dose and restored base, were 8/8 on the
 two-option test. The signed edit weakened both mean intended margins by
 about 0.05 logits. There is no claim of new capability or deployment.
+
+### Creative challenge diagnostic
+
+All three model variants ran three matched two-turn challenges, with 258
+generated tokens allowed per turn. Ratings were frozen before unsealing
+condition labels. Original passed 10/12 constraints; the trajectory edit
+and its sham passed 11/12 each. On the understudy scene, the edited model
+brushed lint off the actor's shoulder rather than just touching or taking a
+hand. This was a useful example for the open-ended quality rubric, not a
+validated gain. The source-attribution and loop experiments did not justify
+promoting weights. The diagnostic isn't a blinded population estimate.

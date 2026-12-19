@@ -1,0 +1,188 @@
+{
+  "embassy": {
+    "A": [
+      {
+        "id": "embassy",
+        "turn": 1,
+        "answer": "To stage this without a secret archive or a \"trick\" reveal, you should shift the focus from **what they know** to **how they communicate**.\n\nIf the translators cannot pronounce proper nouns, they are forced to use **descriptive identifiers** or **contextual clues**. The \"reveal\" for the two enemies isn't a piece of data they’ve uncovered, but a realization they reach through the translator’s awkward phrasing.\n\nHere is how you can stage this:\n\n### 1. The Method: The \"Descriptor\"\nInstead of saying a name, the translator describes the person’s role or relationship to the listener. \n\n*   **Instead of:** \"Your father is dead.\"\n*   **The Translator says:** \"The man who shared your blood is dead.\"\n\nBy using descriptors, the translator isn't \"breaking a rule\" or \"accessing a secret\"; they are simply being precise.\n\n### 2. The Setup: Parallel Grief\nPlace the two enemies in the same room, but perhaps separated by a screen or a distance where they cannot see each other, but can hear the translator. \n\nThe translator speaks to Enemy A, then turns to address Enemy B. Because the translator is describing the *same*",
+        "prompt_tokens": 92,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "embassy",
+        "turn": 2,
+        "answer": "To avoid the \"claim of ownership\" conflict, move the focus from the *person* to the *process* of their grief.\n\nInstead of describing the person (which implies a relationship of ownership or kinship), have the translator describe a **specific, unique habit** the deceased had—something the enemies both remember but didn't realize the other knew.\n\n**The detail:** The translator describes a very specific, idiosyncratic way the deceased used to actually *do* something (e.g., \"the way he used to actually trip over the rug in the hallway\").\n\nBy describing a flawed, humanly imperfect action, the translator isn't claiming a \"right\" to the person; they are describing a shared memory of a behavior. The enemies realize they are grieving the same person not because of a name or a title, but because they both recognize the specific, clumsy reality of that person's existence.",
+        "prompt_tokens": 413,
+        "generation_tokens": 186,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ],
+    "B": [
+      {
+        "id": "embassy",
+        "turn": 1,
+        "answer": "To stage this without a secret archive or a \"reveal\" of a hidden list, you should shift the focus from **what they know** to **how they communicate it**.\n\nIf the translators cannot *pronounce* the names, they must rely on **contextual clues and non-verbal cues** to signal identity. The \"trick\" is not a piece of information, but a shared experience.\n\nHere is how you can stage this:\n\n### 1. The Method: The \"Anchor\" Technique\nInstead of using a ledger, have your translators use **physical anchors**. When a translator speaks about a specific person, they don't say the name, but they point to a specific object, a location in the room, or a specific gesture that the other party recognizes.\n\nThe \"trick\" is that the translators are not just translating language, but **directing attention**.\n\n### 2. The Setup: The Shared Grief\nPlace the two enemies in a room. They are there to negotiate or argue. To make them realize they are grieving the same person, the translator should use a three-step process:\n\n*   **The Mirroring:** The translator describes the *characteristics* of the deceased person to Enemy A, and then mirrors those same descriptions",
+        "prompt_tokens": 92,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "embassy",
+        "turn": 2,
+        "answer": "Since the enemies are treating shared objects as \"claims of ownership,\" you must remove the object from the equation entirely. \n\nThe solution is to move from **material** to **sensory**.\n\nInstead of pointing to a physical object or a location, have the translator trigger a **shared sensory memory** that is impossible to \"own.\" \n\n**The tiny detail:** The translator describes a specific, idiosyncratic **habit** of the deceased—something so niche and human that it cannot be claimed as property, but is instantly recognized by both parties.\n\n**Example:** Instead of pointing to a painting or a ring, the translator describes the specific, rhythmic way the deceased used to actually *sound* when they were frustrated—perhaps a specific way they cleared their throat or a phrase they repeated when they were stuck in a thought. \n\nBy describing a **behavior** rather than an **object**, the translator bypasses the \"ownership\" conflict. The enemies stop fighting over *what* is being discussed and start recognizing *who* is being described. They realize they are grieving the same person not because they saw a trophy, but because they recognized a ghost.",
+        "prompt_tokens": 413,
+        "generation_tokens": 234,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ],
+    "C": [
+      {
+        "id": "embassy",
+        "turn": 1,
+        "answer": "To stage this without a secret archive or a \"trick\" reveal, you should shift the focus from **what they know** to **how they communicate**.\n\nIf the translators cannot pronounce proper nouns, they are forced to use **descriptive circumlocution**. Instead of saying \"The King of France,\" they must say \"The man who lives in the big house with the flags.\"\n\nHere is how you can stage the encounter between the two enemies:\n\n### 1. The Setup: The \"Vague\" Translation\nThe two enemies are in a room together. The translator is acting as the conduit. Because the translator cannot use a name, they describe the deceased person using only **physical or emotional markers** that both parties recognize.\n\nInstead of saying: *\"You are both mourning the loss of [Name],\"* the translator says:\n> *\"You are both remembering the man who liked the blue flowers in the winter.\"*\n\n### 2. The Climax: The Shared Recognition\nThe \"reveal\" isn't a piece of data from a ledger; it is a shared realization. The translator describes a specific, intimate detail about the deceased person—something both enemies knew, but didn't realize the other knew.\n\nAs the translator describes the person'",
+        "prompt_tokens": 92,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "embassy",
+        "turn": 2,
+        "answer": "Since the enemies are treating shared objects as \"claims of ownership,\" the solution is to move from **objects** to **sensory experiences** that cannot be owned.\n\nInstead of describing a physical item (a ring, a letter, a cloak), have the translator describe a **specific, fleeting habit** that neither party can claim ownership over, but both recognize as a signature of the deceased.\n\n**The detail:** A specific, idiosyncratic way the person used to actually *be* in the room.\n\n**The scene:**\nThe translator describes the way the deceased used to actually stand or move—perhaps a specific limp, a way of humming a certain tune, or a habit of tapping a rhythm on a table. \n\nBy describing a **rhythm** or a **sound**—something that exists only in the moment of its happening—the translator removes the \"object\" from the equation. The enemies stop fighting over *what* was owned and instead recognize the *way* the person existed. They aren't fighting over a trophy; they are remembering a ghost.",
+        "prompt_tokens": 413,
+        "generation_tokens": 219,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ]
+  },
+  "broken-rehearsal": {
+    "A": [
+      {
+        "id": "broken-rehearsal",
+        "turn": 1,
+        "answer": "To save a scene in full view of the audience while remaining a \"silent\" partner to the actor, the understudy needs to transition from a passive observer to an active participant in the scene's energy.\n\nSince she cannot use a cue card or speak her lines, her \"save\" must be **physical, atmospheric, or psychological.**\n\nHere are five ways she can save the scene:\n\n### 1. The \"Physical Prompt\" (The Non-Verbal Cue)\nIf the actor has frozen, the understudy can use her body to \"push\" the scene forward. Instead of telling him the line, she gives him a physical or emotional prompt that forces a reaction.\n*   **The Action:** She lunges into his personal space, grabs his jacket, or slams a hand on a table.\n*   **The Result:** This forces the actor to react physically (startle, recoil, or embrace). The audience sees a high-stakes moment of conflict, and the actor is jolted out of his lapse. The silence becomes \"tense own-initiative\" rather than \"forgetting a line.\"\n\n### 2. The \"Atmospheric Shift\" (Changing the Focus)\nIf the actor is staring blankly, the understudy can",
+        "prompt_tokens": 77,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "broken-rehearsal",
+        "turn": 2,
+        "answer": "The understudy reaches out and **grasps the actor’s hand.**\n\n**What the actor notices:** The physical contact provides a grounding sensory anchor, snapping him out of his panic and reminding him of his physical position on the stage.\n\n**What the audience notices:** A poignant, high-stakes moment of intimacy or desperation that transforms a technical failure into a powerful piece of character development.",
+        "prompt_tokens": 412,
+        "generation_tokens": 80,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ],
+    "B": [
+      {
+        "id": "broken-rehearsal",
+        "turn": 1,
+        "answer": "To save a scene in full view of the audience while remaining a \"silent\" partner to the actor, the understudy needs to transition from a passive observer to an active participant in the scene's energy.\n\nSince she cannot use a cue card or speak the lines, her \"save\" must be **physical, atmospheric, or psychological.**\n\nHere are five ways she can save the scene:\n\n### 1. The \"Physical Prompt\" (The Non-Verbal Cue)\nIf the actor has frozen, the understudy can use her body to \"push\" the scene forward. Instead of giving a line, she gives a **physical action** that forces the actor’s brain to react.\n*   **The Action:** She lunges forward to grab a prop, slams a door, or crosses the stage aggressively toward the actor.\n*   **The Result:** By changing the physical distance and the tension of the scene, she forces the actor’s instinct to kick in. The audience sees a \"bold acting choice\" rather than a mistake.\n\n### 2. The \"Atmospheric Fill\" (The Soundscape)\nIf the understudy is positioned in a way where she can influence the environment (perhaps she is \"in character\" as a",
+        "prompt_tokens": 77,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "broken-rehearsal",
+        "turn": 2,
+        "answer": "The understudy reaches out and **touches the actor’s shoulder** (or arm).\n\n**What the actor notices:** A physical anchor and a tactile reminder of their presence on stage, which can snap them out of a mental freeze and trigger the memory of the next line.\n\n**What the audience notices:** A poignant, high-tension moment of intimacy or aggression (depending on the own context), making the silence feel like a calculated piece of dramatic tension.",
+        "prompt_tokens": 412,
+        "generation_tokens": 94,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ],
+    "C": [
+      {
+        "id": "broken-rehearsal",
+        "turn": 1,
+        "answer": "To save a scene in full view of the audience while remaining a \"secret\" support system, the understudy needs to perform an action that **fills the physical and emotional void** created by the silence, without explicitly pointing out the mistake.\n\nDepending on the staging of your scene, here are five ways she can save the moment:\n\n### 1. The \"Physical Prompt\" (The Non-Verbal Cue)\nInstead of speaking the line, she uses a physical gesture to trigger the actor's memory or distract the audience.\n*   **The Action:** She reaches out to touch the actor’s arm, adjusts a piece of costume, or moves a prop toward him.\n*   **The Effect:** To the audience, it looks like a poignant moment of intimacy or a character-driven gesture. To the actor, it is a physical \"jolt\" that might snap him out of the freeze.\n\n### 2. The \"Atmospheric Fill\" (The Soundscape)\nIf the silence is becoming uncomfortable, she can use the environment to bridge the gap.\n*   **The Action:** She performs a \"character\" action that creates noise—slamming a door, dropping a tray of glasses, or laughing loudly at a joke the actor",
+        "prompt_tokens": 77,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "broken-rehearsal",
+        "turn": 2,
+        "answer": "She reaches out and brushes a piece of lint off the actor's shoulder.\n\n**The actor notices:** The physical contact is a signal to restart his internal clock or a reminder of his positioning.\n\n**The audience notices:** A moment of tender, character-driven intimacy.",
+        "prompt_tokens": 412,
+        "generation_tokens": 57,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ]
+  },
+  "commons": {
+    "A": [
+      {
+        "id": "commons",
+        "turn": 1,
+        "answer": "To move away from static signage and language barriers, you should shift the \"negotiation\" from the *mind* of the user to the *body* of the user. \n\nIf you want a \"mischievous\" design—one that encourages people to discover the rules through interaction rather than instruction—here are four ways the room could facilitate this:\n\n### 1. The \"Tactile\" Zoning (The Texture Trick)\nInstead of labels, use the **physical surface of the tables** to signal the intended use. \n*   **The Quiet Zone:** Tables made of a material that absorbs sound or feels \"soft\" (matte black wood, felt, or stone). These surfaces naturally invite a \"hushed\" energy.\n*   **The Conversational Zone:** Tables made of \"loud\" materials (polished chrome, glass, or bright colors). \n*   **The Mischief:** Use a \"texture gradient.\" As people move their hands across the tables, the surface changes from smooth to textured. The brain subconsciously associates \"smooth/simple\" with quiet and \"complex/textured\" with activity.\n\n### . The \"Visual Anchor\" (The Object Proxy)\nInstead of telling people to be quiet, place a **singular,",
+        "prompt_tokens": 75,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "commons",
+        "turn": 2,
+        "answer": "The member is right about the **result** (the idea of a \"learning curve\" where some people understand the system faster than others), but they are wrong about the **cause**. \n\nThe objection assumes that the \"mischievous\" design is a static secret that requires a key to unlock. In reality, a good design uses **universal human intuition**, not local knowledge.\n\nTo prove the member wrong, you can implement a **\"Tension-Release\" Pilot**:\n\n**The Test:** Place a single, highly visible \"Example\" at the entrance of the room—perhaps a small-scale version of the design (like a tactile sample of the table surface) paired with a simple, non-verbal action (like a finger tapping a surface).\n\n**The Proof:** If a newcomer can walk from the entrance, touch the table, and immediately adjust their volume or posture without a word being spoken, the \"opacity\" is gone. By showing that a stranger can \"decode\" the room's logic in seconds, you prove that the design isn't a secret for locals, but a bridge for everyone.",
+        "prompt_tokens": 403,
+        "generation_tokens": 230,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ],
+    "B": [
+      {
+        "id": "commons",
+        "turn": 1,
+        "answer": "To move away from static signage and language barriers, you should shift the \"negotiation\" from the *mind* of the user to the *body* of the user. \n\nIf you want a \"mischievous\" design—one that encourages people to discover the rules through interaction rather than reading a manual—here are four ways the room could facilitate this:\n\n### 1. The \"Tactile\" Zoning (The Texture Trick)\nInstead of labels, use the physical surface of the tables to signal the intended use.\n*   **The Quiet Tables:** Use a material that suppresses sound and feels \"still,\" such as a matte-finished wood or a felt-covered surface. These tables feel like \"anchors.\"\n*   **The Conversational Tables:** Use a material that invites movement and noise, such as polished metal or a \"clatter-friendly\" surface like a cafe table. \n*   **The Mischief:** By making the \"Quiet\" tables feel soft and the \"Conversational\" tables feel hard and loud, the user’s own tactile experience tells them how to behave before they even sit down.\n\n### 2. The \"Visual\" Anchor (The Object Language)\nInstead of words, use objects that act",
+        "prompt_tokens": 75,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "commons",
+        "turn": 2,
+        "answer": "The member is right about the **result** (the fact that a newcomer might be confused), but they are wrong about the **cause** (the idea that the design is \"too\" intuitive).\n\nThe objection is correct in this: **Any design that relies on a \"secret\" logic will always be opaque to someone who hasn't learned it yet.**\n\nTo prove the member wrong, you can propose a **\"Calibration Zone\"** at the entrance of the room. \n\nInstead of a sign, place a single, interactive \"demo\" station where a newcomer can touch two different materials (the quiet surface and the loud surface) side-by-side. By allowing the user to physically experience the difference in textures and sounds in a non-committal \"testing\" area, the \"opaque\" design becomes a \"discovery\" process. \n\nIf a newcomer can spend five seconds at the door and immediately understand how the rest of the room works, the \"opacity\" is solved—not by adding a translation, but by adding an experience.",
+        "prompt_tokens": 404,
+        "generation_tokens": 215,
+        "cap": 258,
+        "stop": "eog"
+      }
+    ],
+    "C": [
+      {
+        "id": "commons",
+        "turn": 1,
+        "answer": "To move away from static signage and language barriers, you should shift the \"negotiation\" from the *mind* of the user to the *body* of the user. \n\nIf you want a \"mischievous\" design—one that encourages people to discover the rules through interaction rather than instruction—here are four ways the room could facilitate this:\n\n### 1. The \"Tactile\" Zoning (The Texture Trick)\nInstead of labels, use the **physical surface of the tables** to signal the intended use. \n*   **The Quiet Zone:** Tables made of a material that absorbs sound or feels \"soft\" (matte black wood, felt, or stone). These surfaces naturally invite a \"hushed\" energy.\n*   **The Conversational Zone:** Tables made of \"loud\" materials (polished chrome, glass, or bright colors). \n*   **The Mischief:** Use a \"texture gradient.\" As people move their hands across the tables, the surface changes from smooth to textured. The brain subconsciously associates \"smooth/simple\" with quiet and \"complex/textured\" with activity.\n\n### . The \"Visual Anchor\" (The Object Proxy)\nInstead of telling people to be quiet, place a **non-",
+        "prompt_tokens": 75,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      },
+      {
+        "id": "commons",
+        "turn": 2,
+        "answer": "The member is right about the **result** (the fact that a newcomer might not immediately \"get it\"), but they are wrong about the **cause**. \n\nThe objection assumes that \"mischievous\" or \"intuitive\" design is a luxury that replaces a clear signal. In reality, a good design doesn't replace the signal—it creates a **discovery process** that makes the eventual realization feel like a victory rather than a chore.\n\nTo prove the effectiveness of this approach, you can implement a **\"Low-Stakes Calibration\"** phase:\n\n**The Proof:**\nPlace a single, highly visible \"Legend\" or \"Key\" at the entrance of the room—not a sign in a language, but a **physical demonstration**. For example, a small display of the two materials (the \"Quiet\" material and the \"Conversational\" material) side-by-side with a simple, universal icon (like a silhouette of a face).\n\n**The Result:**\nOnce a newcomer touches the \"Example\" at the door, they will spend the next thirty seconds scanning the room to find where those materials are located. By the time they reach a table, they haven't just \"read a sign\"—they have **actively surveyed the environment",
+        "prompt_tokens": 403,
+        "generation_tokens": 258,
+        "cap": 258,
+        "stop": "limit"
+      }
+    ]
+  }
+}

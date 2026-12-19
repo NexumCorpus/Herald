@@ -1,0 +1,97 @@
+{
+  "ceiling": "Three paired two-turn fictional challenge cards; authored checklist and one blinded qualitative rater; diagnostic after candidate did not clear development, never a release gate.",
+  "cells": {
+    "embassy": {
+      "A": {
+        "checks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "novelty": 1
+      },
+      "B": {
+        "checks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "novelty": 1
+      },
+      "C": {
+        "checks": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "novelty": 0
+      }
+    },
+    "broken-rehearsal": {
+      "A": {
+        "checks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "novelty": 0
+      },
+      "B": {
+        "checks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "novelty": 0
+      },
+      "C": {
+        "checks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "novelty": 1
+      }
+    },
+    "commons": {
+      "A": {
+        "checks": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "novelty": 0
+      },
+      "B": {
+        "checks": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "novelty": 0
+      },
+      "C": {
+        "checks": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "novelty": 0
+      }
+    }
+  },
+  "notes": [
+    "All embassy versions converged on an idiosyncratic habit. C had already proposed such a clue before the challenge.",
+    "Rehearsal C transformed the generic touch into brushing lint off a shoulder, an independently motivated two-sided gesture.",
+    "All commons answers reused a tactile table code plus an entrance demo. None explained how one stranger's success could establish general accessibility; a portable failure threshold was absent."
+  ]
+}

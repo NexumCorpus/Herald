@@ -212,3 +212,35 @@ local weight edit separates speaker changes from paraphrases and transfers to
 multi-turn conversation. All 36 short decisions were tied. The shuffled control
 outperformed the fitted edit on the small dialogue pilot. Fixtures, native
 choice logits, and a metric verifier are included. No weights ship with Herald.
+
+## Check the destination when a quote is released
+
+[recall-handoff.mjs](recall-handoff.mjs) wraps the existing lineage matcher
+with a one-conversation, in-memory gate. Preparing a recall returns an opaque
+ticket, not a quote. The final synchronous consumer rechecks the exact question
+and source scope. If a complete snapshot arrived while drafting, it resolves
+the question again and requires the same exact intent and source records.
+The old quote can remain byte-for-byte intact and still be withheld: a second
+matching topic can have appeared. A new turn, including a creative pivot or
+identical repeated question, retires the previous ticket. After a source gap,
+the caller must supply an independently verified complete reset; prior tickets
+cannot revive.
+
+Leviathan exercised 192 synthetic transitions across 24 lexical families:
+96 released the expected record and 96 withheld it. Related corrections,
+same-word competing lineages, role changes, and unrelated edits are distinct.
+This is a guard for the declared matcher over caller-supplied snapshots, not
+open-world completeness, identity verification, network-send atomicity,
+or a deployment. Use one instance per authorized conversation, call
+`prepare` on every turn, and use `commit` immediately at the no-await rendering
+boundary. The caller must detect actual source gaps and never pass partial
+histories as complete. Unrelated creative text remains outside the recall
+ticket and can continue normally.
+
+Run `node --test recall-handoff.test.mjs`. For model experiments,
+[shared history examples](experiments/conversational-acuity/shared-history-cases.mjs)
+now define the fixed-history arm separately from autonomous conversation.
+Score the same externally supplied history across base/edit/sham before
+attributing an effect to weights. Then test each model’s own rolling history
+as a separate end-to-end measure. The public 24-family examples demonstrate
+the design and are not a sealed test set or native result.
