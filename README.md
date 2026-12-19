@@ -158,3 +158,48 @@ authorized owner. It is not a natural-language router, a change-stream
 reader, or a stand-in for source authorization. Invalidate on a source gap
 before serving recall. Counts are not wall-clock timings. Run the memory
 stress test with node scoped-recall-bench.mjs. Both paths are opt-in.
+
+
+## A proof with a known boundary
+
+[relation-proof.mjs](relation-proof.mjs) is a standalone deterministic engine
+for explicitly delimited directed facts. It is not a natural-language router.
+It uses a finite exact hop count, typed direction, and unique next edges.
+Unsupported clauses, conflicting destinations on the requested path, and
+missing edges withhold the current answer.
+
+A saved certificate includes both positive and negative dependencies:
+**this edge exists, and this source has no competing successor in the
+queried direction**. After an edit, the engine reparses the whole current
+snapshot. It rebinds each usable leaf to the current source span, then
+reuses a compound path segment only when both of its constituent proofs
+remain valid. When the query changes it computes a new certificate. An
+independent verifier checks the final proof against the current snapshot.
+The caller cannot supply a previously trusted proof by writing JSON.
+
+This is a deliberately narrow result, not a general rule for shortest paths,
+unique paths in arbitrary graphs, open-ended reachability, chat-memory
+freshness, actor provenance, or authorization. It must not be applied outside
+the stated finite functional-walk contract.
+
+On 128 synthetic trillion-hop-scale graph families and 1,024 snapshot edits:
+
+- 384 preserved the answer with all needed old proof nodes reusable.
+- 128 changed the answer and reused only eligible segments.
+- 128 changed the query and required a fresh proof.
+- 384 produced no warranted current answer.
+- No discrepancy against cold recomputation or the independently implemented
+  cycle-skipping oracle, and no stale source spans passed verification.
+
+On the 640 resolved edits, there were 117,847 new proof nodes built with a
+prevalidated starting checkpoint versus 441,275 built cold. These counts
+exclude parsing, witness validation, scanning and copying reused nodes;
+they are not a wall-clock speedup or an AI benchmark. This is a pure
+developer API; the example creates no background process.
+
+    node --test
+    node relation-boundary-bench.mjs
+
+In an already enabled local Ava relation session, !relation-diff takes two
+complete !relation commands separated by a line containing only --- after ---.
+Ordinary chat and Discord are not routed through that optional command.

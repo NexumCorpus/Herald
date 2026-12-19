@@ -1,0 +1,119 @@
+{
+  "metrics": {
+    "families": 128,
+    "mutations": 1024,
+    "comparedProofs": 640,
+    "withheld": 384,
+    "unchanged": 384,
+    "changed": 128,
+    "fresh": 128,
+    "oracleDisagreements": 0,
+    "coldDisagreements": 0,
+    "expiredWitnesses": 0,
+    "fullyReused": 384,
+    "partiallyReused": 128,
+    "coldProofNodes": 441275,
+    "warmProofNodesBuilt": 117847
+  },
+  "firstFamily": {
+    "reordered": {
+      "status": "unchanged",
+      "prior": "N12",
+      "current": "N12",
+      "coldProofNodes": 154,
+      "work": {
+        "guardsChecked": 26,
+        "changedGuards": 0,
+        "reusableNodes": 154,
+        "reusedNodes": 154,
+        "builtNodes": 0
+      }
+    },
+    "irrelevant": {
+      "status": "unchanged",
+      "prior": "N12",
+      "current": "N12",
+      "coldProofNodes": 154,
+      "work": {
+        "guardsChecked": 26,
+        "changedGuards": 0,
+        "reusableNodes": 154,
+        "reusedNodes": 154,
+        "builtNodes": 0
+      }
+    },
+    "duplication": {
+      "status": "unchanged",
+      "prior": "N12",
+      "current": "N12",
+      "coldProofNodes": 154,
+      "work": {
+        "guardsChecked": 26,
+        "changedGuards": 0,
+        "reusableNodes": 154,
+        "reusedNodes": 154,
+        "builtNodes": 0
+      }
+    },
+    "detour": {
+      "status": "changed",
+      "prior": "N12",
+      "current": "N11",
+      "coldProofNodes": 157,
+      "work": {
+        "guardsChecked": 26,
+        "changedGuards": 1,
+        "reusableNodes": 152,
+        "reusedNodes": 24,
+        "builtNodes": 133
+      }
+    },
+    "competing": {
+      "status": "withheld",
+      "prior": "N12",
+      "current": null,
+      "coldProofNodes": 0,
+      "work": {
+        "guardsChecked": 26,
+        "changedGuards": 1,
+        "reusableNodes": 152,
+        "reusedNodes": 0,
+        "builtNodes": 0
+      }
+    },
+    "removed": {
+      "status": "withheld",
+      "prior": "N12",
+      "current": null,
+      "coldProofNodes": 0,
+      "work": {
+        "guardsChecked": 26,
+        "changedGuards": 1,
+        "reusableNodes": 152,
+        "reusedNodes": 1,
+        "builtNodes": 0
+      }
+    },
+    "changedQuery": {
+      "status": "fresh",
+      "prior": "N12",
+      "current": "N11",
+      "coldProofNodes": 155,
+      "work": {
+        "guardsChecked": 0,
+        "changedGuards": 0,
+        "reusableNodes": 0,
+        "reusedNodes": 0,
+        "builtNodes": 155
+      }
+    },
+    "quotation": {
+      "status": "withheld",
+      "prior": "N12",
+      "current": null,
+      "coldProofNodes": 0,
+      "work": null
+    }
+  },
+  "note": "Every baseline proof was made once per family. Node counts exclude parsing, validation, and copying; no latency claim. Mutation families are synthetic positive literal graphs."
+}

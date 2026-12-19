@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareRelationSnapshots,createRelationCheckpoint,verifyRelation,solveRelation,writeRelationTurn} from './relation-proof.mjs';
+const pack=(cmd,facts)=>'!relation '+cmd+'\n'+facts.join('\n');
+const before=pack('points out A 3',['A points to B.','B points to C.','C points to D.','X points to Y.']);
+const shift=pack('points out A 3',['Q points to R.','D is pointed to by C.','Y is pointed to by X.','B is pointed to by A.','B points to C.']);
+test('unchanged facts as moved/rephrased text get current spans, not stale offsets',()=>{
+ const old=solveRelation(before);
+ assert(!verifyRelation(shift,old));
+ const x=createRelationCheckpoint(before).check(shift);
+ assert.equal(x.status,'unchanged');
+ assert.equal(x.current.answer,'D');
+ assert.equal(x.work.builtNodes,0);
+ assert.equal(x.work.guardsChecked,3);
+ assert(verifyRelation(shift,x.current));
+ assert(x.current.proof.nodes.filter(p=>p.power===0).every(p=>shift.slice(p.source.start,p.source.end).match(/points to|pointed to/)));
+});
+test('an intact route cannot paper over a new competing edge',()=>{
+ const x=compareRelationSnapshots(before,before+'\nB points to Z.');
+ assert.equal(x.status,'withheld');
+ assert.equal(x.current.reason,'ambiguous-edge');
+ assert.equal(x.priorAnswer,'D');
+ assert.equal(x.current.answer,undefined);
+ const y=compareRelationSnapshots(before,before+'\nA may point to B.');
+ assert.equal(y.current.reason,'unsupported-fact');
+});
+test('new question gets cold proof; unchanged precise question can partially repair',()=>{
+ const x=compareRelationSnapshots(before,before.replace('out A 3','out A 2'));
+ assert.equal(x.status,'fresh');
+ assert.equal(x.work.reusedNodes,0);
+ assert.equal(x.current.answer,'C');
+ const y=compareRelationSnapshots(before,before.replace('C points to D.','C points to E.'));
+ assert.equal(y.status,'changed');
+ assert.equal(y.current.answer,'E');
+ assert(y.work.reusedNodes>0&&y.work.builtNodes>0);
+});
+test('recipient cannot poison reusable proofs, and command is disabled for messages from elsewhere',()=>{
+ const cp=createRelationCheckpoint(before);
+ const r=cp.check(shift);r.current.proof.nodes[0].to='fake';r.current.proof.nodes[0].source.line=999;
+ const x=cp.check(shift);
+ assert.equal(x.current.answer,'D');
+ assert(verifyRelation(shift,x.current));
+ const text='!relation-diff\n'+before+'\n--- after ---\n'+shift;
+ let response;
+ const stub={writeHead(){},end(s){response=JSON.parse(s);}};
+ assert.equal(writeRelationTurn({content:text,enabled:true,discordDelivery:true},stub),false);
+ assert.equal(writeRelationTurn({content:text,enabled:false},stub),false);
+ assert(writeRelationTurn({content:text,enabled:true,requestId:'test'},stub));
+ assert.equal(response.relationDiff.status,'unchanged');
+ assert(verifyRelation(shift,response.relationDiff.current));
+});
