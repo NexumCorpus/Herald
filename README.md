@@ -269,3 +269,47 @@ five initially wrong drafts; an ordinary retry repaired none. Redundant
 independent proposals can still be useful, so the optional repair controller
 never commits an unverified result. Ava’s weights and live deployment are
 unchanged.
+
+## Room evidence: keeping the turn that settles the question
+
+A rolling transcript can drop a decisive old turn while keeping newer chatter
+about it. [Room evidence](./room-evidence.mjs) keeps same-room message IDs
+pinned by the application and fills the remaining budget from the recent tail.
+It returns the originals in chronological order, with speaker metadata
+separate from literal text. Missing IDs are reported, not guessed; another
+room cannot satisfy a pin. The application must supply trusted room and
+message identities. The selector does not decide whether a speaker is right,
+discover reply anchors from prose, grant permissions, or send messages.
+
+```sh
+node --test room-evidence.test.mjs
+node room-evidence-bench.mjs
+```
+
+In six constructed cases where the decisive turn is outside the six-record
+tail, the tail retains it in 0/6 cases and the pinned version in 6/6, with
+no cross-room canary returned. This is a deterministic evidence-availability
+test, not a claim about model accuracy.
+
+A separate offline replay used the same local Gemma 31B build, prompt
+wrapper, and 115-token generation cap for both sides. Each of six pairs used
+the same synthetic room transcript and question; one side kept only the six
+latest records, the other retained the explicitly identified old record and
+five recent ones. We alternated order across cases. Scoring required the
+requested value to appear accurately in the answer.
+
+| Requested old detail | Tail only | Explicit anchor |
+| --- | --- | --- |
+| Microscope tray | Miss | Cobalt tray |
+| Spool label | Miss | Wren |
+| Photograph destination | Miss | Packet seven |
+| Archive access | Miss | Zola, Tuesday after noon |
+| Spare gauge location | Miss | Beneath the green mat |
+| Emergency exit | Miss | East stair |
+
+This was 0/6 versus 6/6 on six deliberately cut-off references with
+caller-supplied IDs. It does not measure anchor discovery, live relay
+behavior, broad accuracy, or conversational quality. Separate multiplayer
+replays still exposed mistakes even when the evidence was present: the
+model sometimes treated a confident agent claim as confirmation or
+attributed one speaker's suggestion to another. No weight changes.
