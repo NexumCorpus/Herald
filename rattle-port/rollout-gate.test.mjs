@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {nextRolloutStep as gate} from './rollout-gate.mjs';
 const artifact='1'.repeat(40);
 const batch=(...checks)=>checks.map(check=>({check,artifact,result:'pass'}));
-const qual=batch('compiler-verified','compiled-parity','acuity-offline','migration-copy','rollback-rehearsed');
+const qual=batch('compiler-verified','compiled-parity','acuity-offline','turn-taking-qualified','migration-copy','rollback-rehearsed');
 const canary=batch('main-matches','identity-preserved','private-dm','private-restart','scope-and-stop');
 const paused=batch('canary-reviewed','guild-identity','one-channel','starts-paused','operator-stop');
 test('a compiler pass alone keeps main and service off the new artifact',()=>{

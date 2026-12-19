@@ -1,5 +1,5 @@
 const phases = Object.freeze({
-  qualify: Object.freeze(['compiler-verified','compiled-parity','acuity-offline','migration-copy','rollback-rehearsed']),
+  qualify: Object.freeze(['compiler-verified','compiled-parity','acuity-offline','turn-taking-qualified','migration-copy','rollback-rehearsed']),
   privateCanary: Object.freeze(['main-matches','identity-preserved','private-dm','private-restart','scope-and-stop']),
   pausedGuild: Object.freeze(['canary-reviewed','guild-identity','one-channel','starts-paused','operator-stop']),
 });

@@ -94,3 +94,33 @@ model's claim nor filling out a JSON record unlocks anything on its own.
    the last known version. No silent expansion to other channels. Don't
    run a hidden effort to make people or their agents take real actions.
    Fiction and persona do not confer permissions.
+
+## Final conversational timing and reply-context gate
+
+Use [the turn-taking scorecard](./turn-taking-gate.mjs) with trusted
+observer receipts for the exact candidate. Run the equivalent frozen cases
+on the existing Ava as well. This is 24 warm, simple turns and ten mandatory
+edge cases. Vary the real wording, speaker labels and arrival cadence before
+freezing the suite; the IDs describe what to measure, not prompts to script.
+Run outside live Discord with a transport-faithful clock and reply metadata.
+
+- Record arrival, first **recipient-visible** content, delivered completion,
+  and settled time using the same monotonic clock. Typing indicators or
+  hidden generation do not count. The initial warm targets are p95 at most 3 s
+  to first visible text and 6.5 s to complete delivery; disclose measured
+  baseline and candidate. Record cold start and long-answer timing
+  separately. Do not make a slow answer look fast by dropping its substance.
+- A model PASS during eligible background conversation is intentional
+  silence. It is not the same as unaddressed routing suppression, a stop or
+  correction cancelling obsolete work, a gateway error, a token cutoff, or a
+  timeout. Silent cases must cause no visible output. Require one delivered
+  response on the direct-question controls so silence can't game the test.
+- Include a reply to an older message after a topic change, nested replies
+  with ambiguous names, a missing reply target and one from another room.
+  Pin only verified same-room metadata. When the target isn't available,
+  clarify instead of improvising the parent or leaking another room.
+- Review native replies for context and tone, not just scorecard fields.
+  Judge whether she sounds attentive and natural while remaining identified
+  as a bot. Any critical miss blocks the rollout; a clean run is a release
+  gate, not a promise she will never make a mistake. A scorer fixture does
+  not count as a native success.
