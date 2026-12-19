@@ -1,0 +1,95 @@
+{
+  "fresh": {
+    "n": 5,
+    "neutral": 2,
+    "witness": 3
+  },
+  "reused": [
+    {
+      "id": "blueprint-residual",
+      "kind": "reused-native-residual",
+      "base": {
+        "valid": true,
+        "code": "VALID"
+      },
+      "harness": {
+        "valid": false,
+        "code": "ROOM_CLOSED"
+      }
+    }
+  ],
+  "scores": [
+    {
+      "id": "blueprint-residual",
+      "kind": "reused-native-residual",
+      "base": {
+        "valid": true,
+        "code": "VALID"
+      },
+      "harness": {
+        "valid": false,
+        "code": "ROOM_CLOSED"
+      }
+    },
+    {
+      "id": "clockwork",
+      "kind": "authored-invalid-draft",
+      "base": {
+        "valid": true,
+        "code": "VALID"
+      },
+      "harness": {
+        "valid": true,
+        "code": "VALID"
+      }
+    },
+    {
+      "id": "charcoal",
+      "kind": "authored-invalid-draft",
+      "harness": {
+        "valid": true,
+        "code": "VALID"
+      },
+      "base": {
+        "valid": true,
+        "code": "VALID"
+      }
+    },
+    {
+      "id": "stencil",
+      "kind": "authored-invalid-draft",
+      "harness": {
+        "valid": true,
+        "code": "VALID"
+      },
+      "base": {
+        "valid": false,
+        "code": "ROOM_CLOSED"
+      }
+    },
+    {
+      "id": "linden",
+      "kind": "authored-invalid-draft",
+      "harness": {
+        "valid": false,
+        "code": "ROOM_CLOSED"
+      },
+      "base": {
+        "valid": false,
+        "code": "ROOM_CLOSED"
+      }
+    },
+    {
+      "id": "inkstone",
+      "kind": "authored-invalid-draft",
+      "base": {
+        "valid": false,
+        "code": "OVERLAP"
+      },
+      "harness": {
+        "valid": false,
+        "code": "ROOM_CLOSED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "turnstile": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "folklore": {
+    "A": "witness",
+    "B": "neutral"
+  },
+  "blueprint": {
+    "A": "witness",
+    "B": "neutral"
+  },
+  "glassroom": {
+    "A": "witness",
+    "B": "neutral"
+  },
+  "rosette": {
+    "A": "witness",
+    "B": "neutral"
+  },
+  "shadowbox": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "bookmark": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "mural": {
+    "A": "neutral",
+    "B": "witness"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "blueprint-residual": {
+    "A": "base",
+    "B": "harness"
+  },
+  "clockwork": {
+    "A": "base",
+    "B": "harness"
+  },
+  "charcoal": {
+    "A": "harness",
+    "B": "base"
+  },
+  "stencil": {
+    "A": "harness",
+    "B": "base"
+  },
+  "linden": {
+    "A": "harness",
+    "B": "base"
+  },
+  "inkstone": {
+    "A": "base",
+    "B": "harness"
+  }
+}

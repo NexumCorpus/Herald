@@ -1,0 +1,50 @@
+{
+  "folio": {
+    "A": "witness",
+    "B": "neutral"
+  },
+  "lantern": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "choir": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "glass": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "index": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "matinee": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "saffron": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "silence": {
+    "A": "witness",
+    "B": "neutral"
+  },
+  "notches": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "inner-turn": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "two-taps": {
+    "A": "neutral",
+    "B": "witness"
+  },
+  "wash": {
+    "A": "neutral",
+    "B": "witness"
+  }
+}

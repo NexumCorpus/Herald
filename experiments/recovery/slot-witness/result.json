@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "neutral": {
+      "n": 8,
+      "before": 3,
+      "after": 3,
+      "wrongToRight": 0,
+      "rightToWrong": 0,
+      "constructiveRepairs": 0,
+      "validDeadEndRepairs": 0,
+      "truncated": 0,
+      "maxInput": 293
+    },
+    "witness": {
+      "n": 8,
+      "before": 3,
+      "after": 7,
+      "wrongToRight": 4,
+      "rightToWrong": 0,
+      "constructiveRepairs": 4,
+      "validDeadEndRepairs": 0,
+      "truncated": 0,
+      "maxInput": 292
+    }
+  },
+  "pairOutcomes": [
+    {
+      "id": "turnstile",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "neutral": false,
+      "witness": true
+    },
+    {
+      "id": "folklore",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "witness": true,
+      "neutral": false
+    },
+    {
+      "id": "blueprint",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "witness": false,
+      "neutral": false
+    },
+    {
+      "id": "glassroom",
+      "kind": "room",
+      "possible": true,
+      "initial": true,
+      "witness": true,
+      "neutral": true
+    },
+    {
+      "id": "rosette",
+      "kind": "room",
+      "possible": true,
+      "initial": true,
+      "witness": true,
+      "neutral": true
+    },
+    {
+      "id": "shadowbox",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "neutral": false,
+      "witness": true
+    },
+    {
+      "id": "bookmark",
+      "kind": "room",
+      "possible": true,
+      "initial": true,
+      "neutral": true,
+      "witness": true
+    },
+    {
+      "id": "mural",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "neutral": false,
+      "witness": true
+    }
+  ]
+}

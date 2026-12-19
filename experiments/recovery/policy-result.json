@@ -1,0 +1,29 @@
+{
+  "first-draft": {
+    "n": 12,
+    "firstPass": 6,
+    "verifiedModelRepair": 4,
+    "unresolved": 2,
+    "proposalsUsed": 8,
+    "alternativeUsed": 2,
+    "checkedDomain": "typed-plan-only"
+  },
+  "slot-witness": {
+    "n": 8,
+    "firstPass": 3,
+    "verifiedModelRepair": 4,
+    "unresolved": 1,
+    "proposalsUsed": 6,
+    "alternativeUsed": 1,
+    "checkedDomain": "typed-plan-only"
+  },
+  "cascade": {
+    "n": 6,
+    "firstPass": 0,
+    "verifiedModelRepair": 4,
+    "unresolved": 2,
+    "proposalsUsed": 9,
+    "alternativeUsed": 3,
+    "checkedDomain": "typed-plan-only"
+  }
+}

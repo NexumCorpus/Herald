@@ -259,3 +259,13 @@ weight edit; no weights are changed by the protocol.
 [The Wayfinder experiments](experiments/wayfinder/) compare evidence cards
 under native Gemma and demonstrate a deterministic output handoff for a
 declared wheel model. No changes to Ava’s weights or deployment are implied.
+
+## Can Ava recover instead of having the tool answer for her?
+
+[Recovery](experiments/recovery/) tests model-written revisions under equal
+retry budgets. Typed validators report a violation without supplying a new
+move. In the constructive room pilot, exact feedback repaired four of
+five initially wrong drafts; an ordinary retry repaired none. Redundant
+independent proposals can still be useful, so the optional repair controller
+never commits an unverified result. Ava’s weights and live deployment are
+unchanged.

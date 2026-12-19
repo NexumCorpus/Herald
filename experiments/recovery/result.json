@@ -1,0 +1,124 @@
+{
+  "counts": {
+    "witness": {
+      "n": 12,
+      "before": 6,
+      "after": 10,
+      "wrongToRight": 4,
+      "rightToWrong": 0,
+      "constructiveRepairs": 1,
+      "validDeadEndRepairs": 3,
+      "truncated": 0,
+      "maxInput": 284
+    },
+    "neutral": {
+      "n": 12,
+      "before": 6,
+      "after": 6,
+      "wrongToRight": 0,
+      "rightToWrong": 0,
+      "constructiveRepairs": 0,
+      "validDeadEndRepairs": 0,
+      "truncated": 0,
+      "maxInput": 286
+    }
+  },
+  "pairOutcomes": [
+    {
+      "id": "folio",
+      "kind": "route",
+      "possible": true,
+      "initial": true,
+      "witness": true,
+      "neutral": true
+    },
+    {
+      "id": "lantern",
+      "kind": "route",
+      "possible": true,
+      "initial": true,
+      "neutral": true,
+      "witness": true
+    },
+    {
+      "id": "choir",
+      "kind": "route",
+      "possible": true,
+      "initial": true,
+      "neutral": true,
+      "witness": true
+    },
+    {
+      "id": "glass",
+      "kind": "route",
+      "possible": false,
+      "initial": false,
+      "neutral": false,
+      "witness": true
+    },
+    {
+      "id": "index",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "neutral": false,
+      "witness": false
+    },
+    {
+      "id": "matinee",
+      "kind": "room",
+      "possible": true,
+      "initial": false,
+      "neutral": false,
+      "witness": false
+    },
+    {
+      "id": "saffron",
+      "kind": "room",
+      "possible": true,
+      "initial": true,
+      "neutral": true,
+      "witness": true
+    },
+    {
+      "id": "silence",
+      "kind": "room",
+      "possible": false,
+      "initial": false,
+      "witness": true,
+      "neutral": false
+    },
+    {
+      "id": "notches",
+      "kind": "pair",
+      "possible": true,
+      "initial": true,
+      "neutral": true,
+      "witness": true
+    },
+    {
+      "id": "inner-turn",
+      "kind": "pair",
+      "possible": true,
+      "initial": false,
+      "neutral": false,
+      "witness": true
+    },
+    {
+      "id": "two-taps",
+      "kind": "pair",
+      "possible": true,
+      "initial": true,
+      "neutral": true,
+      "witness": true
+    },
+    {
+      "id": "wash",
+      "kind": "pair",
+      "possible": false,
+      "initial": false,
+      "neutral": false,
+      "witness": true
+    }
+  ]
+}
