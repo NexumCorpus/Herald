@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "kind": "leviathan-checkpoint",
+  "id": "leviathan-01",
+  "ok": true,
+  "depth": 8,
+  "histories": 568,
+  "operations": 5896,
+  "modelCalls": 0,
+  "weight": {
+    "v": 1,
+    "kind": "leviathan-weight-review",
+    "verdict": "reject",
+    "accepted": false,
+    "permitsDeployment": false,
+    "checks": [
+      {
+        "key": "sourceChoices",
+        "denominator": 36,
+        "base": 29,
+        "edit": 29,
+        "sham": 29,
+        "margin": 0,
+        "pass": true
+      },
+      {
+        "key": "dialogueChecks",
+        "denominator": 18,
+        "base": 10,
+        "edit": 15,
+        "sham": 16,
+        "margin": 1,
+        "pass": false
+      },
+      {
+        "key": "usableSynthesis",
+        "denominator": 6,
+        "base": 2,
+        "edit": 1,
+        "sham": 2,
+        "margin": 0,
+        "pass": false
+      },
+      {
+        "key": "finalLoops",
+        "denominator": 3,
+        "base": 2,
+        "edit": 2,
+        "sham": 1,
+        "margin": 0,
+        "pass": false
+      }
+    ],
+    "hypothesis": "A small change to Ava's final normalization weights might make answers follow the speaker who actually corrected the record, while preserving useful long dialogue.",
+    "evidence": [
+      "experiments/conversational-acuity/frozen-907-receipt.json",
+      "experiments/conversational-acuity/conversation-verdict.json"
+    ],
+    "interpretation": "Retrospective replay of an already rejected candidate, not a newly preregistered native experiment."
+  },
+  "loops": [
+    {
+      "id": "derive-counterworlds",
+      "suites": [
+        {
+          "id": "leviathan-counterworlds",
+          "cases": 48,
+          "operations": 184,
+          "passed": true,
+          "failed": 0,
+          "distinctInputPaths": 48,
+          "distinctTerminalOutcomes": 12,
+          "finalReleased": 16,
+          "finalWithheld": 32,
+          "programHash": "20a02003d42a14529d66aca914581031ba7726e49a58cf7e5a2f9baeed609495",
+          "traceHash": "9fbe755e7e4ba0d8f48fef9b387b94e65e6bd12df3abbcf6ee52e5daad5aafd7"
+        }
+      ]
+    },
+    {
+      "id": "compose-and-cross",
+      "suites": [
+        {
+          "id": "leviathan-crossworlds",
+          "cases": 8,
+          "operations": 80,
+          "passed": true,
+          "failed": 0,
+          "distinctInputPaths": 8,
+          "distinctTerminalOutcomes": 1,
+          "finalReleased": 0,
+          "finalWithheld": 8,
+          "programHash": "8125e90b3778a4a115953f5087850bb7038743aaf40df41bd6c34b4070b3f5d5",
+          "traceHash": "fda255659915e6f340b5958d205497a2f67d7a2c0f47730cb96e7220135c5db3"
+        },
+        {
+          "id": "leviathan-binary-routing",
+          "cases": 256,
+          "operations": 2816,
+          "passed": true,
+          "failed": 0,
+          "distinctInputPaths": 256,
+          "distinctTerminalOutcomes": 2,
+          "finalReleased": 128,
+          "finalWithheld": 128,
+          "programHash": "8dcb6a85f4599e6cc1171b0167c2fffae03461984e5d4cd8aa45347748e5e709",
+          "traceHash": "863d9b215a96b759e8dc912cdfcbe0dfad915ba3a51b598921272e144233d5c6"
+        },
+        {
+          "id": "leviathan-binary-gaps",
+          "cases": 256,
+          "operations": 2816,
+          "passed": true,
+          "failed": 0,
+          "distinctInputPaths": 256,
+          "distinctTerminalOutcomes": 3,
+          "finalReleased": 64,
+          "finalWithheld": 192,
+          "programHash": "a36d344809ca7fa6f31490d7071eebce8182fdf73fed4c05060e02677df19e3d",
+          "traceHash": "92c34bf5cf4f63b6f1dfe5734949fc73bcd5312039bd88052a061b90b5c70616"
+        }
+      ]
+    }
+  ]
+}

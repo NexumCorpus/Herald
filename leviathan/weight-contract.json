@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kind": "leviathan-weight-contract",
+  "hypothesis": "A small change to Ava's final normalization weights might make answers follow the speaker who actually corrected the record, while preserving useful long dialogue.",
+  "obligations": [
+    "Preserve source choices against base and sham.",
+    "Improve dialogue checks over base and sham by 1.",
+    "Preserve usable synthesis against base and sham.",
+    "Preserve final loops against base and sham."
+  ],
+  "evidence": [
+    "experiments/conversational-acuity/frozen-907-receipt.json",
+    "experiments/conversational-acuity/conversation-verdict.json"
+  ],
+  "scope": "Archived offline native trial; no training or deployment side effects."
+}

@@ -1,0 +1,110 @@
+{
+  "v": 1,
+  "kind": "agent-entrypoint",
+  "id": "leviathan",
+  "project": "Herald",
+  "reads": [
+    "authorized synthetic or caller-scoped complete snapshots and ordered replay operations"
+  ],
+  "does_not": [
+    "run a model",
+    "invoke external services",
+    "issue permissions",
+    "restore proof authority from receipt"
+  ],
+  "operations": [
+    "reset",
+    "snapshot",
+    "gap",
+    "prepare",
+    "commit"
+  ],
+  "invocations": {
+    "discover": [
+      "node",
+      "leviathan/cli.mjs",
+      "manifest"
+    ],
+    "verify": [
+      "node",
+      "leviathan/cli.mjs",
+      "verify"
+    ],
+    "fixture": [
+      "node",
+      "leviathan/cli.mjs",
+      "fixture",
+      "seed"
+    ],
+    "replay": [
+      "node",
+      "leviathan/cli.mjs",
+      "replay",
+      "program.json"
+    ],
+    "weightReview": [
+      "node",
+      "leviathan/cli.mjs",
+      "weights"
+    ]
+  },
+  "protocol": {
+    "program": "leviathan-program/1",
+    "receipt": "leviathan-receipt/1",
+    "checkpoint": "leviathan-checkpoint/1",
+    "maxSteps": 8192,
+    "maxCases": 256,
+    "maxFixtureBytes": 4194304
+  },
+  "evidence": [
+    {
+      "id": "lineage",
+      "path": "lineage.mjs",
+      "status": "implemented",
+      "next": "verify exact owner correction links"
+    },
+    {
+      "id": "scope-refresh",
+      "path": "scoped-recall.mjs",
+      "status": "implemented",
+      "next": "invalidate on untrusted source gap"
+    },
+    {
+      "id": "boundary",
+      "path": "relation-boundary-result.json",
+      "status": "measured",
+      "next": "replay typed finite graph and proof replacement"
+    },
+    {
+      "id": "conversational-handoff",
+      "path": "recall-handoff.test.mjs",
+      "status": "measured",
+      "next": "confirm freshness, pivot, and source"
+    },
+    {
+      "id": "same-history",
+      "path": "experiments/conversational-acuity/shared-history-cases.mjs",
+      "status": "fixture-only",
+      "next": "independent shared-history versus autonomous evaluation"
+    },
+    {
+      "id": "weight-edit",
+      "path": "experiments/conversational-acuity/frozen-907-receipt.json",
+      "status": "rejected",
+      "next": "do not deploy either edited weight set"
+    },
+    {
+      "id": "trajectory",
+      "path": "experiments/conversational-acuity/loop-trajectory-choices.json",
+      "status": "no-transfer",
+      "next": "separate calibrated preservation from new conversations"
+    },
+    {
+      "id": "uncanny",
+      "path": "experiments/conversational-acuity/novelty-grade-frozen.json",
+      "status": "diagnostic-only",
+      "next": "no weight promotion"
+    }
+  ],
+  "replayUnit": "complete program + semantic expected results + independently regenerated structural receipt"
+}

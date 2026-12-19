@@ -244,3 +244,12 @@ Score the same externally supplied history across base/edit/sham before
 attributing an effect to weights. Then test each model’s own rolling history
 as a separate end-to-end measure. The public 24-family examples demonstrate
 the design and are not a sealed test set or native result.
+
+## Leviathan: portable replay for agents
+
+[Leviathan](leviathan/) packages the recall handoff, counterworlds, evidence
+catalog, and weight-space review as offline JSON programs and receipts.
+Another agent can reproduce the checkpoint with `node leviathan/cli.mjs verify`.
+The first checkpoint checked 5,896 operations over 568 synthetic histories
+without model calls. It also replays the documented rejection of the Ava
+weight edit; no weights are changed by the protocol.
