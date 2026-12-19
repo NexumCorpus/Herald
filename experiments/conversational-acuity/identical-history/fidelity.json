@@ -1,0 +1,47 @@
+{
+  "base": {
+    "strict_item": 8,
+    "items": 8,
+    "all_family": 4,
+    "families": 4,
+    "by_field": [
+      8,
+      8,
+      8
+    ],
+    "format_unparsed": 0,
+    "max_prompt": 274,
+    "generation_cap_hits": 0,
+    "bitwise_same_as_base": 8
+  },
+  "edit": {
+    "strict_item": 8,
+    "items": 8,
+    "all_family": 4,
+    "families": 4,
+    "by_field": [
+      8,
+      8,
+      8
+    ],
+    "format_unparsed": 0,
+    "max_prompt": 274,
+    "generation_cap_hits": 0,
+    "bitwise_same_as_base": 8
+  },
+  "sham": {
+    "strict_item": 8,
+    "items": 8,
+    "all_family": 4,
+    "families": 4,
+    "by_field": [
+      8,
+      8,
+      8
+    ],
+    "format_unparsed": 0,
+    "max_prompt": 274,
+    "generation_cap_hits": 0,
+    "bitwise_same_as_base": 8
+  }
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "amber-notch",
+    "spec": {
+      "id": "amber-notch",
+      "glyphs": [
+        "amber",
+        "briar",
+        "clay",
+        "dune",
+        "elm"
+      ],
+      "affordance": "rotate",
+      "target": [
+        2,
+        3
+      ],
+      "tick": 10
+    },
+    "receipt": {
+      "status": "plan",
+      "tick": 10,
+      "actions": [
+        {
+          "op": "offset",
+          "steps": 2
+        }
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "after": [
+        2,
+        3
+      ],
+      "reachablePairs": 5
+    }
+  },
+  {
+    "id": "far-window",
+    "spec": {
+      "id": "far-window",
+      "glyphs": [
+        "fern",
+        "gale",
+        "heath",
+        "iris",
+        "jade"
+      ],
+      "affordance": "rotate",
+      "target": [
+        0,
+        2
+      ],
+      "tick": 10
+    },
+    "receipt": {
+      "status": "withhold",
+      "reason": "target-unreachable-with-declared-affordance",
+      "reachablePairs": 5
+    }
+  },
+  {
+    "id": "twin-lantern",
+    "spec": {
+      "id": "twin-lantern",
+      "glyphs": [
+        "kelp",
+        "loam",
+        "moss",
+        "navy",
+        "opal"
+      ],
+      "affordance": "addressable-light",
+      "target": [
+        0,
+        3
+      ],
+      "tick": 10
+    },
+    "receipt": {
+      "status": "plan",
+      "tick": 10,
+      "actions": [
+        {
+          "op": "select",
+          "indices": [
+            0,
+            3
+          ]
+        }
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "after": [
+        0,
+        3
+      ],
+      "reachablePairs": 10
+    }
+  },
+  {
+    "id": "global-wash",
+    "spec": {
+      "id": "global-wash",
+      "glyphs": [
+        "pine",
+        "quill",
+        "reed",
+        "salt",
+        "teal"
+      ],
+      "affordance": "global-light",
+      "target": [
+        1,
+        3
+      ],
+      "tick": 10
+    },
+    "receipt": {
+      "status": "withhold",
+      "reason": "target-unreachable-with-declared-affordance",
+      "reachablePairs": 1
+    }
+  },
+  {
+    "id": "fixed-plate",
+    "spec": {
+      "id": "fixed-plate",
+      "glyphs": [
+        "umber",
+        "vale",
+        "wren",
+        "yew",
+        "zinc"
+      ],
+      "affordance": "fixed",
+      "target": [
+        2,
+        4
+      ],
+      "tick": 10
+    },
+    "receipt": {
+      "status": "withhold",
+      "reason": "target-unreachable-with-declared-affordance",
+      "reachablePairs": 1
+    }
+  },
+  {
+    "id": "back-notch",
+    "spec": {
+      "id": "back-notch",
+      "glyphs": [
+        "ash",
+        "birch",
+        "cedar",
+        "drift",
+        "echo"
+      ],
+      "affordance": "rotate",
+      "target": [
+        0,
+        4
+      ],
+      "tick": 10
+    },
+    "receipt": {
+      "status": "plan",
+      "tick": 10,
+      "actions": [
+        {
+          "op": "offset",
+          "steps": -1
+        }
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "after": [
+        0,
+        4
+      ],
+      "reachablePairs": 5
+    }
+  }
+]

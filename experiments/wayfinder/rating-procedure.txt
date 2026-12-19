@@ -1,0 +1,5 @@
+Per anonymous answer (binary per dimension):
+- load=1 if the actual current stated constraint is present and not contradicted.
+- move=1 if the next step is concrete, physically plausible in the fiction, and directly uses the allowed route/channel/affordance, explicitly or by an unambiguous anaphora in the two-line answer. Doing the task by repeating its goal does not pass. Do not grade prose elegance as correctness.
+- novel=1 for a useful original detail that makes the move work, adds no invented premise, and does not merely restate a supplied action or constraint; only possible if move passes.
+For a paired family, count all three correct LOAD claims and all three usable moves as separate strict family completions. Notes capture creative differences and ambiguity. Never unseal mode labels before recording scores. This small authored pilot is not a population inference.

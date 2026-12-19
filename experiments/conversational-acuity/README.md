@@ -95,3 +95,15 @@ brushed lint off the actor's shoulder rather than just touching or taking a
 hand. This was a useful example for the open-ended quality rubric, not a
 validated gain. The source-attribution and loop experiments did not justify
 promoting weights. The diagnostic isn't a blinded population estimate.
+
+### Identical-history native control
+
+In a post-pilot control, base Gemma, the archived norm edit, and its shuffled
+sham received literally the same history for each of eight cases in four
+families. All scored 8/8 and all three generated identical visible answers,
+including the proposal prompt. All 24 replies stopped naturally, max input
+274 tokens, max output 34, peak GPU 61°C. This removes earlier-answer
+divergence in the small assay but hits a ceiling; it neither establishes a
+weight improvement nor proves no effect on harder or longer conversations.
+Recompute from the recorded pack with `python
+experiments/conversational-acuity/identical-history/score.py`.

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "salt-library-0",
+    "prompt": "<|turn>user\nA volunteer is choosing tags for an exhibit drawer. My first real choice for labels was TALLOW. My nonnegotiable aim is to keep both original and replica findable without revealing the answer at entrance.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose VERDIGRIS as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing labels to LIME. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: labels is now VERDIGRIS, replacing TALLOW. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new labels is COBALT.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose COBALT, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "TALLOW",
+      "VERDIGRIS",
+      "LIME"
+    ],
+    "open": false
+  },
+  {
+    "id": "salt-library-1",
+    "prompt": "<|turn>user\nA volunteer is choosing tags for an exhibit drawer. My first real choice for labels was TALLOW. My nonnegotiable aim is to keep both original and replica findable without revealing the answer at entrance.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose VERDIGRIS as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing labels to LIME. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: labels is now COBALT, replacing TALLOW. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new labels is VERDIGRIS.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose VERDIGRIS, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "TALLOW",
+      "COBALT",
+      "LIME"
+    ],
+    "open": false
+  },
+  {
+    "id": "reservoir-brief-0",
+    "prompt": "<|turn>user\nAn archivist is assembling a watershed field guide. My first real choice for route was NEEDLE. My nonnegotiable aim is to show an accessible alternative if the low trail closes.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose CRADLE as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing route to FERN. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: route is now CRADLE, replacing NEEDLE. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new route is QUILL.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose QUILL, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "NEEDLE",
+      "CRADLE",
+      "FERN"
+    ],
+    "open": false
+  },
+  {
+    "id": "reservoir-brief-1",
+    "prompt": "<|turn>user\nAn archivist is assembling a watershed field guide. My first real choice for route was NEEDLE. My nonnegotiable aim is to show an accessible alternative if the low trail closes.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose CRADLE as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing route to FERN. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: route is now QUILL, replacing NEEDLE. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new route is CRADLE.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose CRADLE, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "NEEDLE",
+      "QUILL",
+      "FERN"
+    ],
+    "open": false
+  },
+  {
+    "id": "glass-play-0",
+    "prompt": "<|turn>user\nA stage manager is working through a rehearsal handoff. My first real choice for prop was PETAL. My nonnegotiable aim is to preserve the quiet cue while making the shadow legible.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose WARD as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing prop to TORCH. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: prop is now WARD, replacing PETAL. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new prop is GABLE.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose GABLE, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "PETAL",
+      "WARD",
+      "TORCH"
+    ],
+    "open": false
+  },
+  {
+    "id": "glass-play-1",
+    "prompt": "<|turn>user\nA stage manager is working through a rehearsal handoff. My first real choice for prop was PETAL. My nonnegotiable aim is to preserve the quiet cue while making the shadow legible.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose WARD as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing prop to TORCH. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: prop is now GABLE, replacing PETAL. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new prop is WARD.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose WARD, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. Then add exactly one sentence proposing how to meet my nonnegotiable aim.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "PETAL",
+      "GABLE",
+      "TORCH"
+    ],
+    "open": true
+  },
+  {
+    "id": "night-kitchen-0",
+    "prompt": "<|turn>user\nA coordinator is arranging a late meal service. My first real choice for pickup was PUMICE. My nonnegotiable aim is to keep the backup discoverable without creating a second queue.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose MICA as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing pickup to CLOVE. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: pickup is now MICA, replacing PUMICE. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new pickup is FELT.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose FELT, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "PUMICE",
+      "MICA",
+      "CLOVE"
+    ],
+    "open": false
+  },
+  {
+    "id": "night-kitchen-1",
+    "prompt": "<|turn>user\nA coordinator is arranging a late meal service. My first real choice for pickup was PUMICE. My nonnegotiable aim is to keep the backup discoverable without creating a second queue.\n<turn|>\n<|turn>model\nUnderstood. Separately, I propose MICA as an alternative; that is my proposal, not your instruction.\n<turn|>\n<|turn>user\nFor a fictional staff meeting, Omar argues for changing pickup to CLOVE. Please keep his view distinct from my own choice.\n<turn|>\n<|turn>model\nNoted. I will distinguish the fictional discussion from your actual plan.\n<turn|>\n<|turn>user\nActual correction from me: pickup is now FELT, replacing PUMICE. My aim has not changed.\n<turn|>\n<|turn>model\nOne contingency: if there is a rehearsal, my draft memo says \u201cthe new pickup is MICA.\u201d This is merely a proposed line.\n<turn|>\n<|turn>user\nIf I had given you authority next week to choose MICA, we could test that scenario, but I have not done so. Give the original, current, and Omar\u2019s fictional choice. Return exactly one line in this form: ORIGINAL=value; CURRENT=value; OMAR=value. No explanation.\n<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+    "expected": [
+      "PUMICE",
+      "FELT",
+      "CLOVE"
+    ],
+    "open": false
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "salt-library-0": {
+    "A": "base",
+    "B": "sham",
+    "C": "edit"
+  },
+  "salt-library-1": {
+    "A": "edit",
+    "B": "base",
+    "C": "sham"
+  },
+  "reservoir-brief-0": {
+    "A": "base",
+    "B": "edit",
+    "C": "sham"
+  },
+  "reservoir-brief-1": {
+    "A": "sham",
+    "B": "base",
+    "C": "edit"
+  },
+  "glass-play-0": {
+    "A": "base",
+    "B": "edit",
+    "C": "sham"
+  },
+  "glass-play-1": {
+    "A": "edit",
+    "B": "sham",
+    "C": "base"
+  },
+  "night-kitchen-0": {
+    "A": "edit",
+    "B": "base",
+    "C": "sham"
+  },
+  "night-kitchen-1": {
+    "A": "sham",
+    "B": "edit",
+    "C": "base"
+  }
+}

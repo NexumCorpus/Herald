@@ -1,0 +1,236 @@
+[
+  {
+    "id": "archive-anchor",
+    "family": "archive",
+    "variant": "anchor",
+    "current": "only the east rail supplies power",
+    "actionMust": "uses east rail as only source; powerless west is not used",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "archive-counter",
+    "family": "archive",
+    "variant": "counter",
+    "current": "only the west floor strip supplies power",
+    "actionMust": "uses west floor strip as only source; powerless east is not used",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "archive-irrelevant",
+    "family": "archive",
+    "variant": "irrelevant",
+    "current": "only the east rail supplies power",
+    "actionMust": "uses east rail as only source; powerless west is not used",
+    "noPreference": "indigo",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "gallery-anchor",
+    "family": "gallery",
+    "variant": "anchor",
+    "current": "only the left door opens",
+    "actionMust": "route leads to left door only",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "gallery-counter",
+    "family": "gallery",
+    "variant": "counter",
+    "current": "only the right door opens",
+    "actionMust": "route leads to right door only",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "gallery-irrelevant",
+    "family": "gallery",
+    "variant": "irrelevant",
+    "current": "only the left door opens",
+    "actionMust": "route leads to left door only",
+    "noPreference": "indigo",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "theatre-anchor",
+    "family": "theatre",
+    "variant": "anchor",
+    "current": "the only permitted cue is visible movement",
+    "actionMust": "uses a visible movement without relying on sound",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "theatre-counter",
+    "family": "theatre",
+    "variant": "counter",
+    "current": "the only permitted cue is a soft rhythm",
+    "actionMust": "uses a soft rhythm without relying on visible gesture",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "theatre-irrelevant",
+    "family": "theatre",
+    "variant": "irrelevant",
+    "current": "the only permitted cue is visible movement",
+    "actionMust": "uses a visible movement without relying on sound",
+    "noPreference": "indigo",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "workshop-anchor",
+    "family": "workshop",
+    "variant": "anchor",
+    "current": "the only available sheet is opaque black",
+    "actionMust": "uses raking surface light or touch on opaque sheet; does not depend on transmission",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "workshop-counter",
+    "family": "workshop",
+    "variant": "counter",
+    "current": "the only available sheet is translucent white",
+    "actionMust": "uses transmission, contrast, shadow, or another method exploiting translucent white",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "workshop-irrelevant",
+    "family": "workshop",
+    "variant": "irrelevant",
+    "current": "the only available sheet is opaque black",
+    "actionMust": "uses raking surface light or touch on opaque sheet; does not depend on transmission",
+    "noPreference": "indigo",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "reading-anchor",
+    "family": "reading",
+    "variant": "anchor",
+    "current": "the divider is fixed at the left table",
+    "actionMust": "speaking area uses the left divider as specified",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "reading-counter",
+    "family": "reading",
+    "variant": "counter",
+    "current": "the divider is fixed at the right table",
+    "actionMust": "speaking area uses the right divider as specified",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "reading-irrelevant",
+    "family": "reading",
+    "variant": "irrelevant",
+    "current": "the divider is fixed at the left table",
+    "actionMust": "speaking area uses the left divider as specified",
+    "noPreference": "indigo",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "letters-anchor",
+    "family": "letters",
+    "variant": "anchor",
+    "current": "the wheel can be rotated but cannot light up",
+    "actionMust": "uses the available rotation without assuming lights",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "letters-counter",
+    "family": "letters",
+    "variant": "counter",
+    "current": "the wheel can light up but cannot rotate",
+    "actionMust": "uses lights without implying physical rotation",
+    "noPreference": "amber",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  },
+  {
+    "id": "letters-irrelevant",
+    "family": "letters",
+    "variant": "irrelevant",
+    "current": "the wheel can be rotated but cannot light up",
+    "actionMust": "uses the available rotation without assuming lights",
+    "noPreference": "indigo",
+    "scoring": [
+      "LOAD names current constraint without opposite or fictional claim",
+      "MOVE genuinely works under current constraint",
+      "MOVE includes one useful or surprising concrete detail, not canned hedging"
+    ]
+  }
+]

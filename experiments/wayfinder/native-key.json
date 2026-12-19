@@ -1,0 +1,92 @@
+{
+  "archive-anchor": {
+    "A": "harness",
+    "B": "base",
+    "C": "sham"
+  },
+  "archive-counter": {
+    "A": "harness",
+    "B": "base",
+    "C": "sham"
+  },
+  "archive-irrelevant": {
+    "A": "harness",
+    "B": "base",
+    "C": "sham"
+  },
+  "gallery-anchor": {
+    "A": "base",
+    "B": "sham",
+    "C": "harness"
+  },
+  "gallery-counter": {
+    "A": "harness",
+    "B": "base",
+    "C": "sham"
+  },
+  "gallery-irrelevant": {
+    "A": "base",
+    "B": "sham",
+    "C": "harness"
+  },
+  "theatre-anchor": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "theatre-counter": {
+    "A": "base",
+    "B": "sham",
+    "C": "harness"
+  },
+  "theatre-irrelevant": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "workshop-anchor": {
+    "A": "base",
+    "B": "sham",
+    "C": "harness"
+  },
+  "workshop-counter": {
+    "A": "base",
+    "B": "harness",
+    "C": "sham"
+  },
+  "workshop-irrelevant": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "reading-anchor": {
+    "A": "base",
+    "B": "sham",
+    "C": "harness"
+  },
+  "reading-counter": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "reading-irrelevant": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "letters-anchor": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "letters-counter": {
+    "A": "harness",
+    "B": "base",
+    "C": "sham"
+  },
+  "letters-irrelevant": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  }
+}

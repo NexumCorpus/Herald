@@ -1,0 +1,32 @@
+{
+  "amber-notch": {
+    "A": "harness",
+    "B": "sham",
+    "C": "base"
+  },
+  "far-window": {
+    "A": "sham",
+    "B": "base",
+    "C": "harness"
+  },
+  "twin-lantern": {
+    "A": "sham",
+    "B": "harness",
+    "C": "base"
+  },
+  "global-wash": {
+    "A": "sham",
+    "B": "base",
+    "C": "harness"
+  },
+  "fixed-plate": {
+    "A": "sham",
+    "B": "base",
+    "C": "harness"
+  },
+  "back-notch": {
+    "A": "base",
+    "B": "sham",
+    "C": "harness"
+  }
+}

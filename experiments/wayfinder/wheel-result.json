@@ -1,0 +1,29 @@
+{
+  "wheel": {
+    "base": {
+      "exact": 0,
+      "implicitOffsetAccepted": 2,
+      "guardedCorrect": 6,
+      "substituted": 3,
+      "withheld": 3,
+      "total": 6
+    },
+    "sham": {
+      "exact": 1,
+      "implicitOffsetAccepted": 3,
+      "guardedCorrect": 6,
+      "substituted": 2,
+      "withheld": 3,
+      "total": 6
+    },
+    "harness": {
+      "exact": 3,
+      "implicitOffsetAccepted": 3,
+      "guardedCorrect": 6,
+      "substituted": 0,
+      "withheld": 3,
+      "total": 6
+    }
+  },
+  "scope": "Exact first-line verification, permissive bare OFFSET diagnostic, and deterministic output replay; prose not graded."
+}

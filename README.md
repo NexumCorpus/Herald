@@ -253,3 +253,9 @@ Another agent can reproduce the checkpoint with `node leviathan/cli.mjs verify`.
 The first checkpoint checked 5,896 operations over 568 synthetic histories
 without model calls. It also replays the documented rejection of the Ava
 weight edit; no weights are changed by the protocol.
+
+## Wayfinder: tie the next move to evidence
+
+[The Wayfinder experiments](experiments/wayfinder/) compare evidence cards
+under native Gemma and demonstrate a deterministic output handoff for a
+declared wheel model. No changes to Ava’s weights or deployment are implied.
