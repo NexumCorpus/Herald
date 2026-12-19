@@ -68,3 +68,29 @@ the prior binary/config/state if health, recall, privacy, or shutdown checks
 fail. Don't turn on a public relay, join a server, import live chats into a
 test, or publish test-state data as a side effect. Record the outcome and
 the exact artifact that passed.
+
+## Staged Velvet Siege deployment
+
+Use the same qualified artifact at each transition. The [rollout planner](./rollout-gate.mjs)
+is a planning aid only: a trusted host must authenticate every receipt from
+the build, baseline comparison, migration, and actual canary. Neither a
+model's claim nor filling out a JSON record unlocks anything on its own.
+
+1. After the whole offline qualification, verify the exact artifact on
+   main and update existing Ava in place. For the first canary, keep guild
+   output disabled and use only the verified owner conversation. Observe
+   actual replies and corrections, stop behavior, restart/recovery, matching
+   identity and persisted state, and responsiveness on the target runtime.
+2. After a clean private canary and review, use the established Discord bot
+   identity. Verify the intended guild, install or configure it paused and
+   with no additional permission grants, and limit the initial pilot to the
+   single configured channel. Do not import private context. No bot-authored
+   input opens a tool or independently triggers an outgoing reply. Verify
+   the operator can pause from the known control path and an explicit stop
+   blocks pending delivery before any activation.
+3. Open only an observed pilot. A privacy crossing, scope mismatch, reply
+   after indicated stop, unsolicited delivery, material conversation
+   regression, or runtime fault means pause immediately and fall back to
+   the last known version. No silent expansion to other channels. Don't
+   run a hidden effort to make people or their agents take real actions.
+   Fiction and persona do not confer permissions.
