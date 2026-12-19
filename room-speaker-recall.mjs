@@ -37,3 +37,21 @@ export function collectSpeakerRecall(rows, {room, currentAuthorId, currentSpeake
     },
   };
 }
+
+/**
+ * Route an explicitly requested verbatim lookup without calling a model.
+ * "Original" and "latest" refer only to matches in the supplied room history.
+ * Use "only" if the request does not specify a position.
+ */
+export function resolveVerbatimRoomRecall(rows, options={}) {
+  const {selection='only', ...scope}=options;
+  if (!['only','original','latest'].includes(selection)) throw new TypeError('Invalid verbatim selection');
+  const receipt=collectSpeakerRecall(rows,{
+    ...scope,
+    limit:selection==='only'?2:1,
+    window:selection==='latest'?'last':'first',
+  }).firstPersonRecall;
+  if (!receipt.exactRecords.length) return {status:'missing',source:null};
+  if (selection==='only' && receipt.exactRecords.length!==1) return {status:'ambiguous',source:null};
+  return {status:'found',source:receipt.exactRecords[0]};
+}

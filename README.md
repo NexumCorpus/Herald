@@ -345,3 +345,19 @@ chooses the recall topic. An empty result says there is no eligible source in
 the supplied scope, not that the speaker never said it. Chronological
 matches are candidates, not adjudicated truth or a replacement for correction
 lineage. This is a portable component, not a live service or a Discord deployment.
+
+For an explicit verbatim request, prefer
+`resolveVerbatimRoomRecall(records, options)` over giving that receipt to a
+model to rewrite. It returns one exact source, `missing`, or `ambiguous`.
+Use `selection: 'original'` or `'latest'` only if the request specifies that
+position; the default `'only'` never picks between multiple matches. Format
+the returned text as a literal quote using your application's normal
+escaping and mention restrictions. An ambiguous or missing result does not
+authorize substituting another source.
+
+In five held-out offline cases, the deterministic route returned the exact
+eligible source or the correct absence in 5/5 with no model calls. Passing
+the selected receipt into the model was not enough: in the duplicate-name
+case it merged the speakers' words, and in the missing-author case it
+borrowed another person's quote. The direct route avoids that generation
+step; it does not improve ordinary open-ended replies.

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {collectSpeakerRecall as recall} from './room-speaker-recall.mjs';
+import {collectSpeakerRecall as recall, resolveVerbatimRoomRecall as resolve} from './room-speaker-recall.mjs';
 
 const row=(id,authorId,speaker,text,room='stage',kind='human')=>({id,authorId,speaker,text,room,kind});
 const req=(currentAuthorId='u1',currentSpeaker='Ren',options={})=>({room:'stage',currentAuthorId,currentSpeaker,topic:'canopy',...options});
@@ -61,4 +61,23 @@ test('differential sweep: randomized order, alias collisions, other rooms and ex
   assert.deepEqual(got.exactRecords,chosen);
   assert.equal(got.omittedMatchingRecords,Math.max(0,expected.length-limit));
  }
+});
+
+test('direct verbatim route returns only the stable speaker and never falls back to a model',()=>{
+ const rows=[
+  row('r1','u1','Sable','For the spool, pull every turn tight.'),
+  row('r2','u2','Sable','For the spool, leave one turn loose before cutting.'),
+  row('r3','u3','Ember','Sable said: For the spool, pull every turn tight.'),
+  row('r4','u4','Reed','A private spool note.','other'),
+ ];
+ const scope=req('u2','Sable',{topic:'spool'});
+ assert.deepEqual(resolve(rows,scope),{status:'found',source:{id:'r2',author:'Sable',exactText:rows[1].text}});
+ assert.deepEqual(resolve(rows,req('u4','Reed',{topic:'spool'})),{status:'missing',source:null});
+});
+test('direct verbatim lookup declines unspecified multiple matches and respects explicit chronology',()=>{
+ const rows=[row('r1','u1','Before','Canopy copper.'),row('r2','u1','After','Correction: canopy ash.')];
+ assert.deepEqual(resolve(rows,req()),{status:'ambiguous',source:null});
+ assert.equal(resolve(rows,{...req(),selection:'original'}).source.exactText,'Canopy copper.');
+ assert.equal(resolve(rows,{...req(),selection:'latest'}).source.exactText,'Correction: canopy ash.');
+ assert.throws(()=>resolve(rows,{...req(),selection:'model-guess'}),/Invalid verbatim selection/);
 });
