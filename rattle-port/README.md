@@ -63,3 +63,9 @@ Resources: [upstream bootstrap](
 https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md)
 and [threat model](
 https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md).
+
+Validation note: the standalone model check admitted the two visibility
+properties and the two definitions with zero holes using pinned AnTT and
+its native natural-number extension. That checks the specification, not
+the compiled Rattle function or the host adapter. The full bootstrap was
+still running when this was recorded.
