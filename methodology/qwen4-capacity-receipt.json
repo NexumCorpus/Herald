@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "kind": "local-synthetic-capacity-trial",
+  "model": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS with Q8_0 lookup",
+  "hardware": {
+    "gpu": "RTX 5060 Ti",
+    "vramMiB": 16311,
+    "ramGiB": 32
+  },
+  "profiles": [
+    {
+      "id": "development-32k",
+      "allocated": 32768,
+      "loggedSlot": 32768,
+      "cold": {
+        "tokens": 27190,
+        "ms": 22769,
+        "answer": "ORCHID SPARROW | GLASS ATRIUM"
+      },
+      "warm": {
+        "tokens": 27224,
+        "newPrefillTokens": 22,
+        "ms": 211,
+        "answer": "GLASS ATRIUM"
+      },
+      "vision": {
+        "projector": "CPU",
+        "ms": 1878,
+        "answer": "blue circle, orange square"
+      },
+      "peakC": 62,
+      "peakVRAMMiB": 15776,
+      "cpuExpertLayers": 1,
+      "kv": [
+        "q8_0",
+        "q4_0"
+      ]
+    },
+    {
+      "id": "development-64k-text",
+      "allocated": 65536,
+      "loggedSlot": 65536,
+      "cold": {
+        "tokens": 54256,
+        "ms": 68511,
+        "answer": "ORCHID SPARROW | GLASS ATRIUM"
+      },
+      "warm": {
+        "tokens": 54290,
+        "newPrefillTokens": 22,
+        "ms": 272,
+        "answer": "GLASS ATRIUM"
+      },
+      "vision": null,
+      "peakC": 60,
+      "peakVRAMMiB": 15737,
+      "cpuExpertLayers": 3,
+      "kv": [
+        "q4_0",
+        "q4_0"
+      ]
+    }
+  ],
+  "discordPosts": 0,
+  "default": "development-32k",
+  "productionChanged": false
+}

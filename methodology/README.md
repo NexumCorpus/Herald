@@ -54,6 +54,8 @@ The [correction ledger](CORRECTION-LEDGER.md) makes explicit factual updates and
 
 The [deadline draft comparison](DEADLINE-DRAFT.md) is the first measured use of this boundary: four usable corrected drafts versus none on the same frozen check.
 
+The [Qwen4 capacity trial](QWEN4-CAPACITY.md) records actual 27K and 54K packed inputs, the cold/warm distinction, and one private vision check.
+
 ## Data contract
 
 Copy [the synthetic Ava docket and ledgers](ava-synthetic-example.json), then run:
