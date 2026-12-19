@@ -5,6 +5,7 @@ const revOk=x=>Number.isSafeInteger(x)&&x>=1;
 const shape=(x,keys)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const no=code=>({ok:false,code});
 const localKey=k=>'p-'+k;
+const logicalReceipt=(result,key)=>result.ok?{ok:true,code:result.code,key,revision:result.revision}:result;
 const valid=(x)=>shape(x,['version','title','draft','why','decision'])&&x.version===1&&
   nonempty(x.title,140)&&nonempty(x.draft,2000)&&nonempty(x.why,1000)&&
   (x.decision===null || (shape(x.decision,['reviewId','reviewRevision','excerpt','objection','choice','reason'])&&reviewIdOk(x.decision.reviewId)&&
@@ -37,7 +38,7 @@ export function connectProjectContinuity(workshop){
     async create({key,title,draft,why}={}){
       const project={version:1,title,draft,why,decision:null};
       if(!keyOk(key)||!valid(project))return no('invalid');
-      return workshop.act({op:'create',key:localKey(key),text:JSON.stringify(project)});
+      return logicalReceipt(await workshop.act({op:'create',key:localKey(key),text:JSON.stringify(project)}),key);
     },
     async respond(review, response){
       if(!shape(review,['id','key','revision','excerpt','objection'])||!reviewIdOk(review.id)||
@@ -51,7 +52,7 @@ export function connectProjectContinuity(workshop){
       if(response.choice==='revise'&&response.draft===found.project.draft)return no('unchanged-revision');
       const project={...found.project,draft:response.choice==='revise'?response.draft:found.project.draft,
         decision:{reviewId:review.id,reviewRevision:review.revision,excerpt:review.excerpt,objection:review.objection,choice:response.choice,reason:response.reason}};
-      return workshop.act({op:'edit',key:localKey(review.key),expectedRevision:found.revision,text:JSON.stringify(project)});
+      return logicalReceipt(await workshop.act({op:'edit',key:localKey(review.key),expectedRevision:found.revision,text:JSON.stringify(project)}),review.key);
     }
   };
 }

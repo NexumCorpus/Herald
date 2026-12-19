@@ -49,3 +49,17 @@ test('separate public and private capabilities do not resolve each other by proj
  assert.equal((await publicStore.read('rain')).project.draft,'Shared draft only.');
  assert.equal((await privateStore.read('rain')).project.draft,'Everyone sees the blue cue.');
 });
+
+test('create and revise receipts round-trip the logical project key, never a storage prefix',async t=>{
+ const open=await fixture(t), a=await open();
+ const made=await a.create({key:'notes',title:'Note',draft:'Notice the snow.',why:'Invite someone to pause.'});
+ assert.deepEqual(made,{ok:true,code:'stored',key:'notes',revision:1});
+ assert.equal((await a.read(made.key)).project.draft,'Notice the snow.');
+ const revised=await a.respond(
+  {id:'review-notes',key:made.key,revision:made.revision,excerpt:'Notice',objection:'Who can take part?'},
+  {choice:'revise',draft:'Listen for snow, then share a line.',reason:'Give people a way to take part.'});
+ assert.deepEqual(revised,{ok:true,code:'stored',key:'notes',revision:2});
+ const b=await open();
+ assert.equal((await b.read(revised.key)).revision,2);
+ assert.equal((await b.read('p-notes')).code,'missing');
+});

@@ -483,3 +483,44 @@ autonomous-continuity rate. The project adapter has separate deterministic
 tests for original rationale, stale critique, unchanged edits, explicit
 keep/defer, and separate private/public capabilities. No service deployment
 or access to public-room messages was part of the trial.
+
+### An explicit handoff, not shared memory
+
+[Project room handoff](./project-room-handoff.mjs) gives the host two
+different capabilities. The owner capability can publish an explicitly
+approved **literal excerpt** of an exact private draft revision into a
+separate sharing workshop, or withdraw that room's copy. The room capability
+has only a lookup by share alias, and returns just the approved text. It
+cannot see the source project key, title, reasoning, private turn memory,
+other-room copies, or the owner functions. Publish returns a storage receipt;
+nothing sends a message. The recipient adapter must still escape/disable
+mentions and preserve literal content when rendering it.
+
+The host must decide which room and audience the copy is for and validate
+the approval before using the owner capability. The API does not turn a
+request inside model output into approval. A share is a pinned copy, not a
+live projection; editing the source does not widen what was shared.
+Withdrawal stops future lookups by this capability; it cannot take back
+text already viewed or physically erase retained history.
+
+```sh
+node --test project-room-handoff.test.mjs
+```
+
+#### Follow-up: actual adapter, two fresh projects
+
+A second native round used the continuity adapter for the real writes and
+review decisions, not just for a replay. One project never got past invalid
+tool calls; the other browsed the shelf, read its prior work after a fresh
+model process started, and persisted a revision. That second result passed
+mechanically but changed the purpose of the piece: the original invited
+participation, and the revision described a scene instead. A persisted
+revision is therefore not evidence that the model preserved the reason for
+doing the work.
+
+The same run exposed an interface bug: writes returned a storage-prefixed
+key while reads used the logical project key. The model reused the receipt
+key and created an unintended second project. Write receipts now use exactly
+the same logical key as list and read, with a round-trip regression test.
+The fix was verified deterministically; the native round above ran before
+that fix.
