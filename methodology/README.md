@@ -25,7 +25,7 @@ The second command intentionally exits **1**: Ava's focused route gained two syn
 
 ## Use the full field kit
 
-Read the [operator guide](field-kit/README.md), [copyable prompts](field-kit/PROMPTS.md), and the [sustained dialogue recipe](field-kit/README.md#11-sustained-dialogue-score-the-feeling-and-the-evidence-separately). Run the witness square and severe-correction controls with:
+Read the [operator guide](field-kit/README.md), [copyable prompts](field-kit/PROMPTS.md), and the [sustained dialogue recipe](field-kit/README.md#11-sustained-dialogue-score-the-feeling-and-the-evidence-separately). For concurrency and turn persistence, use the [interleaved dialogue gate](field-kit/README.md#12-interleaved-dialogue-prove-the-conversation-not-one-clever-reply). Run the witness square and severe-correction controls with:
 
 ```sh
 node methodology/field-kit/replay.mjs

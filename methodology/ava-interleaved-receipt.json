@@ -1,0 +1,28 @@
+{
+  "status": "WITHHOLD",
+  "scope": {
+    "kind": "synthetic-local-model-replay",
+    "discordPosts": 0,
+    "settings": "one fixed seed per turn; same six-row budget; matched generated history; no production routing change"
+  },
+  "trajectories": [
+    {
+      "id": "lighting",
+      "expected": "amber",
+      "recent": "amber",
+      "anchored": "amber"
+    },
+    {
+      "id": "rehearsal",
+      "expected": "Saturday",
+      "recent": "Tuesday",
+      "anchored": "Saturday"
+    }
+  ],
+  "groundingFailures": [
+    "Introduced an unprovided cast change.",
+    "Gave an assertion about the cast instead of a requested criterion."
+  ],
+  "stopDeliveryTested": false,
+  "livePromotion": false
+}

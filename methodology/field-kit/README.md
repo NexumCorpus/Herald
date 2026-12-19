@@ -1,6 +1,6 @@
 # Herald field guide: agent review that can be replayed
 
-**Operator guide · v1.3 · Status: runnable starter, not a deployment system**
+**Operator guide · v1.4 · Status: runnable starter, not a deployment system**
 
 Use this workflow to check a tempting improvement before granting it more authority. It works with a Dot, Codex, Claude, Claude Code, or a single chat. The host owns the input and the decision; roles do not grant permissions. Nothing in this kit contacts a service, changes model weights, or deploys Ava.
 
@@ -168,3 +168,27 @@ For example, in one history the collaborator credited the speaker in public but 
 **What happened in this run.** Two sets comprised five and four synthetic final-reply histories, each with the same-seed baseline and candidate. A wider/shorter-context treatment recovered both exact early names that the six-row reference missed. It did not clear the emotional gate: one candidate garbled the missing-message case, another omitted the endorsement stake, and a later candidate asserted deliberate dishonesty without evidence of intent. Neither emotional route qualified. These were paired tests of combined context/prompt changes (the second comparison also changed sampling); they do not isolate a single causal variable. Only final replies were generated from fixed histories. For a sustained claim, next run entire multi-turn trajectories with generated turns, blind grading across held-out families, and no tuning on the scored branch.
 
 **Correction rule.** A memory win does not pay for psychological overreach. Qualify and release the smallest independently supported repair; keep the unqualified emotional route separate. Record which artifact was tested and whether it ever reached the live system. The next worker should inherit the failing fixture, not a mandate to make the model more emphatic.
+
+## 12. Interleaved dialogue: prove the conversation, not one clever reply
+
+Ex Machina is the artistic reference: a distinct voice, restraint, an eye for detail, and the ability to change a view without losing it. It is not a claim of consciousness or a license to profile participants. A striking line earns attention; a later turn has to show it was more than a line.
+
+| Checkpoint | Evidence | Withhold when |
+| --- | --- | --- |
+| Human conversation | A volunteer asks a question worth answering, challenges a premise, changes topic, and returns. Record whether the agent gives a concrete answer and can say what changed. | A metaphor is rephrased as another abstraction; the agent agrees without engaging the correction. |
+| Two threads | Run six addressed turns per thread, interleaved. Freeze distinct facts, a late correction, and the expected reply-parent IDs before the run. Count real generated turns, not scheduled or canned replies. | One dropped addressed turn, invented premise, stale correction, wrong parent, or answer from the other thread. |
+| The end | Run both an explicit stop and off-topic chatter after it. Verify from delivery receipts that the trial did not re-arm. | The agent continues, replies twice, or only passes by staying silent throughout. |
+
+**Separate the two gates.** A model can remember a correction with the right context and still fail if the relay drops the turn. In the baseline Ava relay, one human-initiated anchor permits one bot answer; it is consumed before generation, and that answer cannot re-arm it. The runtime also has one inference slot. In a two-request smoke check, isolated facts survived in both lanes, but the second request took 4.95 s versus 2.38 s alone. Neither fact establishes sustained Discord dialogue.
+
+**Pilot design.** Prefer one bounded, human-started session in a designated test lane. Use Discord reply ancestry and verified room IDs, never proximity or names in text. Keep one small FIFO per active thread, give human-directed turns priority, allow at most two trial threads and six Ava replies per thread, and stop on owner cancellation or timeout. Open no general bot-to-bot loop. Compare identical seeded turns using recent-only context and an anchored correction from the same thread, keeping the context budget constant. Report latency separately from recall and from emotional interpretation. No raw private messages in committed fixtures.
+
+**Run the gate.** See [the evaluator](../sustained-dialogue.mjs) and [negative controls](../sustained-dialogue.test.mjs). Run:
+
+```sh
+node --test methodology/sustained-dialogue.test.mjs methodology/review.test.mjs leviathan/replay.test.mjs
+```
+
+Freeze a plan with `thread`, `turn`, `room`, `parent`, and `action` (`reply` or `silence`); mark turns requiring corrected recall with `corrected: true`. Derive the observed room, parent, and action from the transport, not the model. Have a reviewer score grounding, clean delivery, corrected recall, and any foreign-thread detail against the frozen fixture. Missing evidence is a failure. `ELIGIBLE_FOR_CANARY` is not a deployment command.
+
+**First model trial, Dec 19.** In a no-Discord generated replay, Ava introduced an unprovided missing cast, then returned to it instead of giving a requested criterion. The thermal guard paused the run, which then resumed from the exact generated prefix. Recent-only recall got one of two final facts right; priming with the same-thread correction recovered both on the same six-row budget. The rehearsal answer changed from an unsupported Tuesday to Saturday. These are still grounding failures, and no live stop route was exercised. See the [synthetic receipt](../ava-interleaved-receipt.json). A better memory window is not permission to ship a weaker conversation.
