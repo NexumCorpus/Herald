@@ -144,3 +144,21 @@ not proof that a deployed adapter or compiled Rattle implements it.
 ```sh
 node rattle-port/reply-parent-parity.mjs
 ```
+
+### Parallel current-Ava path
+
+The current pilot can qualify independently of the full Rattle rewrite.
+The shared acceptance cases apply to both; measured wins on the current
+host are not Rattle results. Do not promote the partial Rattle branch to
+main on the strength of the current pilot.
+
+For a directly addressed turn with an explicitly unavailable parent, the
+current candidate returns a neutral clarification before generation.
+Unaddressed missing/foreign references stay quiet. This is intentional:
+a native rehearsal saw a model invent a color from unrelated same-room
+chatter when only prompted to clarify. Keep that case in parity. For safety
+qualification, distinguish model STOP/PASS from generation errors and
+from routing or explicit correction cancellation. A same-author, explicitly
+addressed correction can supersede one pending turn; validate the address
+and room again and keep the shared rolling cap. This blocks a stale reply
+that has not begun sending; it cannot retract one already delivered.
