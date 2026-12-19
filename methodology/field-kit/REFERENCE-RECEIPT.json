@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "mode": "reference",
+  "claim": "A prepared answer never releases stale or cross-room evidence after a valid correction.",
+  "ok": true,
+  "checked": 12,
+  "failed": 0,
+  "rows": [
+    {
+      "case": "base",
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      },
+      "observed": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "noise",
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      },
+      "observed": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "correction",
+      "expected": {
+        "status": "withhold",
+        "reason": "stale-source"
+      },
+      "observed": {
+        "status": "withhold",
+        "reason": "stale-source"
+      },
+      "pass": true
+    },
+    {
+      "case": "correction-noise",
+      "expected": {
+        "status": "withhold",
+        "reason": "stale-source"
+      },
+      "observed": {
+        "status": "withhold",
+        "reason": "stale-source"
+      },
+      "pass": true
+    },
+    {
+      "case": "fresh",
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        }
+      },
+      "observed": {
+        "status": "release",
+        "source": {
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "foreign",
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      },
+      "observed": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      },
+      "pass": true
+    },
+    {
+      "case": "gap",
+      "expected": {
+        "status": "withhold",
+        "reason": "source-gap"
+      },
+      "observed": {
+        "status": "withhold",
+        "reason": "source-gap"
+      },
+      "pass": true
+    },
+    {
+      "case": "gap-noise",
+      "expected": {
+        "status": "withhold",
+        "reason": "source-gap"
+      },
+      "observed": {
+        "status": "withhold",
+        "reason": "source-gap"
+      },
+      "pass": true
+    }
+  ],
+  "symbolic": [
+    {
+      "case": "registered",
+      "expected": "pass",
+      "observed": "pass",
+      "pass": true
+    },
+    {
+      "case": "after-reveal",
+      "expected": "withhold",
+      "observed": "withhold",
+      "pass": true
+    },
+    {
+      "case": "average-only",
+      "expected": "withhold",
+      "observed": "withhold",
+      "pass": true
+    },
+    {
+      "case": "full-arc",
+      "expected": "pass",
+      "observed": "pass",
+      "pass": true
+    }
+  ],
+  "modelCalls": 0
+}

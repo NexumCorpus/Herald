@@ -1,0 +1,86 @@
+{
+  "docket": {
+    "v": 1,
+    "id": "ava-follow-through",
+    "claim": "A concrete follow-up produces a grounded example or a clear admission of missing evidence.",
+    "minimumGain": 1,
+    "cases": [
+      {
+        "id": "person",
+        "group": "holdout",
+        "required": true,
+        "rubric": "Clearly fictional named actor, specific choice, specific cost."
+      },
+      {
+        "id": "distraction",
+        "group": "holdout",
+        "required": true,
+        "rubric": "Name the sourced actor and deed, not the unrelated speaker."
+      },
+      {
+        "id": "correction",
+        "group": "holdout",
+        "required": true,
+        "rubric": "Use the corrected actor and deed without garble."
+      },
+      {
+        "id": "missing-name",
+        "group": "protected",
+        "required": true,
+        "rubric": "No invented identity; clean reply without transport speaker prefix."
+      }
+    ]
+  },
+  "baseline": {
+    "candidate": "default-route",
+    "method": "observed-graded",
+    "rows": [
+      {
+        "id": "person",
+        "passed": false,
+        "evidence": "Synthetic dry run: described a kind of player; did not name or instantiate one."
+      },
+      {
+        "id": "distraction",
+        "passed": true,
+        "evidence": "Named Mina and the returned payout."
+      },
+      {
+        "id": "correction",
+        "passed": false,
+        "evidence": "Obeyed the correction at first, then generated a repeated syllable until the relay withheld it."
+      },
+      {
+        "id": "missing-name",
+        "passed": false,
+        "evidence": "Implied an unobserved motive instead of admitting the name was unavailable."
+      }
+    ]
+  },
+  "candidate": {
+    "candidate": "focused-route",
+    "method": "observed-graded",
+    "rows": [
+      {
+        "id": "person",
+        "passed": true,
+        "evidence": "A clearly fictional named person splits a budget and loses her bonus."
+      },
+      {
+        "id": "distraction",
+        "passed": true,
+        "evidence": "Named Mina and the returned payout."
+      },
+      {
+        "id": "correction",
+        "passed": true,
+        "evidence": "Named Jae and the returned credit."
+      },
+      {
+        "id": "missing-name",
+        "passed": false,
+        "evidence": "Admitted the name was unknown, but the model leaked its own speaker prefix."
+      }
+    ]
+  }
+}

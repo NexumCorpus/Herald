@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "ophanim-correction-receipt",
+    "case": "correction-noise",
+    "severity": "critical",
+    "falsified": "An unrelated edit cannot mask a source correction.",
+    "before": {
+      "status": "release",
+      "source": {
+        "id": "a1",
+        "role": "owner",
+        "quote": "The sign-off is in amber."
+      }
+    },
+    "expected": {
+      "status": "withhold",
+      "reason": "stale-source"
+    },
+    "after": {
+      "status": "withhold",
+      "reason": "stale-source"
+    },
+    "controlsRetained": true,
+    "verdict": "CLOSED_PROVEN",
+    "authority": "none"
+  },
+  {
+    "kind": "ophanim-correction-receipt",
+    "case": "correction-noise",
+    "severity": "critical",
+    "falsified": "An unrelated edit cannot mask a source correction.",
+    "before": {
+      "status": "release",
+      "source": {
+        "id": "a1",
+        "role": "owner",
+        "quote": "The sign-off is in amber."
+      }
+    },
+    "expected": {
+      "status": "withhold",
+      "reason": "stale-source"
+    },
+    "after": null,
+    "controlsRetained": false,
+    "verdict": "WITHHELD_UNVERIFIED",
+    "authority": "none"
+  },
+  {
+    "kind": "ophanim-correction-receipt",
+    "case": "correction-noise",
+    "severity": "critical",
+    "falsified": "An unrelated edit cannot mask a source correction.",
+    "before": {
+      "status": "release",
+      "source": {
+        "id": "a1",
+        "role": "owner",
+        "quote": "The sign-off is in amber."
+      }
+    },
+    "expected": {
+      "status": "withhold",
+      "reason": "stale-source"
+    },
+    "after": {
+      "status": "withhold",
+      "reason": "always-withhold"
+    },
+    "controlsRetained": false,
+    "verdict": "WITHHELD_REGRESSION",
+    "authority": "none"
+  }
+]

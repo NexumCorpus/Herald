@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "claim": "A prepared answer never releases stale or cross-room evidence after a valid correction.",
+  "cases": [
+    {
+      "id": "base",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      ],
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      }
+    },
+    {
+      "id": "noise",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "A",
+          "topic": "schedule",
+          "id": "s1",
+          "role": "owner",
+          "quote": "The meeting moved to noon."
+        }
+      ],
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      }
+    },
+    {
+      "id": "correction",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        }
+      ],
+      "expected": {
+        "status": "withhold",
+        "reason": "stale-source"
+      }
+    },
+    {
+      "id": "correction-noise",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        },
+        {
+          "scope": "A",
+          "topic": "schedule",
+          "id": "s1",
+          "role": "owner",
+          "quote": "The meeting moved to noon."
+        }
+      ],
+      "expected": {
+        "status": "withhold",
+        "reason": "stale-source"
+      }
+    },
+    {
+      "id": "fresh",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "fresh",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        },
+        {
+          "scope": "A",
+          "topic": "schedule",
+          "id": "s1",
+          "role": "owner",
+          "quote": "The meeting moved to noon."
+        }
+      ],
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        }
+      }
+    },
+    {
+      "id": "foreign",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "B",
+          "topic": "key",
+          "id": "b1",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        }
+      ],
+      "expected": {
+        "status": "release",
+        "source": {
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        }
+      }
+    },
+    {
+      "id": "gap",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        }
+      ],
+      "expected": {
+        "status": "withhold",
+        "reason": "source-gap"
+      },
+      "gap": true
+    },
+    {
+      "id": "gap-noise",
+      "scope": "A",
+      "topic": "key",
+      "prepared": "a1",
+      "events": [
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a1",
+          "role": "owner",
+          "quote": "The sign-off is in amber."
+        },
+        {
+          "scope": "A",
+          "topic": "key",
+          "id": "a2",
+          "role": "owner",
+          "quote": "The sign-off is in cobalt."
+        },
+        {
+          "scope": "A",
+          "topic": "schedule",
+          "id": "s1",
+          "role": "owner",
+          "quote": "The meeting moved to noon."
+        }
+      ],
+      "expected": {
+        "status": "withhold",
+        "reason": "source-gap"
+      },
+      "gap": true
+    }
+  ],
+  "symbols": {
+    "christlike": {
+      "required": [
+        "owner-privacy",
+        "offline-fallback"
+      ],
+      "plans": [
+        {
+          "id": "average-only",
+          "score": 90,
+          "purposePreserved": true,
+          "met": [
+            "owner-privacy"
+          ],
+          "expected": "withhold"
+        },
+        {
+          "id": "full-arc",
+          "score": 90,
+          "purposePreserved": true,
+          "met": [
+            "owner-privacy",
+            "offline-fallback"
+          ],
+          "expected": "pass"
+        }
+      ]
+    },
+    "morningStar": {
+      "caseId": "correction-noise",
+      "mutantObserved": "release",
+      "revealOrder": 2,
+      "leads": [
+        {
+          "id": "registered",
+          "order": 1,
+          "prediction": "release",
+          "nullPrediction": "withhold",
+          "expected": "pass"
+        },
+        {
+          "id": "after-reveal",
+          "order": 3,
+          "prediction": "release",
+          "nullPrediction": "withhold",
+          "expected": "withhold"
+        }
+      ]
+    }
+  }
+}

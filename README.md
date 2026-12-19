@@ -245,6 +245,10 @@ attributing an effect to weights. Then test each model’s own rolling history
 as a separate end-to-end measure. The public 24-family examples demonstrate
 the design and are not a sealed test set or native result.
 
+## How Herald is built
+
+[Creature Method](methodology/) turns worker failures into held-out trials. Run the review gate, inspect an Ava candidate that was deliberately withheld, and adapt the docket for your own agent. The methodology separates worker training, model evaluation, and deployment authority.
+
 ## Leviathan: portable replay for agents
 
 [Leviathan](leviathan/) packages the recall handoff, counterworlds, evidence
