@@ -56,6 +56,8 @@ The [deadline draft comparison](DEADLINE-DRAFT.md) is the first measured use of 
 
 The [Qwen4 capacity trial](QWEN4-CAPACITY.md) records actual 27K and 54K packed inputs, the cold/warm distinction, and one private vision check.
 
+The [Qwen4 delivery calibration](QWEN4-TRANSPORT.md) records the Qwen-only live qualification and replays the transport faults separately from conversational quality.
+
 ## Data contract
 
 Copy [the synthetic Ava docket and ledgers](ava-synthetic-example.json), then run:

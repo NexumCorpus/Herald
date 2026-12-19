@@ -1,6 +1,6 @@
 # Development capacity: Qwen4 at 32K and 64K
 
-The 16 GiB model comparison selected Qwen4 as a development candidate. Here the acceptance criterion is **usable context**, not “the launcher accepted a large setting.” The live Discord model was not changed.
+The 16 GiB model comparison selected Qwen4 as a development candidate. Here the acceptance criterion is **usable context**, not “the launcher accepted a large setting.” This capacity trial did not change the live Discord model. The later [delivery qualification](QWEN4-TRANSPORT.md) covers the Qwen4-only switch.
 
 | Profile | Cold input tokens | Cold answer | Cached follow-up | Vision |
 | --- | ---: | ---: | ---: | --- |
