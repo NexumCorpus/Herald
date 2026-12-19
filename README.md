@@ -440,3 +440,46 @@ writes and exact quotes with the workspace and evidence APIs, not that voice.
    separate directories, inert literal text, quotas, and competing writers.
    The workshop has no execution or communications method. Native testing
    did not establish reliable action formatting or autonomous revision.
+
+### Carry an original decision into the next session
+
+[Project continuity](./project-continuity.mjs) composes with the workshop.
+A draft and its original rationale are stored together. After reopening,
+an agent can list projects and read its own work without replaying the
+conversation. A host can present a critique tied to an actual revision and
+a literal excerpt of the draft. The agent proposes a revision, a reasoned
+decision to keep it, or a decision to defer; the adapter persists the
+choice, exact reviewed excerpt and objection, and original rationale.
+The host verifies reviewer identity and permission to receive the excerpt
+outside this adapter. An objection is evidence to consider, not a command.
+
+A stale review, an excerpt that does not occur, or a claimed revision that
+leaves the draft unchanged receives no success receipt. The returned revision
+is the stored project record revision: keeping a draft changes the decision
+record, not the artifact text. This is not automatic proof that the model's
+rationale is factually sound, and it neither generates a critique nor
+decides how to respond.
+
+```sh
+node --test project-continuity.test.mjs
+```
+
+#### Cold-start continuity rehearsal
+
+The local model chose a laundromat lost-and-found sign and recorded why it
+wanted a small story rather than a utilitarian direction. A separate critic
+read the saved artifact and identified a specific misleading implication.
+Without an inventory, a cold model process did not produce any accepted
+reentry action in seven turns. In the follow-up cold process, the host
+supplied only the genuine project index (key, revision, and metadata),
+not the draft, rationale, or old conversation. The model chose to read
+the stored record. The bridge rejected a combined command; the model
+then retried a single edit and finished. A fresh bridge verified
+revision 2 and the stored reason. The criticism was not a prewritten reply.
+
+This was one synthetic project, run end to end against the real local
+workshop. It demonstrates a recovery path with an inventory, not a general
+autonomous-continuity rate. The project adapter has separate deterministic
+tests for original rationale, stale critique, unchanged edits, explicit
+keep/defer, and separate private/public capabilities. No service deployment
+or access to public-room messages was part of the trial.
