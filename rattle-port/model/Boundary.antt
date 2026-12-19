@@ -1,0 +1,14 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb-eq-false_iff, eqb-eq-true_iff
+from std.Bool use cond
+from std.Logic use ◌≢◌
+from std.Path use ◌≡◌
+from herald_room_model.Policy use visible
+
+pub deny_mismatch : (viewer owner handle : ℕ) → viewer ≢ owner → visible viewer owner handle ≡ 0
+deny_mismatch viewer owner handle different =
+  λ i. cond ((eqb-eq-false_iff viewer owner).1 different i) handle 0
+
+pub preserve_same : (viewer owner handle : ℕ) → viewer ≡ owner → visible viewer owner handle ≡ handle
+preserve_same viewer owner handle same =
+  λ i. cond ((eqb-eq-true_iff viewer owner).1 same i) handle 0

@@ -6,3 +6,4 @@ node_modules/
 *.sqlite*
 *.gguf
 *.safetensors
+/rattle-port/.logs/

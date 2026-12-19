@@ -1,0 +1,16 @@
+// Host ABI: a nonzero viewer ID is bound to one room before entry.
+// Absent, malformed or withdrawn records enter with record room/handle zero.
+// A positive handle names only one frozen, host-validated excerpt in one room.
+#[total]
+pub fn visible_handle(viewer: u64, record_room: u64, handle: u64) -> u64
+    ensures { result ≡ specs.visible viewer record_room handle }
+{
+    if viewer == record_room { handle } else { 0 }
+}
+
+#[total]
+pub fn may_withdraw(seen_revision: u64, current_revision: u64) -> bool
+    ensures { result ≡ specs.same_revision seen_revision current_revision }
+{
+    seen_revision == current_revision
+}

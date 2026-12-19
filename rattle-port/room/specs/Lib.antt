@@ -1,0 +1,9 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb
+from std.Bool use Bool, cond
+
+abbrev pub visible : ℕ → ℕ → ℕ → ℕ
+visible viewer record_room handle = cond (eqb viewer record_room) handle 0
+
+abbrev pub same_revision : ℕ → ℕ → Bool
+same_revision seen current = eqb seen current
