@@ -48,6 +48,10 @@ node methodology/field-kit/ophanim.mjs
 
 Two optional review operators: **Christlike** keeps the release faithful to the original purpose and rejects gains that silently strand a protected case; **Morning Star** freezes an observable prediction and its null before the held-out result. The name is not a credential or a claim about weights.
 
+## Pre-Rattle reference
+
+The [correction ledger](CORRECTION-LEDGER.md) makes explicit factual updates and unknown values replayable. It does not qualify model interpretation or authorize deployment.
+
 ## Data contract
 
 Copy [the synthetic Ava docket and ledgers](ava-synthetic-example.json), then run:

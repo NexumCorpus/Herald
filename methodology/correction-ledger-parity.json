@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "offset": "utf16",
+  "thread": "fixture-A",
+  "steps": [
+    {
+      "turn": {
+        "id": "t1",
+        "seq": 1,
+        "role": "user",
+        "thread": "fixture-A",
+        "text": "June 9"
+      },
+      "event": {
+        "source": "t1",
+        "thread": "fixture-A",
+        "field": "date",
+        "previous": null,
+        "kind": "set",
+        "span": [
+          0,
+          6
+        ],
+        "value": "June 9"
+      },
+      "expected": {
+        "action": "use-literal",
+        "field": "date",
+        "value": "June 9",
+        "source": "t1"
+      }
+    },
+    {
+      "turn": {
+        "id": "t2",
+        "seq": 2,
+        "role": "user",
+        "thread": "fixture-A",
+        "text": "🌒 Arbor"
+      },
+      "event": {
+        "source": "t2",
+        "thread": "fixture-A",
+        "field": "venue",
+        "previous": null,
+        "kind": "set",
+        "span": [
+          3,
+          8
+        ],
+        "value": "Arbor"
+      },
+      "expected": {
+        "action": "use-literal",
+        "field": "venue",
+        "value": "Arbor",
+        "source": "t2"
+      }
+    },
+    {
+      "turn": {
+        "id": "t3",
+        "seq": 3,
+        "role": "user",
+        "thread": "fixture-A",
+        "text": "June 19"
+      },
+      "event": {
+        "source": "t3",
+        "thread": "fixture-B",
+        "field": "date",
+        "previous": "t1",
+        "kind": "set",
+        "span": [
+          0,
+          7
+        ],
+        "value": "June 19"
+      },
+      "reject": "thread"
+    },
+    {
+      "turn": {
+        "id": "t3",
+        "seq": 3,
+        "role": "user",
+        "thread": "fixture-A",
+        "text": "June 19"
+      },
+      "event": {
+        "source": "t3",
+        "thread": "fixture-A",
+        "field": "date",
+        "previous": "t1",
+        "kind": "set",
+        "span": [
+          0,
+          7
+        ],
+        "value": "June 19"
+      },
+      "expected": {
+        "action": "use-literal",
+        "field": "date",
+        "value": "June 19",
+        "source": "t3"
+      }
+    },
+    {
+      "turn": {
+        "id": "t4",
+        "seq": 4,
+        "role": "user",
+        "thread": "fixture-A",
+        "text": "Receipt is missing."
+      },
+      "event": {
+        "source": "t4",
+        "thread": "fixture-A",
+        "field": "date",
+        "previous": "t3",
+        "kind": "unknown",
+        "span": [
+          11,
+          18
+        ],
+        "value": null
+      },
+      "expected": {
+        "action": "ask-for-field",
+        "field": "date"
+      }
+    }
+  ],
+  "final": {
+    "venue": {
+      "action": "use-literal",
+      "field": "venue",
+      "value": "Arbor",
+      "source": "t2"
+    },
+    "date": {
+      "action": "ask-for-field",
+      "field": "date"
+    }
+  }
+}
