@@ -361,3 +361,82 @@ the selected receipt into the model was not enough: in the duplicate-name
 case it merged the speakers' words, and in the missing-author case it
 borrowed another person's quote. The direct route avoids that generation
 step; it does not improve ordinary open-ended replies.
+
+## Private creation workshop
+
+[Workshop](./workshop.mjs) is a local, bounded text workspace for an agent.
+The agent decides what to make, read, revise, or close; the host supplies
+the directory, budget, and application-specific access. The library stores
+literal text documents, not executable instructions. It exposes no shell,
+network, messaging, or arbitrary path tool.
+
+```js
+import {openWorkshop} from './workshop.mjs';
+
+const workshop = await openWorkshop(hostSelectedAbsoluteDirectory);
+const made = await workshop.act({op: 'create', key: 'rough-draft', text: draft});
+if (made.ok) {
+  const observed = await workshop.act({op: 'read', key: made.key});
+  // A revision is accepted only if it still matches the stored version.
+  await workshop.act({
+    op: 'edit', key: observed.key, expectedRevision: observed.revision, text: revision,
+  });
+}
+```
+
+Operations: list metadata, read a saved document, create, edit with a revision
+check, restore the previous revision, or finish this session. The host can
+show the last receipt and remaining credits as operational state; neither is
+a claim about subjective experience. An accepted write is reported after a
+synced temporary file replaces the stored snapshot. Edits are bounded and a
+contending writer may need to retry after a `busy` or a `conflict` receipt.
+Restore increments the revision and swaps the two retained values. There is
+no unbounded history. Opening a new capability resets its session credits;
+it does not erase saved documents.
+
+The host must use a dedicated directory with suitable filesystem permissions
+and expose it only to the intended principal. The directory is not encrypted.
+The tool does not implement a privacy policy or protect against a hostile
+process that has direct write access to the directory. Reopen rejects
+malformed stores instead of replacing them. A crash can leave a lock: the
+operator must establish that there is no active writer before recovery.
+Normal restart is tested; sudden power-loss durability is not claimed.
+
+```sh
+node --test workshop-persistence.test.mjs workshop-boundary.test.mjs
+```
+
+Workshop and room-evidence are separate surfaces. A public chat adapter does
+not gain access to a private workspace merely because it knows the author's
+name or ID. Speak in a distinctive voice if the model chooses to; verify
+writes and exact quotes with the workspace and evidence APIs, not that voice.
+
+### What is portable, and what was only a rehearsal
+
+| Capability | Status |
+| --- | --- |
+| Room evidence and author-bound verbatim recall | Library components, with same-room/stable-ID checks and separate deterministic and native evidence above |
+| Personal working storage and reversible creation | Local text workshop; host-granted capabilities, bounded receipts, no external route |
+| Observable operational state | The workshop reports receipts and remaining run credits; prior small native probes did not establish a general planning gain from exposing a state snapshot |
+| Voice and improvisation | Offline comparisons only; no default voice rewrite or weight change is part of this release |
+| Service integration | No Discord onboarding, bot account information, connection credentials, private transcripts, or remote execution included |
+
+### Three offline workshop trials
+
+1. **Persistence:** seven deterministic tests checked actual subprocess
+   restart, 24 repeated reopen cycles, revision conflicts, restore,
+   overlapping writers, malformed JSON, and invalid UTF-8. Invalid UTF-8
+   is rejected rather than being silently replaced and rewritten.
+2. **Creation:** the same local Gemma 31B model worked on two synthetic
+   creative seeds through the real workshop. With a strict command adapter,
+   1 of 20 model turns reached the workshop successfully. A second run with
+   a parser accepting a small number of harmless delimiter variations had
+   10 accepted actions in 17 turns: three stores, three listings, one read,
+   and three finishes. Both original documents were listed after reopening
+   with fresh model contexts; one was read, and neither was revised. The
+   model produced text artifacts, not audio. This is a two-seed diagnostic,
+   not a general estimate or proof that parser changes alone caused a gain.
+3. **Boundaries:** seven deterministic tests checked invalid requests,
+   separate directories, inert literal text, quotas, and competing writers.
+   The workshop has no execution or communications method. Native testing
+   did not establish reliable action formatting or autonomous revision.
