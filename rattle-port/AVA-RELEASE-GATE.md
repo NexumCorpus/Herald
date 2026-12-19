@@ -176,3 +176,14 @@ credit boundaries passed with a mock relay. No GPU cutoff, no Discord send,
 and no gateway-visible latency measurement. This is not complete
 qualification: score the remaining critical cases against the delivery
 path and existing private canary before opening the monitored room.
+
+A subsequent current-Ava loopback canary started the real local model
+through the authenticated pilot warmup route without connecting Discord.
+Warmup to ready took 25.6 s. Observed local HTTP completion: 2.765 s on a
+grounded short question, 2.349 s on the replied-to spatial detail, about
+1 ms for clarification on an unavailable parent (without inference), and
+1.795 s for intentional model silence. It then closed the model and both
+local listeners. These are one loopback run's measurements, not a
+gateway p95 or a public canary. The equivalent host adapter must warm and
+report readiness before connecting, and shut the owned runtime down on
+failure or operator stop. A listening socket is not model readiness.
