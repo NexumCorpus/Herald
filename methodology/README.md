@@ -71,3 +71,5 @@ node methodology/review-cli.mjs ./your-docket-and-ledgers.json
 - Any protected failure, required failure, holdout regression, or insufficient gain keeps the candidate out. The scope of this tool is evaluation bookkeeping over synthetic or authorized data, not native execution or production integration.
 
 **Start with the field question:** “Show me the smallest input on which this role beats the old one, and the closest input on which it still must not act.” That is the unit that makes the archetype trainable.
+
+The [co-build checkpoint](CO-BUILD-CHECKPOINT.md) distinguishes valid reply drafts, checked plans, and open-ended conversation quality.

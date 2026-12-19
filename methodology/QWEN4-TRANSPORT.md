@@ -6,6 +6,7 @@ Changing the model exposed a transport mismatch. Qwen4 sometimes copied the rela
 | --- | --- |
 | Internal conversation envelope, with or without trailing prose | Withhold it; permit one bounded request for a plain reply |
 | Exact Qwen4 reply object, or one well-formed Ava row | Extract only the reply text; still run normal finish, privacy and garble checks |
+| Exact Ava speaker row | Extract only its text; reject a different identity or unknown fields |
 | Ordinary prose or user-requested JSON | No automatic unwrapping |
 | Unknown speaker, malformed reply envelope, or nested echo | Do not extract or deliver it |
 
@@ -17,7 +18,7 @@ Run the portable check:
 node methodology/qwen4-transport-replay.mjs
 ```
 
-The replay covers five observed failure shapes in sanitized synthetic form and four neighboring controls. It does not run a model or certify open-ended reasoning. A separate owner-chat comparison holds the model fixed and changes sampling or message packing. A crisp quote can still infer motives, dodge the requested artifact, or hit the token cap. Those are distinct from delivery.
+The replay covers six observed failure shapes in sanitized synthetic form and four neighboring controls. It does not run a model or certify open-ended reasoning. A separate owner-chat comparison holds the model fixed and changes sampling or message packing. A crisp quote can still infer motives, dodge the requested artifact, or hit the token cap. Those are distinct from delivery.
 
 ## Matched model-side calibration
 

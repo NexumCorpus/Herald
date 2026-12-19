@@ -1,0 +1,12 @@
+{"case":"workshop-swap","seed":2749,"arm":"initial","best":5,"plan":{"cut":0,"photo":2,"dry":2,"mark":3,"pack":4},"valid":true,"err":"","done":5,"ms":2289,"finish":"stop","temp":41}
+{"case":"workshop-swap","seed":7391,"arm":"initial","best":5,"plan":{"cut":0,"photo":2,"dry":2,"mark":3,"pack":4},"valid":true,"err":"","done":5,"ms":1743,"finish":"stop","temp":45}
+{"case":"two-readers","seed":2749,"arm":"initial","best":6,"plan":{"fetch":0,"scan":1,"audit":3,"log":2,"wrap":5},"valid":true,"err":"","done":6,"ms":2016,"finish":"stop","temp":49}
+{"case":"two-readers","seed":7391,"arm":"initial","best":6,"plan":{"fetch":0,"scan":1,"audit":3,"log":1,"wrap":5},"valid":true,"err":"","done":6,"ms":1393,"finish":"stop","temp":52}
+{"case":"morning-signoff","seed":2749,"arm":"initial","best":6,"plan":{"label":0,"review":1,"backup":2,"seal":3,"sign":4},"valid":false,"err":"sign starts before seal finishes.","done":null,"ms":2387,"finish":"stop","temp":53}
+{"case":"morning-signoff","seed":2749,"arm":"generic","best":6,"plan":{"label":0,"review":1,"backup":2,"seal":4,"sign":5},"valid":false,"err":"sign starts before seal finishes.","done":null,"ms":1931,"finish":"stop","temp":47}
+{"case":"morning-signoff","seed":2749,"arm":"witness","best":6,"plan":{"label":0,"review":1,"backup":2,"seal":3,"sign":5},"valid":false,"err":"review and backup overlap on tray.","done":null,"ms":1953,"finish":"stop","temp":50}
+{"case":"morning-signoff","seed":7391,"arm":"initial","best":6,"plan":{"label":0,"review":1,"backup":2,"seal":3,"sign":5},"valid":false,"err":"review and backup overlap on tray.","done":null,"ms":2127,"finish":"stop","temp":51}
+{"case":"morning-signoff","seed":7391,"arm":"witness","best":6,"plan":{"label":0,"review":1,"backup":3,"seal":4,"sign":5},"valid":false,"err":"sign starts before seal finishes.","done":null,"ms":2010,"finish":"stop","temp":51}
+{"case":"morning-signoff","seed":7391,"arm":"generic","best":6,"plan":{"label":0,"review":1,"backup":2,"seal":3,"sign":6},"valid":false,"err":"review and backup overlap on tray.","done":null,"ms":2921,"finish":"stop","temp":50}
+{"case":"strict-window","seed":2749,"arm":"initial","best":6,"plan":{"sort":0,"proof":1,"print":3,"summary":4,"stack":6},"valid":true,"err":"","done":7,"ms":1911,"finish":"stop","temp":56}
+{"case":"strict-window","seed":7391,"arm":"initial","best":6,"plan":{"sort":0,"proof":1,"print":3,"summary":3,"stack":5},"valid":true,"err":"","done":6,"ms":2277,"finish":"stop","temp":54}
