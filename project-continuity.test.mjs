@@ -63,3 +63,30 @@ test('create and revise receipts round-trip the logical project key, never a sto
  assert.equal((await b.read(revised.key)).revision,2);
  assert.equal((await b.read('p-notes')).code,'missing');
 });
+
+test('an anchored decision frame offers choices and retains the original purpose without recommending an action',async t=>{
+ const open=await fixture(t), b=await open();
+ const frame=await b.reviewFrame(critique);
+ assert.equal(frame.originalPurpose,'A cue should let people enter without interrupting.');
+ assert.equal(frame.activePurpose,frame.originalPurpose);
+ assert.deepEqual(frame.review,critique);
+ assert.deepEqual(frame.choices,['revise','keep','defer']);
+ assert.equal((await b.reviewFrame({...critique,revision:2})).code,'stale-review');
+});
+test('a model proposal cannot silently replace purpose, and an exact host grant survives restart',async t=>{
+ const open=await fixture(t), b=await open();
+ const response={choice:'revise',reason:'The entrance is now always operated by an attendant.',
+   draft:'Ask the attendant to tell you when to enter.',revisedPurpose:'Make the assisted entrance obvious.'};
+ const grant={key:'rain',revision:1,reviewId:'review-1',purpose:response.revisedPurpose};
+ assert.equal((await b.respond(critique,response)).code,'purpose-not-authorized');
+ assert.equal((await b.respond(critique,response,{...grant,purpose:'Something else'})).code,'purpose-not-authorized');
+ assert.equal((await b.read('rain')).revision,1);
+ assert.equal((await b.respond(critique,response,grant)).revision,2);
+ const c=await open();
+ const next={id:'review-2',key:'rain',revision:2,excerpt:'attendant',objection:'Use larger print.'};
+ const frame=await c.reviewFrame(next);
+ assert.equal(frame.originalPurpose,'A cue should let people enter without interrupting.');
+ assert.equal(frame.activePurpose,response.revisedPurpose);
+ assert.equal((await c.respond(next,{choice:'keep',reason:'The original print is already readable.',draft:null})).revision,3);
+ assert.equal((await c.read('rain')).project.purpose.text,response.revisedPurpose);
+});

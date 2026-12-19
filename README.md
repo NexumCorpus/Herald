@@ -524,3 +524,31 @@ key and created an unintended second project. Write receipts now use exactly
 the same logical key as list and read, with a round-trip regression test.
 The fix was verified deterministically; the native round above ran before
 that fix.
+
+### Make a purpose change explicit
+
+Before a decision, `reviewFrame(review)` returns the original purpose, the
+currently authorized purpose, the real draft, the revision-bound criticism,
+and the available choices. It does not recommend keeping or revising. An
+ordinary edit retains both purposes. Declaring a new active purpose requires
+a distinct host grant for the exact project key, current revision, review
+ID, and proposed purpose text. A critic's prose is not that grant. Later
+reviews retain the original purpose separately even after a change.
+
+This makes deliberate goal changes auditable; it does not prove that a new
+draft actually serves the declared purpose. The host should keep the
+purpose-grant argument out of model-controlled tool input. Tests cover
+ungrounded reviews, denied scope changes, deliberate authorized changes,
+and recovery from the persisted record.
+
+#### Decision-quality rerun
+
+With both arms seeing the original brief and source, an ordinary prompt
+and a compact decision frame each passed two of three synthetic contrast
+cases. A second matched set examining the actual change in function tied
+two of two. In a separate decision-only rerun with the exact snowfall
+draft, original rationale, and critic, both arms kept the invitation that
+the earlier tool-loop revision had removed. This was not a replay of the
+whole tool transcript, and neither intervention beat its matched baseline.
+Keep the auditable state and authorization boundary; do not infer a model
+judgment improvement from these small trials.
