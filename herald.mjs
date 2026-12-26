@@ -20,7 +20,8 @@ export async function replayProvenance(question,receipt,generate) {
   {role:'user',content:JSON.stringify({question,receipt})}
  ];
  for(const max_tokens of [384,192]){
-  const result=await generate({messages,max_tokens});
+  // An adapter may trim its own request in place. Never hand it the retry source.
+  const result=await generate({messages:structuredClone(messages),max_tokens});
   if(result.finish==='stop'&&result.content?.trim())return result.content;
  }
  throw Error('No complete provenance reply');

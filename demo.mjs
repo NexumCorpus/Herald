@@ -12,13 +12,28 @@ const question='What did I originally say about the Severn cabinet handle, what 
 const exact=selectProvenance(question,history,ownerMemories);
 assert.ok(exact?.original&&exact.correction&&exact.assistantInterpretation);
 console.log('Exact evidence receipt:',JSON.stringify(exact,null,2));
-const calls=[];
-await replayProvenance(question,exact,async request=>{
- const packet=JSON.parse(request.messages[1].content);
- assert.deepEqual(packet.receipt,exact);
- calls.push(request);
- console.log(calls.length===1?'Mock first completion: capped.':'Mock retry: same exact evidence received.');
- return calls.length===1?{finish:'length',content:'partial'}:{finish:'stop',content:'Mock response; no real inference.'};
+const attempts=[];
+await replayProvenance(question,exact,async ({messages,max_tokens})=>{
+ const packet=JSON.parse(messages[1].content);
+ assert.deepEqual(packet,{question,receipt:exact});
+ attempts.push({prompt:JSON.stringify(messages),budget:max_tokens});
+ if(attempts.length===1){
+  // Simulate an adapter shortening its request after a capped reply.
+  messages[1].content=JSON.stringify({question});
+  console.log(`Mock first attempt (limit ${max_tokens}): capped. Adapter removed its copy of the receipt.`);
+  return {finish:'length',content:'partial'};
+ }
+ assert.equal(attempts[1].prompt,attempts[0].prompt);
+ assert.ok(attempts[1].budget<attempts[0].budget);
+ console.log(`Mock retry (limit ${max_tokens}): identical prompt. Correction #${packet.receipt.correction.messageId} is intact.`);
+ return {finish:'stop',content:'Mock response; no real inference.'};
 });
-assert.equal(calls.length,2);
-assert.deepEqual(calls[0].messages,calls[1].messages);
+assert.equal(attempts.length,2);
+
+// Same words, IDs and correction link. Change only the speaker of message 2.
+const wrongSpeaker=history.map(row=>row.id===2?{...row,role:'assistant'}:row);
+const unverified=selectProvenance(question,wrongSpeaker,ownerMemories);
+assert.equal(unverified.correction,null);
+const refusal=await replayProvenance(question,unverified,()=>assert.fail('Unexpected completion'));
+assert.match(refusal,/No verified/);
+console.log('Message #2 attributed to the assistant: no completion called.',refusal);

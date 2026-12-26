@@ -6,6 +6,22 @@ Herald is an experimental memory layer for local language models. It retrieves e
 
 This repository is a **standalone reference implementation**, not the full local agent. It does not run a model, manage a GPU, or include a bot.
 
+## Quickstart
+
+With Node.js 24, run these commands from the repository root. No packages, network, model, or GPU needed.
+
+```sh
+node demo.mjs
+node --test herald.test.mjs
+```
+
+The owner switches a cabinet handle from walnut to maple. The demo checks two things using synthetic history and a mock completion.
+
+1. After a capped reply, the mock adapter deletes the receipt from its copy of the request. The retry must arrive with the identical prompt, including correction #2, and a smaller output budget.
+2. Change only the speaker of message #2 to the assistant. Herald must abstain without calling the adapter.
+
+Both checks run automatically. They test what reaches the adapter. They cannot establish what it forwards or how a model answers.
+
 ## What changed in this revision
 
 Herald now resolves the topic separately from the version being requested, walks explicit owner correction chains, and can return the original, current linked version, both endpoints, or the full timeline. Short same-topic follow-ups such as “And now?” reuse a verified chain instead of guessing what the pronoun refers to. The model-free path returns exact stored wording and source IDs.
@@ -48,17 +64,6 @@ In a controlled local replay, a 31B model retrieved a correction, ran out of out
 | Separate | The assistant’s interpretation, labeled separately from owner statements |
 | Retry | The same evidence packet, with a smaller output allowance |
 | Abstain | No verified correction if a source is missing, inconsistent, or ambiguous |
-
-## Quickstart
-
-Requires Node.js 24. No packages, network, model, or GPU needed.
-
-```sh
-node demo.mjs
-node --test
-```
-
-The demo supplies synthetic history and a mock completion. The first completion is deliberately capped; the second receives the same exact records. Try changing the correction’s speaker from `user` to `assistant`: the selector should stop treating it as an owner correction.
 
 ### Integration points
 

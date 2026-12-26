@@ -15,12 +15,31 @@ test('replays identical evidence on synthetic cap, independent of source renderi
  assert.deepEqual(Object.values(result).map(r=>[r.messageId,r.quote]),rows.slice(0,3).map(r=>[r.id,r.content]));
  const calls=[];
  await replayProvenance(q,result,async p=>{
-  calls.push(p);
+  calls.push(structuredClone(p));
   return calls.length===1?{finish:'length',content:'truncated'}:{finish:'stop',content:'mock completion'};
  });
  assert.equal(calls.length,2);
  assert.deepEqual(calls[0].messages,calls[1].messages);
  assert.notEqual(calls[0].max_tokens,calls[1].max_tokens);
+});
+test('adapter edits to the first prompt cannot remove evidence from the retry',async()=>{
+ const receipt=selectProvenance(q,rows,[link]);
+ const attempts=[];
+ const reply=await replayProvenance(q,receipt,async ({messages,max_tokens})=>{
+  // Capture the full prompt at entry, before mutating a message and the array.
+  attempts.push({prompt:JSON.stringify(messages),budget:max_tokens});
+  if(attempts.length===1){
+   assert.deepEqual(JSON.parse(messages[1].content),{question:q,receipt});
+   messages[1].content=JSON.stringify({question:q});
+   messages.push({role:'assistant',content:'partial'});
+   return {finish:'length',content:'partial'};
+  }
+  return {finish:'stop',content:'complete'};
+ });
+ assert.equal(reply,'complete');
+ assert.equal(attempts.length,2);
+ assert.equal(attempts[1].prompt,attempts[0].prompt);
+ assert.ok(attempts[1].budget<attempts[0].budget);
 });
 test('no source link means abstain and do not invoke completion',async()=>{
  const data=selectProvenance(q,rows,[]);
